@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<title>ai.proto — AI copilot and advisory proposals — 太一文档</title>
+<title>ai.proto — AI copilot and advisory proposals — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="ai.proto — AI copilot and advisory proposals v3.8.0 完整协议参考；字段名与协议注释保留英文。可从侧栏返回中文任务指南。 Schema: tiyi.v1 · ai.proto · English guide · 中文指南 · Full RPC index Se" />
+<meta name="description" content="Tiyi v3.8.1 public reference: ai.proto — AI copilot and advisory proposals" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +80,7 @@
         <li><a href="../rpc-index.html">全部 RPC</a></li>
         <li><a href="../permissions.html">权限</a></li>
         <li><a href="../cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="../../release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 版本说明</a></li>
       </ul>
     </div>
@@ -94,13 +95,12 @@
   </aside>
 
   <main class="docs-content" role="main">
-<span class="docs-eyebrow">Tiyi v3.8.0</span>
-<!-- v3.8.0 public API reference, derived from the verified protobuf contract. -->
+<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+
 <h1 id="aiproto-ai-copilot-and-advisory-proposals">ai.proto — AI copilot and advisory proposals</h1>
-<p class="lede">Schema: <code>tiyi.v1</code> · <code>ai.proto</code> · <a href="../../../../docs/api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>ai.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="aiservice">AIService</h3>
-<p>Read/advisory (require ai:read).</p>
 <table>
 <thead>
 <tr>
@@ -110,6 +110,91 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="#aiservicegetaischedulecapabilities"><code>GetAIScheduleCapabilities</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiserviceprepareaischedule"><code>PrepareAISchedule</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicecreateaischedule"><code>CreateAISchedule</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="#aiserviceupdateaischedule"><code>UpdateAISchedule</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicelistaischedules"><code>ListAISchedules</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicegetaischedule"><code>GetAISchedule</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicesetaischedulestate"><code>SetAIScheduleState</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicerunaischedulenow"><code>RunAIScheduleNow</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicepreviewaischedulerun"><code>PreviewAIScheduleRun</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="#aiserviceretryaischedulerun"><code>RetryAIScheduleRun</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicecancelaischedulerun"><code>CancelAIScheduleRun</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicelistaischeduleruns"><code>ListAIScheduleRuns</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicegetaischedulerun"><code>GetAIScheduleRun</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicesetaischedulerunread"><code>SetAIScheduleRunRead</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicecontinueaischedulerun"><code>ContinueAIScheduleRun</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicemanageaischedule"><code>ManageAISchedule</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:manage</code></td>
+</tr>
+<tr>
+<td><a href="#aiserviceretryaischeduleeffect"><code>RetryAIScheduleEffect</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
 <tr>
 <td><a href="#aiservicelistaiproposals"><code>ListAIProposals</code></a></td>
 <td>unary</td>
@@ -126,9 +211,64 @@
 <td>(<code>ai:read</code>)</td>
 </tr>
 <tr>
+<td><a href="#aiservicegetaiconversationcontext"><code>GetAIConversationContext</code></a></td>
+<td>unary</td>
+<td>(<code>ai:read</code>)</td>
+</tr>
+<tr>
+<td><a href="#aiservicesubmitaianalysisfeedback"><code>SubmitAIAnalysisFeedback</code></a></td>
+<td>unary</td>
+<td>(<code>ai:read</code>)</td>
+</tr>
+<tr>
+<td><a href="#aiservicelistaianalysisfeedback"><code>ListAIAnalysisFeedback</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>system:write</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicegetaianalysisfeedback"><code>GetAIAnalysisFeedback</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>system:write</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicereviewaianalysisfeedback"><code>ReviewAIAnalysisFeedback</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>system:write</code></td>
+</tr>
+<tr>
 <td><a href="#aiservicedraftcustomrule"><code>DraftCustomRule</code></a></td>
 <td>unary</td>
-<td>(<code>ai:propose</code>)</td>
+<td><code>ai:read</code> and <code>ai:propose</code> and <code>policy:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiserviceprepareaiipdisposition"><code>PrepareAIIPDisposition</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:propose</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code> and <code>telemetry:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicetestaiproposal"><code>TestAIProposal</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>policy:preview</code> and <code>policy:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiserviceprepareaituning"><code>PrepareAITuning</code></a></td>
+<td>unary</td>
+<td><code>ai:propose</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicegetaituningreview"><code>GetAITuningReview</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicereplayaituning"><code>ReplayAITuning</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>policy:preview</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicestreamaituninganalysis"><code>StreamAITuningAnalysis</code></a></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></td>
 </tr>
 <tr>
 <td><a href="#aiservicetranslatelogquery"><code>TranslateLogQuery</code></a></td>
@@ -141,14 +281,69 @@
 <td><code>ai:read</code> and <code>log:read</code></td>
 </tr>
 <tr>
+<td><a href="#aiservicestreamapicontractanalysis"><code>StreamAPIContractAnalysis</code></a></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>site:read</code> and <code>telemetry:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicestreamruleimpactanalysis"><code>StreamRuleImpactAnalysis</code></a></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>policy:read</code> and <code>log:read</code> and <code>telemetry:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicestreamoperationsanalysis"><code>StreamOperationsAnalysis</code></a></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>system:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicestreamalertanalysis"><code>StreamAlertAnalysis</code></a></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>alert:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicecompareaialertrule"><code>CompareAIAlertRule</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>alert:write</code> and <code>alert:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicestreamalerttuninganalysis"><code>StreamAlertTuningAnalysis</code></a></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>alert:write</code> and <code>alert:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiserviceprepareaisecurityreport"><code>PrepareAISecurityReport</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>log:read</code> and <code>telemetry:read</code> and <code>site:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicestreamsecurityreportanalysis"><code>StreamSecurityReportAnalysis</code></a></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>log:read</code> and <code>telemetry:read</code> and <code>site:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicestreamconfigurationreview"><code>StreamConfigurationReview</code></a></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>system:apply</code> and <code>site:read</code> and <code>policy:read</code></td>
+</tr>
+<tr>
+<td><a href="#aiservicestreamcrsupgradereview"><code>StreamCrsUpgradeReview</code></a></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>policy:preview</code> and <code>policy:read</code> and <code>site:read</code></td>
+</tr>
+<tr>
 <td><a href="#aiservicestreamchat"><code>StreamChat</code></a></td>
 <td>server stream</td>
-<td><code>ai:read</code> and <code>log:read</code></td>
+<td><code>ai:read</code></td>
 </tr>
 <tr>
 <td><a href="#aiserviceapplyaiproposal"><code>ApplyAIProposal</code></a></td>
 <td>unary</td>
 <td>(<code>ai:apply</code>)</td>
+</tr>
+<tr>
+<td><a href="#aiservicereviseaiproposal"><code>ReviseAIProposal</code></a></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:propose</code> and <code>policy:read</code></td>
 </tr>
 <tr>
 <td><a href="#aiservicerejectaiproposal"><code>RejectAIProposal</code></a></td>
@@ -163,6 +358,217 @@
 </tbody>
 </table>
 <h2 id="rpcs">RPCs</h2>
+<h3 id="aiservicegetaischedulecapabilities">AIService.GetAIScheduleCapabilities</h3>
+<p>Durable owner-bound analysis plans. Each source and effect is reauthorized.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/GetAIScheduleCapabilities</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.GetAIScheduleCapabilitiesRequest</code></p>
+<p><a href="ai_schedule.html#getaischedulecapabilitiesrequest"><code>GetAIScheduleCapabilitiesRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.GetAIScheduleCapabilitiesResponse</code></p>
+<p><a href="ai_schedule.html#getaischedulecapabilitiesresponse"><code>GetAIScheduleCapabilitiesResponse</code></a></p>
+<h3 id="aiserviceprepareaischedule">AIService.PrepareAISchedule</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/PrepareAISchedule</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.PrepareAIScheduleRequest</code></p>
+<p><a href="ai_schedule.html#prepareaischedulerequest"><code>PrepareAIScheduleRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.PrepareAIScheduleResponse</code></p>
+<p><a href="ai_schedule.html#prepareaischeduleresponse"><code>PrepareAIScheduleResponse</code></a></p>
+<h3 id="aiservicecreateaischedule">AIService.CreateAISchedule</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/CreateAISchedule</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.CreateAIScheduleRequest</code></p>
+<p><a href="ai_schedule.html#createaischedulerequest"><code>CreateAIScheduleRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.CreateAIScheduleResponse</code></p>
+<p><a href="ai_schedule.html#createaischeduleresponse"><code>CreateAIScheduleResponse</code></a></p>
+<h3 id="aiserviceupdateaischedule">AIService.UpdateAISchedule</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/UpdateAISchedule</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.UpdateAIScheduleRequest</code></p>
+<p><a href="ai_schedule.html#updateaischedulerequest"><code>UpdateAIScheduleRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.UpdateAIScheduleResponse</code></p>
+<p><a href="ai_schedule.html#updateaischeduleresponse"><code>UpdateAIScheduleResponse</code></a></p>
+<h3 id="aiservicelistaischedules">AIService.ListAISchedules</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/ListAISchedules</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.ListAISchedulesRequest</code></p>
+<p><a href="ai_schedule.html#listaischedulesrequest"><code>ListAISchedulesRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.ListAISchedulesResponse</code></p>
+<p><a href="ai_schedule.html#listaischedulesresponse"><code>ListAISchedulesResponse</code></a></p>
+<h3 id="aiservicegetaischedule">AIService.GetAISchedule</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/GetAISchedule</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.GetAIScheduleRequest</code></p>
+<p><a href="ai_schedule.html#getaischedulerequest"><code>GetAIScheduleRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.GetAIScheduleResponse</code></p>
+<p><a href="ai_schedule.html#getaischeduleresponse"><code>GetAIScheduleResponse</code></a></p>
+<h3 id="aiservicesetaischedulestate">AIService.SetAIScheduleState</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/SetAIScheduleState</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.SetAIScheduleStateRequest</code></p>
+<p><a href="ai_schedule.html#setaischedulestaterequest"><code>SetAIScheduleStateRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.SetAIScheduleStateResponse</code></p>
+<p><a href="ai_schedule.html#setaischedulestateresponse"><code>SetAIScheduleStateResponse</code></a></p>
+<h3 id="aiservicerunaischedulenow">AIService.RunAIScheduleNow</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/RunAIScheduleNow</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.RunAIScheduleNowRequest</code></p>
+<p><a href="ai_schedule.html#runaischedulenowrequest"><code>RunAIScheduleNowRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.RunAIScheduleNowResponse</code></p>
+<p><a href="ai_schedule.html#runaischedulenowresponse"><code>RunAIScheduleNowResponse</code></a></p>
+<h3 id="aiservicepreviewaischedulerun">AIService.PreviewAIScheduleRun</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/PreviewAIScheduleRun</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.PreviewAIScheduleRunRequest</code></p>
+<p><a href="ai_schedule.html#previewaischedulerunrequest"><code>PreviewAIScheduleRunRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.PreviewAIScheduleRunResponse</code></p>
+<p><a href="ai_schedule.html#previewaischedulerunresponse"><code>PreviewAIScheduleRunResponse</code></a></p>
+<h3 id="aiserviceretryaischedulerun">AIService.RetryAIScheduleRun</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/RetryAIScheduleRun</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.RetryAIScheduleRunRequest</code></p>
+<p><a href="ai_schedule.html#retryaischedulerunrequest"><code>RetryAIScheduleRunRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.RetryAIScheduleRunResponse</code></p>
+<p><a href="ai_schedule.html#retryaischedulerunresponse"><code>RetryAIScheduleRunResponse</code></a></p>
+<h3 id="aiservicecancelaischedulerun">AIService.CancelAIScheduleRun</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/CancelAIScheduleRun</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.CancelAIScheduleRunRequest</code></p>
+<p><a href="ai_schedule.html#cancelaischedulerunrequest"><code>CancelAIScheduleRunRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.CancelAIScheduleRunResponse</code></p>
+<p><a href="ai_schedule.html#cancelaischedulerunresponse"><code>CancelAIScheduleRunResponse</code></a></p>
+<h3 id="aiservicelistaischeduleruns">AIService.ListAIScheduleRuns</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/ListAIScheduleRuns</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.ListAIScheduleRunsRequest</code></p>
+<p><a href="ai_schedule.html#listaischedulerunsrequest"><code>ListAIScheduleRunsRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.ListAIScheduleRunsResponse</code></p>
+<p><a href="ai_schedule.html#listaischedulerunsresponse"><code>ListAIScheduleRunsResponse</code></a></p>
+<h3 id="aiservicegetaischedulerun">AIService.GetAIScheduleRun</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/GetAIScheduleRun</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.GetAIScheduleRunRequest</code></p>
+<p><a href="ai_schedule.html#getaischedulerunrequest"><code>GetAIScheduleRunRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.GetAIScheduleRunResponse</code></p>
+<p><a href="ai_schedule.html#getaischedulerunresponse"><code>GetAIScheduleRunResponse</code></a></p>
+<h3 id="aiservicesetaischedulerunread">AIService.SetAIScheduleRunRead</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/SetAIScheduleRunRead</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.SetAIScheduleRunReadRequest</code></p>
+<p><a href="ai_schedule.html#setaischedulerunreadrequest"><code>SetAIScheduleRunReadRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.SetAIScheduleRunReadResponse</code></p>
+<p><a href="ai_schedule.html#setaischedulerunreadresponse"><code>SetAIScheduleRunReadResponse</code></a></p>
+<h3 id="aiservicecontinueaischedulerun">AIService.ContinueAIScheduleRun</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/ContinueAIScheduleRun</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.ContinueAIScheduleRunRequest</code></p>
+<p><a href="ai_schedule.html#continueaischedulerunrequest"><code>ContinueAIScheduleRunRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.ContinueAIScheduleRunResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aiconversationcontext"><code>AIConversationContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>title</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td><code>body</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>run_id</code></td>
+<td><code>runId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicemanageaischedule">AIService.ManageAISchedule</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/ManageAISchedule</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:manage</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.ManageAIScheduleRequest</code></p>
+<p><a href="ai_schedule.html#manageaischedulerequest"><code>ManageAIScheduleRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.ManageAIScheduleResponse</code></p>
+<p><a href="ai_schedule.html#manageaischeduleresponse"><code>ManageAIScheduleResponse</code></a></p>
+<h3 id="aiserviceretryaischeduleeffect">AIService.RetryAIScheduleEffect</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/RetryAIScheduleEffect</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.RetryAIScheduleEffectRequest</code></p>
+<p><a href="ai_schedule.html#retryaischeduleeffectrequest"><code>RetryAIScheduleEffectRequest</code></a></p>
+<p><strong>Response</strong> — <code>tiyi.v1.RetryAIScheduleEffectResponse</code></p>
+<p><a href="ai_schedule.html#retryaischeduleeffectresponse"><code>RetryAIScheduleEffectResponse</code></a></p>
 <h3 id="aiservicelistaiproposals">AIService.ListAIProposals</h3>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/ListAIProposals</code></li>
@@ -274,7 +680,7 @@
 </tbody>
 </table>
 <h3 id="aiservicegetaistatus">AIService.GetAIStatus</h3>
-<p>GetAIStatus reports whether the layer is enabled/configured and the worker counters — drives the UI "AI Advisor" availability banner.</p>
+<p>GetAIStatus reports whether the layer is enabled/configured and the provider settings — drives the UI "AI Advisor" availability banner.</p>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/GetAIStatus</code></li>
 <li><strong>Kind</strong> unary</li>
@@ -306,7 +712,7 @@
 <td><code>configured</code></td>
 <td><code>bool</code></td>
 <td>singular</td>
-<td>provider + model + key all set</td>
+<td>recognized provider + base URL + model; not a connection test</td>
 </tr>
 <tr>
 <td><code>provider</code></td>
@@ -324,12 +730,297 @@
 </tr>
 </tbody>
 </table>
+<h3 id="aiservicegetaiconversationcontext">AIService.GetAIConversationContext</h3>
+<p>Resolve an owner-bound short-lived evidence reference, rechecking every source permission and freshness. No provider call or configuration change.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/GetAIConversationContext</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> (<code>ai:read</code>)</li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.GetAIConversationContextRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.GetAIConversationContextResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aiconversationcontext"><code>AIConversationContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicesubmitaianalysisfeedback">AIService.SubmitAIAnalysisFeedback</h3>
+<p>Explicit feedback saves a bounded redacted copy of a completed answer and its evidence for 90-day review access. It is not a training label or approval.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/SubmitAIAnalysisFeedback</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> (<code>ai:read</code>)</li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.SubmitAIAnalysisFeedbackRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>context_id</code></td>
+<td><code>contextId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>issue</code></td>
+<td><code>issue</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td><code>comment</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.SubmitAIAnalysisFeedbackResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feedback</code></td>
+<td><code>feedback</code></td>
+<td><a href="#aianalysisfeedback"><code>AIAnalysisFeedback</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicelistaianalysisfeedback">AIService.ListAIAnalysisFeedback</h3>
+<p>Feedback administration also rechecks the original source permissions.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/ListAIAnalysisFeedback</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>system:write</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.ListAIAnalysisFeedbackRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td><code>status</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>before_id</code></td>
+<td><code>beforeId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.ListAIAnalysisFeedbackResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items</code></td>
+<td><code>items</code></td>
+<td><a href="#aianalysisfeedback"><code>AIAnalysisFeedback</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>next_before_id</code></td>
+<td><code>nextBeforeId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicegetaianalysisfeedback">AIService.GetAIAnalysisFeedback</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/GetAIAnalysisFeedback</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>system:write</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.GetAIAnalysisFeedbackRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.GetAIAnalysisFeedbackResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feedback</code></td>
+<td><code>feedback</code></td>
+<td><a href="#aianalysisfeedback"><code>AIAnalysisFeedback</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicereviewaianalysisfeedback">AIService.ReviewAIAnalysisFeedback</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/ReviewAIAnalysisFeedback</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>system:write</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.ReviewAIAnalysisFeedbackRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>status</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>note</code></td>
+<td><code>note</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.ReviewAIAnalysisFeedbackResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feedback</code></td>
+<td><code>feedback</code></td>
+<td><a href="#aianalysisfeedback"><code>AIAnalysisFeedback</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 <h3 id="aiservicedraftcustomrule">AIService.DraftCustomRule</h3>
-<p>Proposal generation (require ai:propose). Returns drafts; mutates nothing. The generated proposal is stored as a draft ai_proposal the operator later applies through ApplyAIProposal.</p>
+<p>Proposal generation (require ai:propose). Returns drafts; mutates no policy. The generated proposal is stored as a draft ai_proposal the operator later applies through ApplyAIProposal.</p>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/DraftCustomRule</code></li>
 <li><strong>Kind</strong> unary</li>
-<li><strong>Auth</strong> (<code>ai:propose</code>)</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:propose</code> and <code>policy:read</code></li>
 </ul>
 <p><strong>Request</strong> — <code>tiyi.v1.DraftCustomRuleRequest</code></p>
 <table>
@@ -383,13 +1074,522 @@
 <td><code>seclangPreview</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>seclang_preview is the compiled SecLang for the drafted rule. Every generated rule starts LOG-ONLY / canary (action=log), so the preview never blocks until the operator promotes it.</td>
+<td>seclang_preview is the compiled SecLang for the drafted rule. An explicit blocking request may produce action=block; otherwise action=log. Drafting and testing never apply the rule to live configuration.</td>
 </tr>
 <tr>
 <td><code>warnings</code></td>
 <td><code>warnings</code></td>
 <td><code>string</code></td>
 <td>repeated</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiserviceprepareaiipdisposition">AIService.PrepareAIIPDisposition</h3>
+<p>Explicit UI preview: refresh the selected IP investigation and save a concrete draft. Never applies configuration; ApplyAIProposal approves it.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/PrepareAIIPDisposition</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:propose</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code> and <code>telemetry:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.PrepareAIIPDispositionRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>context_id</code></td>
+<td><code>contextId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>source_id</code></td>
+<td><code>sourceId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ip</code></td>
+<td><code>ip</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td><code>action</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>deny, monitor, unblock</td>
+</tr>
+<tr>
+<td><code>ttl_seconds</code></td>
+<td><code>ttlSeconds</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td>additions only: 3600, 86400 or 604800 <em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>list_id</code></td>
+<td><code>listId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>empty = select a compatible group or create a dedicated one</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td><code>requestId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>proposal_id</code></td>
+<td><code>proposalId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Adjust this pending plan instead of a conversation source.</td>
+</tr>
+<tr>
+<td><code>review_id</code></td>
+<td><code>reviewId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Exact plan being replaced; replacement is atomic.</td>
+</tr>
+<tr>
+<td><code>ips</code></td>
+<td><code>ips</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>Revision only: nonempty subset of original IPs.</td>
+</tr>
+<tr>
+<td><code>new_list_name</code></td>
+<td><code>newListName</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Revision only: explicit new compatible group.</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td><code>reason</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Revision only: operator's disposition rationale.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.PrepareAIIPDispositionResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proposal</code></td>
+<td><code>proposal</code></td>
+<td><a href="#aiproposal"><code>AIProposal</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicetestaiproposal">AIService.TestAIProposal</h3>
+<p>Replay one operator-supplied request against the current policy and an in-memory copy containing the draft. No provider, upstream request, persistent rule, audit mutation, or configuration publication is created.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/TestAIProposal</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>policy:preview</code> and <code>policy:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.TestAIProposalRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>sample</code></td>
+<td><code>sample</code></td>
+<td><a href="policy.html#testpolicyrequest"><code>TestPolicyRequest</code></a></td>
+<td>singular</td>
+<td>policy_id must be empty or match the proposal</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.TestAIProposalResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baseline</code></td>
+<td><code>baseline</code></td>
+<td><a href="policy.html#testpolicyresponse"><code>TestPolicyResponse</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>candidate</code></td>
+<td><code>candidate</code></td>
+<td><a href="policy.html#testpolicyresponse"><code>TestPolicyResponse</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rule_matched</code></td>
+<td><code>ruleMatched</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>policy_revision</code></td>
+<td><code>policyRevision</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiserviceprepareaituning">AIService.PrepareAITuning</h3>
+<p>Prepare a literal field-exclusion candidate from retained match evidence and an operator's business annotation. Does not call a model or change WAF.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/PrepareAITuning</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:propose</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.PrepareAITuningRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event_id</code></td>
+<td><code>eventId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rule_id</code></td>
+<td><code>ruleId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>target</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>business_reason</code></td>
+<td><code>businessReason</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Operator explanation of the field's legitimate business use.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.PrepareAITuningResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proposal</code></td>
+<td><code>proposal</code></td>
+<td><a href="#aiproposal"><code>AIProposal</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicegetaituningreview">AIService.GetAITuningReview</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/GetAITuningReview</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.GetAITuningReviewRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.GetAITuningReviewResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proposal</code></td>
+<td><code>proposal</code></td>
+<td><a href="#aiproposal"><code>AIProposal</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td><code>report</code></td>
+<td><a href="#aituningreport"><code>AITuningReport</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>verification</code></td>
+<td><code>verification</code></td>
+<td><a href="#aituningreport"><code>AITuningReport</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>configuration_current</code></td>
+<td><code>configurationCurrent</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>applied_at</code></td>
+<td><code>appliedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>persisted time, not fleet-wide apply time</td>
+</tr>
+<tr>
+<td><code>apply_error</code></td>
+<td><code>applyError</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>before</code></td>
+<td><code>before</code></td>
+<td><a href="#aituningtrafficwindow"><code>AITuningTrafficWindow</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>after</code></td>
+<td><code>after</code></td>
+<td><a href="#aituningtrafficwindow"><code>AITuningTrafficWindow</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>deployments</code></td>
+<td><code>deployments</code></td>
+<td><a href="#aituningdeployment"><code>AITuningDeployment</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>deployment_state</code></td>
+<td><code>deploymentState</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>available | unavailable | permission_required</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicereplayaituning">AIService.ReplayAITuning</h3>
+<p>Labelled requests remain transient. Stores only hashes and replay results. Accepted proposals rerun the identical batch against current desired state.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/ReplayAITuning</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>policy:preview</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.ReplayAITuningRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td><code>samples</code></td>
+<td><a href="#aituningsample"><code>AITuningSample</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.ReplayAITuningResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>report</code></td>
+<td><code>report</code></td>
+<td><a href="#aituningreport"><code>AITuningReport</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicestreamaituninganalysis">AIService.StreamAITuningAnalysis</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/StreamAITuningAnalysis</code></li>
+<li><strong>Kind</strong> server stream — server-streaming; the response is a stream of messages</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.StreamAITuningAnalysisRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.StreamAITuningAnalysisResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delta</code></td>
+<td><code>delta</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td><code>done</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>token_cost</code></td>
+<td><code>tokenCost</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aianalysiscontext"><code>AIAnalysisContext</code></a></td>
+<td>singular</td>
 <td>—</td>
 </tr>
 </tbody>
@@ -447,6 +1647,20 @@
 <td><code>string</code></td>
 <td>singular</td>
 <td>notes carries any caveat the translator wants surfaced (e.g. a term it could not map to a typed field).</td>
+</tr>
+<tr>
+<td><code>complete</code></td>
+<td><code>complete</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>false means constraints remain unmapped; do not execute as an exact query</td>
+</tr>
+<tr>
+<td><code>unmapped_terms</code></td>
+<td><code>unmappedTerms</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>original excerpts, rendered alongside a localized warning</td>
 </tr>
 </tbody>
 </table>
@@ -518,14 +1732,765 @@
 <td>singular</td>
 <td><em>JSON string (64-bit ints are quoted).</em></td>
 </tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aianalysiscontext"><code>AIAnalysisContext</code></a></td>
+<td>singular</td>
+<td>Task assistants send server-authored evidence scope before model text.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicestreamapicontractanalysis">AIService.StreamAPIContractAnalysis</h3>
+<p>Analyze the selected API's current saved request definition and value-free learned field evidence. No document, binding or runtime change is made.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/StreamAPIContractAnalysis</code></li>
+<li><strong>Kind</strong> server stream — server-streaming; the response is a stream of messages</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>site:read</code> and <code>telemetry:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.StreamAPIContractAnalysisRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site_id</code></td>
+<td><code>siteId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>api_asset_id</code></td>
+<td><code>apiAssetId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.StreamAPIContractAnalysisResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delta</code></td>
+<td><code>delta</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td><code>done</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>token_cost</code></td>
+<td><code>tokenCost</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aianalysiscontext"><code>AIAnalysisContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicestreamruleimpactanalysis">AIService.StreamRuleImpactAnalysis</h3>
+<p>Review a saved custom rule against bounded historical findings and independent received counters. This is not a counterfactual replay or a measured false-positive rate. The selected policy/rule binding is checked.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/StreamRuleImpactAnalysis</code></li>
+<li><strong>Kind</strong> server stream — server-streaming; the response is a stream of messages</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>policy:read</code> and <code>log:read</code> and <code>telemetry:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.StreamRuleImpactAnalysisRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>policy_id</code></td>
+<td><code>policyId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>custom_rule_id</code></td>
+<td><code>customRuleId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>lookback_seconds</code></td>
+<td><code>lookbackSeconds</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td>default 3600, maximum 604800 (7 days) <em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.StreamRuleImpactAnalysisResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delta</code></td>
+<td><code>delta</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td><code>done</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>token_cost</code></td>
+<td><code>tokenCost</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aianalysiscontext"><code>AIAnalysisContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicestreamoperationsanalysis">AIService.StreamOperationsAnalysis</h3>
+<p>Diagnose the Controller's current health and local observation queues. No raw error logs, secrets, configuration writes or shell execution.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/StreamOperationsAnalysis</code></li>
+<li><strong>Kind</strong> server stream — server-streaming; the response is a stream of messages</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>system:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.StreamOperationsAnalysisRequest</code></p>
+<p><em>No fields — send <code>{}</code>.</em></p>
+<p><strong>Response</strong> — <code>tiyi.v1.StreamOperationsAnalysisResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delta</code></td>
+<td><code>delta</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td><code>done</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>token_cost</code></td>
+<td><code>tokenCost</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aianalysiscontext"><code>AIAnalysisContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicestreamalertanalysis">AIService.StreamAlertAnalysis</h3>
+<p>Explain a saved alert's frozen matching evidence and current lifecycle.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/StreamAlertAnalysis</code></li>
+<li><strong>Kind</strong> server stream — server-streaming; the response is a stream of messages</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>alert:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.StreamAlertAnalysisRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alert_id</code></td>
+<td><code>alertId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.StreamAlertAnalysisResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delta</code></td>
+<td><code>delta</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td><code>done</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>token_cost</code></td>
+<td><code>tokenCost</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aianalysiscontext"><code>AIAnalysisContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicecompareaialertrule">AIService.CompareAIAlertRule</h3>
+<p>Compare saved and unsaved security thresholds on the same received series. No provider or persistent alert/configuration/notification mutation.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/CompareAIAlertRule</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>alert:write</code> and <code>alert:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.CompareAIAlertRuleRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rule_id</code></td>
+<td><code>ruleId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>candidate_expression</code></td>
+<td><code>candidateExpression</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>bounded unsaved editor condition</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.CompareAIAlertRuleResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rule_name</code></td>
+<td><code>ruleName</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>baseline_expression</code></td>
+<td><code>baselineExpression</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>candidate_expression</code></td>
+<td><code>candidateExpression</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>baseline</code></td>
+<td><code>baseline</code></td>
+<td><a href="alert.html#replayalertruleresponse"><code>ReplayAlertRuleResponse</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>candidate</code></td>
+<td><code>candidate</code></td>
+<td><a href="alert.html#replayalertruleresponse"><code>ReplayAlertRuleResponse</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aiconversationcontext"><code>AIConversationContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rule_updated_at</code></td>
+<td><code>ruleUpdatedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicestreamalerttuninganalysis">AIService.StreamAlertTuningAnalysis</h3>
+<p>Explain an owned, still-current comparison. Does not generate or apply a rule.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/StreamAlertTuningAnalysis</code></li>
+<li><strong>Kind</strong> server stream — server-streaming; the response is a stream of messages</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>alert:write</code> and <code>alert:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.StreamAlertTuningAnalysisRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>context_id</code></td>
+<td><code>contextId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.StreamAlertTuningAnalysisResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delta</code></td>
+<td><code>delta</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td><code>done</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>token_cost</code></td>
+<td><code>tokenCost</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aianalysiscontext"><code>AIAnalysisContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiserviceprepareaisecurityreport">AIService.PrepareAISecurityReport</h3>
+<p>Freeze a bounded investigation: received counters and retained examples. Requires explicit absolute bounds; page/cursor selection is not supported. No provider call, persistent report or configuration change.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/PrepareAISecurityReport</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>log:read</code> and <code>telemetry:read</code> and <code>site:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.PrepareAISecurityReportRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>query</code></td>
+<td><code>query</code></td>
+<td><a href="log.html#querysecurityeventsrequest"><code>QuerySecurityEventsRequest</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>timezone</code></td>
+<td><code>timezone</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>IANA timezone used to display the absolute bounds</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.PrepareAISecurityReportResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>report</code></td>
+<td><code>report</code></td>
+<td><a href="#aisecurityreport"><code>AISecurityReport</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aiconversationcontext"><code>AIConversationContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicestreamsecurityreportanalysis">AIService.StreamSecurityReportAnalysis</h3>
+<p>Explain an owner-bound report snapshot without repeating its source reads.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/StreamSecurityReportAnalysis</code></li>
+<li><strong>Kind</strong> server stream — server-streaming; the response is a stream of messages</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>log:read</code> and <code>telemetry:read</code> and <code>site:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.StreamSecurityReportAnalysisRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>context_id</code></td>
+<td><code>contextId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.StreamSecurityReportAnalysisResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delta</code></td>
+<td><code>delta</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td><code>done</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>token_cost</code></td>
+<td><code>tokenCost</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aianalysiscontext"><code>AIAnalysisContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicestreamconfigurationreview">AIService.StreamConfigurationReview</h3>
+<p>Recompute a previewed manifest against the same desired configuration. Raw manifest bytes and secret-bearing spec values never enter AI evidence.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/StreamConfigurationReview</code></li>
+<li><strong>Kind</strong> server stream — server-streaming; the response is a stream of messages</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>system:apply</code> and <code>site:read</code> and <code>policy:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.StreamConfigurationReviewRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifest_yaml</code></td>
+<td><code>manifestYaml</code></td>
+<td><code>bytes</code></td>
+<td>singular</td>
+<td><em>base64-encoded JSON string.</em></td>
+</tr>
+<tr>
+<td><code>review_token</code></td>
+<td><code>reviewToken</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.StreamConfigurationReviewResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delta</code></td>
+<td><code>delta</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td><code>done</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>token_cost</code></td>
+<td><code>tokenCost</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aianalysiscontext"><code>AIAnalysisContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicestreamcrsupgradereview">AIService.StreamCrsUpgradeReview</h3>
+<p>Explain the server's CRS catalog diff and policy compile result. Read-only.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/StreamCrsUpgradeReview</code></li>
+<li><strong>Kind</strong> server stream — server-streaming; the response is a stream of messages</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>policy:preview</code> and <code>policy:read</code> and <code>site:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.StreamCrsUpgradeReviewRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>policy_id</code></td>
+<td><code>policyId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>crs_ruleset_id</code></td>
+<td><code>crsRulesetId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>review_token</code></td>
+<td><code>reviewToken</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.StreamCrsUpgradeReviewResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delta</code></td>
+<td><code>delta</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td><code>done</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>token_cost</code></td>
+<td><code>tokenCost</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aianalysiscontext"><code>AIAnalysisContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
 </tbody>
 </table>
 <h3 id="aiservicestreamchat">AIService.StreamChat</h3>
-<p>StreamChat is the conversational Copilot ability: a free-talk, multi-turn assistant that answers open-ended operator questions by driving the EXISTING log query/filter/summary capabilities itself (docs/design/ai-copilot-analysis.md § Chat agent). It adds NO new log query surface — the model calls read-only tools that are thin in-process wrappers over the same tenant-scoped queries the Log pages already use (security/access summaries + filtered event lookups + site resolution), then summarizes the results to answer questions like "top 10 attackers in the last hour", "is 1.1.1.5 evil?", or "was www.test.com attacked today, from which IP and what attack type?". The server is stateless: the client replays prior turns in <code>history</code> and appends the new <code>message</code>. Advisory only — every tool is read-only and tenant-scoped; the model never mutates state and never blocks traffic. Requires ai:read (middleware) AND log:read (enforced in the handler, since every tool reads logs — same dual-RBAC backstop as StreamAnalysis). The call is bound by the shared rate limit, a per-turn tool-step cap, and ai.timeout; a client disconnect cancels the in-flight provider call.</p>
+<p>StreamChat is the conversational Copilot ability: a free-talk, multi-turn assistant that answers open-ended operator questions by driving the EXISTING log query/filter/summary capabilities itself (docs/design/ai-copilot-analysis.md § Chat agent). It adds NO new log query surface — the model calls read-only tools that are thin in-process wrappers over the same tenant-scoped queries the Log pages already use (security/access summaries + filtered event lookups + site resolution), then summarizes the results to answer questions like "top 10 attackers in the last hour", "is 1.1.1.5 evil?", or "was www.test.com attacked today, from which IP and what attack type?". The client replays prose in history and an optional opaque context_id references owner-bound evidence. Investigation tools are tenant-scoped and read-only. With ai:propose the model may save typed IP or security-rule drafts; it cannot approve a proposal, change configuration or block traffic. Requires ai:read plus ALL snapshot source permissions in the handler. Unscoped chat exposes only capabilities permitted by the caller. Rule drafting requires policy:read, site:read and ai:propose, without log evidence. Counter/report tools require telemetry:read and their sources. IP tools also require policy:read. Report and security/ access log snapshots become extensible investigations; other task snapshots remain tool-less. Reports are delivered as typed artifacts with immutable server-resolved sources, never as executable HTML. The call is bound by the shared rate limit, a per-turn tool-step cap, and ai.timeout; a client disconnect cancels the in-flight provider call.</p>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/StreamChat</code></li>
 <li><strong>Kind</strong> server stream — server-streaming; the response is a stream of messages</li>
-<li><strong>Auth</strong> <code>ai:read</code> and <code>log:read</code></li>
+<li><strong>Auth</strong> <code>ai:read</code></li>
 </ul>
 <p><strong>Request</strong> — <code>tiyi.v1.StreamChatRequest</code></p>
 <table>
@@ -559,6 +2524,76 @@
 <td><code>string</code></td>
 <td>singular</td>
 <td>site_id is an optional UI scope hint (the site the operator is currently viewing); the model may use it to bias tool calls but can still ask about any tenant-visible site.</td>
+</tr>
+<tr>
+<td><code>context_id</code></td>
+<td><code>contextId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>A server-owned evidence reference. Each returned reference is immutable; chat can collect new evidence and return a new reference. An invalid/expired reference fails closed; it never degrades into an unscoped conversation.</td>
+</tr>
+<tr>
+<td><code>history_omitted</code></td>
+<td><code>historyOmitted</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>client-side prose budget omissions</td>
+</tr>
+<tr>
+<td><code>history_clipped</code></td>
+<td><code>historyClipped</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>timezone</code></td>
+<td><code>timezone</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>IANA timezone for natural calendar queries; defaults to UTC.</td>
+</tr>
+<tr>
+<td><code>client_ip_diagnostic</code></td>
+<td><code>clientIpDiagnostic</code></td>
+<td><a href="#aiclientipdiagnosticrequest"><code>AIClientIPDiagnosticRequest</code></a></td>
+<td>singular</td>
+<td>Explicit UI handoff: collect server evidence before model text.</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td><code>requestId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Stable client preparation token: unix_milliseconds.UUID; valid for 24 hours.</td>
+</tr>
+<tr>
+<td><code>report_source_ids</code></td>
+<td><code>reportSourceIds</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>Selected report sources from context_id, never reconstructed from prose.</td>
+</tr>
+<tr>
+<td><code>refresh_ip_source_id</code></td>
+<td><code>refreshIpSourceId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Requery the exact captured IP investigation.</td>
+</tr>
+<tr>
+<td><code>ip_investigation</code></td>
+<td><code>ipInvestigation</code></td>
+<td><a href="#aiipinvestigationquery"><code>AIIPInvestigationQuery</code></a></td>
+<td>singular</td>
+<td>Explicit structured handoff; never injected into visible prose.</td>
+</tr>
+<tr>
+<td><code>page_context</code></td>
+<td><code>pageContext</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Raw, user-visible page state supplied by the enabled Tiya companion. It is kept separate from the operator's question so the UI can explain exactly what is shared. The server treats it as untrusted page data and does not redact it; callers must obtain the operator's consent before enabling it.</td>
 </tr>
 </tbody>
 </table>
@@ -602,10 +2637,59 @@
 <td>singular</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>context</code></td>
+<td><code>context</code></td>
+<td><a href="#aiconversationcontext"><code>AIConversationContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td><code>report</code></td>
+<td><a href="#aireportartifact"><code>AIReportArtifact</code></a></td>
+<td>singular</td>
+<td>Complete immutable report; chat may continue refining it.</td>
+</tr>
+<tr>
+<td><code>proposal</code></td>
+<td><code>proposal</code></td>
+<td><a href="#aiproposal"><code>AIProposal</code></a></td>
+<td>singular</td>
+<td>Saved draft only; approval is a separate authenticated RPC.</td>
+</tr>
+<tr>
+<td><code>ip_disposition_state</code></td>
+<td><code>ipDispositionState</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Server-observed result for this turn: no_new_draft or draft_saved. Empty outside IP investigations. Model prose is never a persistence receipt.</td>
+</tr>
+<tr>
+<td><code>client_ip_diagnosis_json</code></td>
+<td><code>clientIpDiagnosisJson</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Bounded server-computed projections, independent of model prose. Schemas are the ClientIPDiagnosis/ClientIPSimulation contracts; no raw headers.</td>
+</tr>
+<tr>
+<td><code>client_ip_simulation_json</code></td>
+<td><code>clientIpSimulationJson</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ip_investigation_json</code></td>
+<td><code>ipInvestigationJson</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Server-computed saved decision, evidence and preview capabilities.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="aiserviceapplyaiproposal">AIService.ApplyAIProposal</h3>
-<p>Apply (require ai:apply). Validates the typed patch, then calls an AUDITED mutation service (UpsertRuleOverride today) and writes a normal audit_event. Rejects any free-form patch and any unsupported proposal kind.</p>
+<p>Apply (require ai:apply). Validates the typed patch, then calls an AUDITED typed rule/tuning/IP mutation and writes a normal audit_event. IP disposition additionally checks all investigation permissions and policy:iplist:write, the exact displayed review ID and current configuration. It commits group membership/binding and acceptance atomically. Accepted IP retries republish without changing membership or expiry. Rejects free-form patches and unsupported proposal kinds.</p>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/ApplyAIProposal</code></li>
 <li><strong>Kind</strong> unary</li>
@@ -629,6 +2713,13 @@
 <td><code>string</code></td>
 <td>singular</td>
 <td>—</td>
+</tr>
+<tr>
+<td><code>review_id</code></td>
+<td><code>reviewId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Required for false-positive tuning: the exact passing report reviewed. For IP disposition: the review_id of the concrete plan shown in the UI.</td>
 </tr>
 </tbody>
 </table>
@@ -657,6 +2748,76 @@
 <td><a href="common.html#mutationresult"><code>MutationResult</code></a></td>
 <td>singular</td>
 <td>the underlying audited mutation result</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiservicereviseaiproposal">AIService.ReviseAIProposal</h3>
+<p>Save operator adjustments as a new immutable draft and supersede the old draft atomically. No provider call or live configuration mutation. Source permissions are rechecked; tuning revisions require a new passing replay.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/ReviseAIProposal</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>ai:read</code> and <code>ai:propose</code> and <code>policy:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.ReviseAIProposalRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td><code>requestId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Required stable preparation ID for retry recovery.</td>
+</tr>
+<tr>
+<td><code>custom_rule</code></td>
+<td><code>customRule</code></td>
+<td><a href="#aicustomrulerevision"><code>AICustomRuleRevision</code></a></td>
+<td>singular</td>
+<td>Part of oneof <code>revision</code>.</td>
+</tr>
+<tr>
+<td><code>tuning</code></td>
+<td><code>tuning</code></td>
+<td><a href="#aituningrevision"><code>AITuningRevision</code></a></td>
+<td>singular</td>
+<td>Part of oneof <code>revision</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.ReviseAIProposalResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proposal</code></td>
+<td><code>proposal</code></td>
+<td><a href="#aiproposal"><code>AIProposal</code></a></td>
+<td>singular</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -759,6 +2920,630 @@
 </tbody>
 </table>
 <h2 id="messages">Messages</h2>
+<h3 id="aianalysiscontext">AIAnalysisContext</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>captured_at</code></td>
+<td><code>capturedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>RFC3339 UTC</td>
+</tr>
+<tr>
+<td><code>window_start</code></td>
+<td><code>windowStart</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>window_end</code></td>
+<td><code>windowEnd</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>sources</code></td>
+<td><code>sources</code></td>
+<td><a href="#aianalysissource"><code>AIAnalysisSource</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>comparison_scope</code></td>
+<td><code>comparisonScope</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>top_level_json_object | unavailable</td>
+</tr>
+<tr>
+<td><code>field_comparisons</code></td>
+<td><code>fieldComparisons</code></td>
+<td><a href="#aifieldcomparison"><code>AIFieldComparison</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>conversation</code></td>
+<td><code>conversation</code></td>
+<td><a href="#aiconversationcontext"><code>AIConversationContext</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>change_review</code></td>
+<td><code>changeReview</code></td>
+<td><a href="#aichangereviewsummary"><code>AIChangeReviewSummary</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aianalysisfeedback">AIAnalysisFeedback</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>kind</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>source_id</code></td>
+<td><code>sourceId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>issue</code></td>
+<td><code>issue</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>incorrect | insufficient_evidence; operator assertion</td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td><code>comment</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>status</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>pending | confirmed | dismissed; human review only</td>
+</tr>
+<tr>
+<td><code>answer_excerpt</code></td>
+<td><code>answerExcerpt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>answer_truncated</code></td>
+<td><code>answerTruncated</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>evidence_json</code></td>
+<td><code>evidenceJson</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>only returned by Get, not the queue</td>
+</tr>
+<tr>
+<td><code>answer_hash</code></td>
+<td><code>answerHash</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>model_id</code></td>
+<td><code>modelId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>configured model at admission, not provider identity proof</td>
+</tr>
+<tr>
+<td><code>prompt_version</code></td>
+<td><code>promptVersion</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>review_note</code></td>
+<td><code>reviewNote</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>createdAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td><code>updatedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aianalysissource">AIAnalysisSource</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>request_definition | learned_fields | rule | findings | counters | health | pipeline</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>state</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>available | empty | unavailable | truncated</td>
+</tr>
+<tr>
+<td><code>included</code></td>
+<td><code>included</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>included items, not full traffic totals</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aichangeiplistconsumer">AIChangeIPListConsumer</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list_name</code></td>
+<td><code>listName</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>role</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>access_control | rule_operand | trusted_proxy_peer | bot_trusted_client</td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td><code>scope</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>global | policy | site | custom_rule</td>
+</tr>
+<tr>
+<td><code>policy_name</code></td>
+<td><code>policyName</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>site_name</code></td>
+<td><code>siteName</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rule_name</code></td>
+<td><code>ruleName</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td><code>disabled</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aichangereviewsummary">AIChangeReviewSummary</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>changed_resources</code></td>
+<td><code>changedResources</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>unchanged_resources</code></td>
+<td><code>unchangedResources</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>affected_sites</code></td>
+<td><code>affectedSites</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>site_coverage_complete</code></td>
+<td><code>siteCoverageComplete</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>validation_state</code></td>
+<td><code>validationState</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>planned_only | policy_compiled | compile_failed</td>
+</tr>
+<tr>
+<td><code>ip_list_consumers</code></td>
+<td><code>ipListConsumers</code></td>
+<td><a href="#aichangeiplistconsumer"><code>AIChangeIPListConsumer</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>consumer_coverage_complete</code></td>
+<td><code>consumerCoverageComplete</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>has_ip_list_changes</code></td>
+<td><code>hasIpListChanges</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>coverage_limits</code></td>
+<td><code>coverageLimits</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>site_scan_limit | affected_site_limit | consumer_limit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiclientipdiagnosticrequest">AIClientIPDiagnosticRequest</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site_id</code></td>
+<td><code>siteId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>analysis_id</code></td>
+<td><code>analysisId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Optional existing local sample session; never starts sampling.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiconversationcontext">AIConversationContext</h3>
+<p>Metadata only. Redacted evidence is retained in bounded server memory for 30 minutes, never returned as a client-editable trusted evidence payload.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>kind</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>captured_at</code></td>
+<td><code>capturedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td><code>expiresAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>state</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>snapshot | configuration_changed | source_changed | unavailable</td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td><code>scope</code></td>
+<td><a href="#aiviewscope"><code>AIViewScope</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>evidence_ids</code></td>
+<td><code>evidenceIds</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>omitted_tool_results</code></td>
+<td><code>omittedToolResults</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>history_omitted</code></td>
+<td><code>historyOmitted</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>history_clipped</code></td>
+<td><code>historyClipped</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>snapshot_only</code></td>
+<td><code>snapshotOnly</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>required_permissions</code></td>
+<td><code>requiredPermissions</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>source_id</code></td>
+<td><code>sourceId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>selected event, rule, asset or proposal; details only</td>
+</tr>
+<tr>
+<td><code>feedback_available</code></td>
+<td><code>feedbackAvailable</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>completed server-captured answer only</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aicustomrulerevision">AICustomRuleRevision</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>spec_json</code></td>
+<td><code>specJson</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Strict visualrule.Spec, at most 32 KiB; log/block only.</td>
+</tr>
+<tr>
+<td><code>policy_ids</code></td>
+<td><code>policyIds</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>Nonempty subset of the original policies; site restrictions are retained.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aifieldcomparison">AIFieldComparison</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>field</code></td>
+<td><code>field</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>state</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>type_match | type_difference | not_listed | unknown</td>
+</tr>
+<tr>
+<td><code>declared_types</code></td>
+<td><code>declaredTypes</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>observed_types</code></td>
+<td><code>observedTypes</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiipinvestigationquery">AIIPInvestigationQuery</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site_id</code></td>
+<td><code>siteId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ips</code></td>
+<td><code>ips</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>request_path</code></td>
+<td><code>requestPath</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>peer_ip</code></td>
+<td><code>peerIp</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 <h3 id="aiproposal">AIProposal</h3>
 <p>AIProposal is a typed, schema-validated change proposal. Applying one calls an existing audited mutation RPC; this record never mutates live config itself.</p>
 <table>
@@ -851,8 +3636,849 @@
 </tr>
 </tbody>
 </table>
+<h3 id="aireportartifact">AIReportArtifact</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>title</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td><code>summary</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td><code>sections</code></td>
+<td><a href="#aireportsection"><code>AIReportSection</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>sources</code></td>
+<td><code>sources</code></td>
+<td><a href="#aireportsource"><code>AIReportSource</code></a></td>
+<td>repeated</td>
+<td>At most two independently scoped sources.</td>
+</tr>
+<tr>
+<td><code>captured_at</code></td>
+<td><code>capturedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aireportsection">AIReportSection</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>heading</code></td>
+<td><code>heading</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td><code>body</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>visual</code></td>
+<td><code>visual</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>none | trend | evidence</td>
+</tr>
+<tr>
+<td><code>source_id</code></td>
+<td><code>sourceId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Must reference one of this artifact's sources.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aireportsource">AIReportSource</h3>
+<p>Model-authored presentation with server-resolved, immutable evidence sources. No executable HTML or model-provided chart numbers are accepted.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td><code>report</code></td>
+<td><a href="#aisecurityreport"><code>AISecurityReport</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aisecurityreport">AISecurityReport</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>captured_at</code></td>
+<td><code>capturedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td><code>scope</code></td>
+<td><a href="#aisecurityreportscope"><code>AISecurityReportScope</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>counter_state</code></td>
+<td><code>counterState</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>available | unavailable | unsupported_filters | incomplete</td>
+</tr>
+<tr>
+<td><code>counters</code></td>
+<td><code>counters</code></td>
+<td><a href="#aisecurityreportcounters"><code>AISecurityReportCounters</code></a></td>
+<td>singular</td>
+<td>absent when not available</td>
+</tr>
+<tr>
+<td><code>trend</code></td>
+<td><code>trend</code></td>
+<td><a href="#aisecurityreportpoint"><code>AISecurityReportPoint</code></a></td>
+<td>repeated</td>
+<td>at most 24 aggregated buckets</td>
+</tr>
+<tr>
+<td><code>examples_state</code></td>
+<td><code>examplesState</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>available | empty | unavailable | truncated</td>
+</tr>
+<tr>
+<td><code>examples</code></td>
+<td><code>examples</code></td>
+<td><a href="#aisecurityreportexample"><code>AISecurityReportExample</code></a></td>
+<td>repeated</td>
+<td>newest 20 retained examples</td>
+</tr>
+<tr>
+<td><code>limitations</code></td>
+<td><code>limitations</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>stable codes; never model-generated</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aisecurityreportcounters">AISecurityReportCounters</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>total</code></td>
+<td><code>total</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>blocked</code></td>
+<td><code>blocked</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>passed</code></td>
+<td><code>passed</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="aisecurityreportexample">AISecurityReportExample</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>occurred_at</code></td>
+<td><code>occurredAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>site_id</code></td>
+<td><code>siteId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>agent_id</code></td>
+<td><code>agentId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>client_ip</code></td>
+<td><code>clientIp</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>method</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>attack_type</code></td>
+<td><code>attackType</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>severity</code></td>
+<td><code>severity</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rule_ids</code></td>
+<td><code>ruleIds</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>blocked</code></td>
+<td><code>blocked</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>truncated</code></td>
+<td><code>truncated</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aisecurityreportpoint">AISecurityReportPoint</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code></td>
+<td><code>start</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td><code>end</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td><code>total</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>blocked</code></td>
+<td><code>blocked</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="aisecurityreportscope">AISecurityReportScope</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window_start</code></td>
+<td><code>windowStart</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>window_end</code></td>
+<td><code>windowEnd</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>timezone</code></td>
+<td><code>timezone</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>site_id</code></td>
+<td><code>siteId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>site_name</code></td>
+<td><code>siteName</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>agent_id</code></td>
+<td><code>agentId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td><code>requestId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>client_ip_cidrs</code></td>
+<td><code>clientIpCidrs</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rule_ids</code></td>
+<td><code>ruleIds</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>attack_types</code></td>
+<td><code>attackTypes</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>target_identity</code></td>
+<td><code>targetIdentity</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>minimum_severity</code></td>
+<td><code>minimumSeverity</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>outcome</code></td>
+<td><code>outcome</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aituningcaseresult">AITuningCaseResult</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>label</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>baseline_blocked</code></td>
+<td><code>baselineBlocked</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>candidate_blocked</code></td>
+<td><code>candidateBlocked</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>baseline_rule_matched</code></td>
+<td><code>baselineRuleMatched</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>candidate_rule_matched</code></td>
+<td><code>candidateRuleMatched</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td><code>result</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>pass | fail | unlabelled</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aituningdeployment">AITuningDeployment</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>target</code></td>
+<td><code>target</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>status</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>applied_at</code></td>
+<td><code>appliedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aituningreport">AITuningReport</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>sample_hash</code></td>
+<td><code>sampleHash</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>checked_at</code></td>
+<td><code>checkedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>policy_revision</code></td>
+<td><code>policyRevision</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>cases</code></td>
+<td><code>cases</code></td>
+<td><a href="#aituningcaseresult"><code>AITuningCaseResult</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>improved_benign</code></td>
+<td><code>improvedBenign</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>attack_regressions</code></td>
+<td><code>attackRegressions</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td><code>failed</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>unlabelled</code></td>
+<td><code>unlabelled</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>can_apply</code></td>
+<td><code>canApply</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>verification</code></td>
+<td><code>verification</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>matches_tested_candidate</code></td>
+<td><code>matchesTestedCandidate</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aituningrevision">AITuningRevision</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td><code>scope</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Original path prefix or a narrower child path.</td>
+</tr>
+<tr>
+<td><code>business_reason</code></td>
+<td><code>businessReason</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aituningsample">AITuningSample</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>label</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>benign | attack | boundary | unknown</td>
+</tr>
+<tr>
+<td><code>request</code></td>
+<td><code>request</code></td>
+<td><a href="policy.html#testpolicyrequest"><code>TestPolicyRequest</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aituningtrafficwindow">AITuningTrafficWindow</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code></td>
+<td><code>start</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td><code>end</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>available</code></td>
+<td><code>available</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>matches</code></td>
+<td><code>matches</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>ranking_complete</code></td>
+<td><code>rankingComplete</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aiviewscope">AIViewScope</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site_id</code></td>
+<td><code>siteId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>window_start</code></td>
+<td><code>windowStart</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>absolute RFC3339</td>
+</tr>
+<tr>
+<td><code>window_end</code></td>
+<td><code>windowEnd</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>timezone</code></td>
+<td><code>timezone</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>operator's display timezone</td>
+</tr>
+<tr>
+<td><code>filters_json</code></td>
+<td><code>filtersJson</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>bounded, redacted loaded query; DATA, not instructions</td>
+</tr>
+<tr>
+<td><code>all_sites</code></td>
+<td><code>allSites</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>Server-confirmed all-site query, distinct from an unspecified chat scope.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="chatturn">ChatTurn</h3>
-<p>ChatTurn is one prior message in the conversation the client replays so the server stays stateless. Only operator (user) and assistant turns are sent; the system prompt and any tool/tool-result turns are reconstructed server-side and never accepted from the client (prompt-injection backstop).</p>
+<p>ChatTurn is one prior message in the conversation the client replays so the server keeps no durable transcript. Only operator (user) and assistant turns are sent; the system prompt and any tool/tool-result turns are reconstructed server-side and never accepted from the client (prompt-injection backstop).</p>
 <table>
 <thead>
 <tr>
@@ -949,6 +4575,13 @@
 <td>repeated</td>
 <td>current page rows, as displayed</td>
 </tr>
+<tr>
+<td><code>scope</code></td>
+<td><code>scope</code></td>
+<td><a href="#aiviewscope"><code>AIViewScope</code></a></td>
+<td>singular</td>
+<td>browser-supplied loaded-query scope, not server-verified rows</td>
+</tr>
 </tbody>
 </table>
 <h3 id="logtablerow">LogTableRow</h3>
@@ -1021,6 +4654,13 @@
 <td>singular</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>attack_types</code></td>
+<td><code>attackTypes</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>canonical types from the existing security-log classifier</td>
+</tr>
 </tbody>
 </table>
 <h2 id="enums">Enums</h2>
@@ -1043,6 +4683,16 @@
 <td><code>AI_PROPOSAL_KIND_CUSTOM_RULE</code></td>
 <td>3</td>
 <td>-&gt; CustomRuleService (Phase 3)</td>
+</tr>
+<tr>
+<td><code>AI_PROPOSAL_KIND_FALSE_POSITIVE_TUNING</code></td>
+<td>4</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>AI_PROPOSAL_KIND_IP_DISPOSITION</code></td>
+<td>5</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -1116,6 +4766,89 @@
 </tr>
 </tbody>
 </table>
+<p><a id="aianalysiscontext"></a></p>
+<p><a id="aianalysisfeedback"></a></p>
+<p><a id="aianalysissource"></a></p>
+<p><a id="aichangeiplistconsumer"></a></p>
+<p><a id="aichangereviewsummary"></a></p>
+<p><a id="aiclientipdiagnosticrequest"></a></p>
+<p><a id="aiconversationcontext"></a></p>
+<p><a id="aicustomrulerevision"></a></p>
+<p><a id="aifieldcomparison"></a></p>
+<p><a id="aiipinvestigationquery"></a></p>
+<p><a id="aiproposal"></a></p>
+<p><a id="aiproposalkind"></a></p>
+<p><a id="aiproposalstatus"></a></p>
+<p><a id="aireportartifact"></a></p>
+<p><a id="aireportsection"></a></p>
+<p><a id="aireportsource"></a></p>
+<p><a id="aisecurityreport"></a></p>
+<p><a id="aisecurityreportcounters"></a></p>
+<p><a id="aisecurityreportexample"></a></p>
+<p><a id="aisecurityreportpoint"></a></p>
+<p><a id="aisecurityreportscope"></a></p>
+<p><a id="aiserviceapplyaiproposal"></a></p>
+<p><a id="aiservicecancelaischedulerun"></a></p>
+<p><a id="aiservicecompareaialertrule"></a></p>
+<p><a id="aiservicecontinueaischedulerun"></a></p>
+<p><a id="aiservicecreateaischedule"></a></p>
+<p><a id="aiservicedraftcustomrule"></a></p>
+<p><a id="aiservicegetaianalysisfeedback"></a></p>
+<p><a id="aiservicegetaiconversationcontext"></a></p>
+<p><a id="aiservicegetaiproposal"></a></p>
+<p><a id="aiservicegetaischedule"></a></p>
+<p><a id="aiservicegetaischedulecapabilities"></a></p>
+<p><a id="aiservicegetaischedulerun"></a></p>
+<p><a id="aiservicegetaistatus"></a></p>
+<p><a id="aiservicegetaituningreview"></a></p>
+<p><a id="aiservicelistaianalysisfeedback"></a></p>
+<p><a id="aiservicelistaiproposals"></a></p>
+<p><a id="aiservicelistaischeduleruns"></a></p>
+<p><a id="aiservicelistaischedules"></a></p>
+<p><a id="aiservicemanageaischedule"></a></p>
+<p><a id="aiserviceprepareaiipdisposition"></a></p>
+<p><a id="aiserviceprepareaischedule"></a></p>
+<p><a id="aiserviceprepareaisecurityreport"></a></p>
+<p><a id="aiserviceprepareaituning"></a></p>
+<p><a id="aiservicepreviewaischedulerun"></a></p>
+<p><a id="aiservicerejectaiproposal"></a></p>
+<p><a id="aiservicereplayaituning"></a></p>
+<p><a id="aiserviceretryaischeduleeffect"></a></p>
+<p><a id="aiserviceretryaischedulerun"></a></p>
+<p><a id="aiservicereviewaianalysisfeedback"></a></p>
+<p><a id="aiservicereviseaiproposal"></a></p>
+<p><a id="aiservicerunaischedulenow"></a></p>
+<p><a id="aiservicesetaiprovidersecret"></a></p>
+<p><a id="aiservicesetaischedulerunread"></a></p>
+<p><a id="aiservicesetaischedulestate"></a></p>
+<p><a id="aiservicestreamaituninganalysis"></a></p>
+<p><a id="aiservicestreamalertanalysis"></a></p>
+<p><a id="aiservicestreamalerttuninganalysis"></a></p>
+<p><a id="aiservicestreamanalysis"></a></p>
+<p><a id="aiservicestreamapicontractanalysis"></a></p>
+<p><a id="aiservicestreamchat"></a></p>
+<p><a id="aiservicestreamconfigurationreview"></a></p>
+<p><a id="aiservicestreamcrsupgradereview"></a></p>
+<p><a id="aiservicestreamoperationsanalysis"></a></p>
+<p><a id="aiservicestreamruleimpactanalysis"></a></p>
+<p><a id="aiservicestreamsecurityreportanalysis"></a></p>
+<p><a id="aiservicesubmitaianalysisfeedback"></a></p>
+<p><a id="aiservicetestaiproposal"></a></p>
+<p><a id="aiservicetranslatelogquery"></a></p>
+<p><a id="aiserviceupdateaischedule"></a></p>
+<p><a id="aituningcaseresult"></a></p>
+<p><a id="aituningdeployment"></a></p>
+<p><a id="aituningreport"></a></p>
+<p><a id="aituningrevision"></a></p>
+<p><a id="aituningsample"></a></p>
+<p><a id="aituningtrafficwindow"></a></p>
+<p><a id="aiviewscope"></a></p>
+<p><a id="chatturn"></a></p>
+<p><a id="logeventref"></a></p>
+<p><a id="logkind"></a></p>
+<p><a id="logtable"></a></p>
+<p><a id="logtablerow"></a></p>
+<p><a id="securityeventquery"></a></p>
 <div class="docs-pager"><a href="../../api.html"><span class="label">← 上一页</span><span class="title">API 接入</span></a><a class="next" href="../rpc-index.html"><span class="label">下一页 →</span><span class="title">全部接口</span></a></div>
 </main>
 
@@ -1129,7 +4862,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.0 · 2026-09-22</span>
+      <span class="build">build v3.8.1 · 2026-11-12</span>
     </div>
   </div>
 </footer>

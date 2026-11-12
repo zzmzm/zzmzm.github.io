@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>policy.proto — WAF policies, rule overrides, custom rules, IP lists, rate limits, CRS — Tiyi</title>
+<title>policy.proto — WAF policies, rule overrides, custom rules, IP lists, rate limits, CRS — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Schema: tiyi.v1 · policy.proto · English guide · 中文指南 · Full RPC index" />
+<meta name="description" content="Tiyi v3.8.1 public reference: policy.proto — WAF policies, rule overrides, custom rules, IP lists, rate limits, CRS" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="../rpc-index.html">All RPCs</a></li>
         <li><a href="../permissions.html">Permissions</a></li>
         <li><a href="../cli-options.html">All CLI flags</a></li>
+        <li><a href="../../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 notes</a></li>
       </ul>
     </div>
@@ -95,10 +96,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<span class="docs-eyebrow">Tiyi v3.8.0</span>
-<!-- v3.8.0 public API reference, derived from the verified protobuf contract. -->
+<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+
 <h1 id="policyproto-waf-policies-rule-overrides-custom-rules-ip-lists-rate-limits-crs">policy.proto — WAF policies, rule overrides, custom rules, IP lists, rate limits, CRS</h1>
-<p class="lede">Schema: <code>tiyi.v1</code> · <code>policy.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../../zh/docs/api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>policy.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="policyservice">PolicyService</h3>
 <table>
@@ -892,6 +893,20 @@
 <td>repeated</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>review_token</code></td>
+<td><code>reviewToken</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>compilation_succeeded</code></td>
+<td><code>compilationSucceeded</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>False means counts are unavailable, not zero enabled/disabled rules.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="policyservicetestpolicy">PolicyService.TestPolicy</h3>
@@ -975,6 +990,13 @@
 <td>singular</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>response</code></td>
+<td><code>response</code></td>
+<td><a href="#testpolicyresponsesample"><code>TestPolicyResponseSample</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Response</strong> — <code>tiyi.v1.TestPolicyResponse</code></p>
@@ -989,6 +1011,27 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>response_evaluation</code></td>
+<td><code>responseEvaluation</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>not_provided, not_reached, headers_inspected, or body_inspected.</td>
+</tr>
+<tr>
+<td><code>response_body_inspection</code></td>
+<td><code>responseBodyInspection</code></td>
+<td><a href="#responsebodyinspection"><code>ResponseBodyInspection</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>request_inspection</code></td>
+<td><code>requestInspection</code></td>
+<td><a href="#requestinspection"><code>RequestInspection</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
 <tr>
 <td><code>blocked</code></td>
 <td><code>blocked</code></td>
@@ -1030,6 +1073,13 @@
 <td><code>int32</code></td>
 <td>singular</td>
 <td>Actual CRS blocking_inbound_anomaly_score from this transaction. Zero if evaluation did not reach the CRS blocking-score aggregation.</td>
+</tr>
+<tr>
+<td><code>rule_traces</code></td>
+<td><code>ruleTraces</code></td>
+<td><a href="#ruleevaluationtrace"><code>RuleEvaluationTrace</code></a></td>
+<td>repeated</td>
+<td>Actual generated-edge evidence. No input values or physical helper IDs.</td>
 </tr>
 </tbody>
 </table>
@@ -2003,6 +2053,259 @@
 </tr>
 </tbody>
 </table>
+<h3 id="requestinspection">RequestInspection</h3>
+<p>Value-free outcome of the saved site's native request-control simulation.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td><code>scope</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>site | policy_only</td>
+</tr>
+<tr>
+<td><code>waf_reached</code></td>
+<td><code>wafReached</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>downstream_reached</code></td>
+<td><code>downstreamReached</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>body_processor</code></td>
+<td><code>bodyProcessor</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>body_outcome</code></td>
+<td><code>bodyOutcome</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>body_complete</code></td>
+<td><code>bodyComplete</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>schema_state</code></td>
+<td><code>schemaState</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>schema_reason</code></td>
+<td><code>schemaReason</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>decisions</code></td>
+<td><code>decisions</code></td>
+<td><a href="#testprotectiondecision"><code>TestProtectionDecision</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>context_sha256</code></td>
+<td><code>contextSha256</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>site_name</code></td>
+<td><code>siteName</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>native_ip_reached</code></td>
+<td><code>nativeIpReached</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="responsebodyinspection">ResponseBodyInspection</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td><code>state</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>inspected, incomplete, or not_inspected. Independent of rule matches.</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td><code>reason</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Complete-input qualification or the reason the body was unavailable.</td>
+</tr>
+<tr>
+<td><code>buffered_bytes</code></td>
+<td><code>bufferedBytes</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ruleconditionevaluation">RuleConditionEvaluation</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>state</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>matched, not_matched, short_circuited, not_observed, or incomplete.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>target</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td><code>operator</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>kind</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>selector</code></td>
+<td><code>selector</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Configured literal selector, never a value extracted from traffic.</td>
+</tr>
+<tr>
+<td><code>operand</code></td>
+<td><code>operand</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Configured predicate operand, never an observed request value.</td>
+</tr>
+<tr>
+<td><code>negated</code></td>
+<td><code>negated</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ruleevaluationtrace">RuleEvaluationTrace</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rule_id</code></td>
+<td><code>ruleId</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>coverage</code></td>
+<td><code>coverage</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>observed, logical_only, incomplete, or not_observed.</td>
+</tr>
+<tr>
+<td><code>matched</code></td>
+<td><code>matched</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td><code>reason</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>nodes</code></td>
+<td><code>nodes</code></td>
+<td><a href="#ruleconditionevaluation"><code>RuleConditionEvaluation</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 <h3 id="testpolicymatchedrule">TestPolicyMatchedRule</h3>
 <p>TestPolicyMatchedRule breaks down one rule that matched during a policy test. Closes WAF_POLICY_DESIGN § 7.14 / deep-review item #12 — operators can now see WHICH rules contributed to a block, their score contribution, and their tags (so they know whether the match was CRS critical/error/warning).</p>
 <table>
@@ -2076,6 +2379,98 @@
 <td><code>line</code></td>
 <td><code>line</code></td>
 <td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="testpolicyresponsesample">TestPolicyResponseSample</h3>
+<p>Explicit response fixture. No upstream request is made.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td><code>status</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>Final status: 200..599. Zero is invalid; upgrades are not simulated.</td>
+</tr>
+<tr>
+<td><code>headers</code></td>
+<td><code>headers</code></td>
+<td>map&lt;<code>string</code>, <code>string</code>&gt;</td>
+<td>map</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td><code>body</code></td>
+<td><code>bytes</code></td>
+<td>optional (explicit)</td>
+<td>Presence distinguishes an omitted body from an explicitly empty entity. <em>base64-encoded JSON string.</em></td>
+</tr>
+<tr>
+<td><code>body_truncated</code></td>
+<td><code>bodyTruncated</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>Mark a captured prefix as incomplete; it cannot qualify Boolean NOT.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="testprotectiondecision">TestProtectionDecision</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code></td>
+<td><code>source</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td><code>action</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td><code>reason</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>status</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>terminal</code></td>
+<td><code>terminal</code></td>
+<td><code>bool</code></td>
 <td>singular</td>
 <td>—</td>
 </tr>
@@ -2242,7 +2637,48 @@
 </tr>
 </tbody>
 </table>
+<p><a id="arglimits"></a></p>
+<p><a id="argumentlimitaction"></a></p>
+<p><a id="bodyprocessor"></a></p>
+<p><a id="bodyprocessoroverride"></a></p>
+<p><a id="crscoresettings"></a></p>
+<p><a id="httppolicy"></a></p>
+<p><a id="httppolicyviolationaction"></a></p>
+<p><a id="policy"></a></p>
+<p><a id="policylayerkind"></a></p>
+<p><a id="policyplugin"></a></p>
+<p><a id="policyservicecreatepolicy"></a></p>
+<p><a id="policyservicecreatepolicyfromtemplate"></a></p>
+<p><a id="policyservicedeletepolicy"></a></p>
+<p><a id="policyservicediffpolicyversions"></a></p>
+<p><a id="policyservicegetpolicy"></a></p>
+<p><a id="policyservicegetpolicyversion"></a></p>
+<p><a id="policyservicelistpolicies"></a></p>
+<p><a id="policyservicelistpolicytemplates"></a></p>
+<p><a id="policyservicelistpolicyversions"></a></p>
+<p><a id="policyservicepreviewcrsimpact"></a></p>
+<p><a id="policyservicepreviewseclang"></a></p>
+<p><a id="policyservicerollbackpolicy"></a></p>
+<p><a id="policyservicesetactivecrsruleset"></a></p>
+<p><a id="policyservicesetenginestate"></a></p>
+<p><a id="policyservicetestpolicy"></a></p>
+<p><a id="policyserviceupdatepolicy"></a></p>
+<p><a id="policyserviceupdatepolicylayer"></a></p>
+<p><a id="policyversion"></a></p>
+<p><a id="previewcrschangedrule"></a></p>
+<p><a id="previewcrsimpactorphanedoverride"></a></p>
+<p><a id="previewcrsrulechange"></a></p>
+<p><a id="requestbodylimitaction"></a></p>
+<p><a id="requestinspection"></a></p>
+<p><a id="responsebodyinspection"></a></p>
+<p><a id="ruleconditionevaluation"></a></p>
+<p><a id="ruleevaluationtrace"></a></p>
+<p><a id="testpolicymatchedrule"></a></p>
+<p><a id="testpolicyresponsesample"></a></p>
+<p><a id="testprotectiondecision"></a></p>
 <div class="docs-pager"><a href="../../api.html"><span class="label">← Previous</span><span class="title">API integration</span></a><a class="next" href="../rpc-index.html"><span class="label">Next →</span><span class="title">All RPCs</span></a></div>
+<a id="testpolicyrequest"></a>
+<a id="testpolicyresponse"></a>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="On this page">
@@ -2255,7 +2691,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.0 · 2026-09-22</span>
+      <span class="build">build v3.8.1 · 2026-11-12</span>
     </div>
   </div>
 </footer>

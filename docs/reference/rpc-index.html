@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>RPC index — Tiyi</title>
+<title>RPC index — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Every RPC Tiyi serves: 309 RPCs across 26 services . Generated from the protobuf schema, so this list is complete by construction." />
+<meta name="description" content="Tiyi v3.8.1 public reference: RPC index" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="rpc-index.html" aria-current="page">All RPCs</a></li>
         <li><a href="permissions.html">Permissions</a></li>
         <li><a href="cli-options.html">All CLI flags</a></li>
+        <li><a href="../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../release-3.8.0.html">v3.8.0 notes</a></li>
       </ul>
     </div>
@@ -95,10 +96,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<span class="docs-eyebrow">Tiyi v3.8.0</span>
-<!-- v3.8.0 public API reference, derived from the verified protobuf contract. -->
+<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+
 <h1 id="rpc-index">RPC index</h1>
-<p class="lede">Every RPC Tiyi serves: <strong>310 RPCs across 26 services</strong>. Generated from the protobuf schema, so this list is complete by construction.</p>
+<p>Every RPC Tiyi serves: <strong>354 RPCs across 26 services</strong>. Generated from the protobuf schema, so this list is complete by construction.</p>
 <p><code>Auth</code> is the permission the server requires. <code>authenticated</code> means any valid session may call it; <code>public</code> means no token at all. A role holding <code>tiyi:superadmin</code> satisfies every check. See <a href="../api.html#authentication">the API guide</a> for how tokens are obtained.</p>
 <h2 id="authservice">AuthService</h2>
 <p><a href="services/auth.html#authservice">Full reference →</a> · <code>proto/tiyi/v1/auth.proto</code></p>
@@ -785,6 +786,18 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="services/rule.html#ruleoverrideservicepreviewruleoverridebatch"><code>PreviewRuleOverrideBatch</code></a></td>
+<td><code>/tiyi.v1.RuleOverrideService/PreviewRuleOverrideBatch</code></td>
+<td>unary</td>
+<td>(<code>policy:read</code>)</td>
+</tr>
+<tr>
+<td><a href="services/rule.html#ruleoverrideservicepreviewruleoverride"><code>PreviewRuleOverride</code></a></td>
+<td><code>/tiyi.v1.RuleOverrideService/PreviewRuleOverride</code></td>
+<td>unary</td>
+<td>(<code>policy:read</code>)</td>
+</tr>
+<tr>
 <td><a href="services/rule.html#ruleoverrideservicelistruleoverrides"><code>ListRuleOverrides</code></a></td>
 <td><code>/tiyi.v1.RuleOverrideService/ListRuleOverrides</code></td>
 <td>unary</td>
@@ -847,6 +860,12 @@
 <td>(<code>policy:read</code>)</td>
 </tr>
 <tr>
+<td><a href="services/rule.html#customruleservicegetcustomrulehistory"><code>GetCustomRuleHistory</code></a></td>
+<td><code>/tiyi.v1.CustomRuleService/GetCustomRuleHistory</code></td>
+<td>unary</td>
+<td><code>policy:read</code> and <code>log:read</code></td>
+</tr>
+<tr>
 <td><a href="services/rule.html#customruleservicecreatecustomrule"><code>CreateCustomRule</code></a></td>
 <td><code>/tiyi.v1.CustomRuleService/CreateCustomRule</code></td>
 <td>unary</td>
@@ -875,6 +894,18 @@
 <td><code>/tiyi.v1.CustomRuleService/PreviewCustomRule</code></td>
 <td>unary</td>
 <td>(<code>policy:preview</code>)</td>
+</tr>
+<tr>
+<td><a href="services/rule.html#customruleserviceanalyzecustomruleexpression"><code>AnalyzeCustomRuleExpression</code></a></td>
+<td><code>/tiyi.v1.CustomRuleService/AnalyzeCustomRuleExpression</code></td>
+<td>unary</td>
+<td>(<code>policy:read</code>)</td>
+</tr>
+<tr>
+<td><a href="services/rule.html#customruleservicetestcustomrulecandidate"><code>TestCustomRuleCandidate</code></a></td>
+<td><code>/tiyi.v1.CustomRuleService/TestCustomRuleCandidate</code></td>
+<td>unary</td>
+<td><code>policy:read</code> and <code>policy:preview</code></td>
 </tr>
 <tr>
 <td><a href="services/rule.html#customruleservicelistcustomruletemplates"><code>ListCustomRuleTemplates</code></a></td>
@@ -2019,6 +2050,108 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="services/ai.html#aiservicegetaischedulecapabilities"><code>GetAIScheduleCapabilities</code></a></td>
+<td><code>/tiyi.v1.AIService/GetAIScheduleCapabilities</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiserviceprepareaischedule"><code>PrepareAISchedule</code></a></td>
+<td><code>/tiyi.v1.AIService/PrepareAISchedule</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicecreateaischedule"><code>CreateAISchedule</code></a></td>
+<td><code>/tiyi.v1.AIService/CreateAISchedule</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiserviceupdateaischedule"><code>UpdateAISchedule</code></a></td>
+<td><code>/tiyi.v1.AIService/UpdateAISchedule</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicelistaischedules"><code>ListAISchedules</code></a></td>
+<td><code>/tiyi.v1.AIService/ListAISchedules</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicegetaischedule"><code>GetAISchedule</code></a></td>
+<td><code>/tiyi.v1.AIService/GetAISchedule</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicesetaischedulestate"><code>SetAIScheduleState</code></a></td>
+<td><code>/tiyi.v1.AIService/SetAIScheduleState</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicerunaischedulenow"><code>RunAIScheduleNow</code></a></td>
+<td><code>/tiyi.v1.AIService/RunAIScheduleNow</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicepreviewaischedulerun"><code>PreviewAIScheduleRun</code></a></td>
+<td><code>/tiyi.v1.AIService/PreviewAIScheduleRun</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiserviceretryaischedulerun"><code>RetryAIScheduleRun</code></a></td>
+<td><code>/tiyi.v1.AIService/RetryAIScheduleRun</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicecancelaischedulerun"><code>CancelAIScheduleRun</code></a></td>
+<td><code>/tiyi.v1.AIService/CancelAIScheduleRun</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicelistaischeduleruns"><code>ListAIScheduleRuns</code></a></td>
+<td><code>/tiyi.v1.AIService/ListAIScheduleRuns</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicegetaischedulerun"><code>GetAIScheduleRun</code></a></td>
+<td><code>/tiyi.v1.AIService/GetAIScheduleRun</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicesetaischedulerunread"><code>SetAIScheduleRunRead</code></a></td>
+<td><code>/tiyi.v1.AIService/SetAIScheduleRunRead</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicecontinueaischedulerun"><code>ContinueAIScheduleRun</code></a></td>
+<td><code>/tiyi.v1.AIService/ContinueAIScheduleRun</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicemanageaischedule"><code>ManageAISchedule</code></a></td>
+<td><code>/tiyi.v1.AIService/ManageAISchedule</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:manage</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiserviceretryaischeduleeffect"><code>RetryAIScheduleEffect</code></a></td>
+<td><code>/tiyi.v1.AIService/RetryAIScheduleEffect</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:schedule:read</code> and <code>ai:schedule:write</code></td>
+</tr>
+<tr>
 <td><a href="services/ai.html#aiservicelistaiproposals"><code>ListAIProposals</code></a></td>
 <td><code>/tiyi.v1.AIService/ListAIProposals</code></td>
 <td>unary</td>
@@ -2037,10 +2170,76 @@
 <td>(<code>ai:read</code>)</td>
 </tr>
 <tr>
+<td><a href="services/ai.html#aiservicegetaiconversationcontext"><code>GetAIConversationContext</code></a></td>
+<td><code>/tiyi.v1.AIService/GetAIConversationContext</code></td>
+<td>unary</td>
+<td>(<code>ai:read</code>)</td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicesubmitaianalysisfeedback"><code>SubmitAIAnalysisFeedback</code></a></td>
+<td><code>/tiyi.v1.AIService/SubmitAIAnalysisFeedback</code></td>
+<td>unary</td>
+<td>(<code>ai:read</code>)</td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicelistaianalysisfeedback"><code>ListAIAnalysisFeedback</code></a></td>
+<td><code>/tiyi.v1.AIService/ListAIAnalysisFeedback</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>system:write</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicegetaianalysisfeedback"><code>GetAIAnalysisFeedback</code></a></td>
+<td><code>/tiyi.v1.AIService/GetAIAnalysisFeedback</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>system:write</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicereviewaianalysisfeedback"><code>ReviewAIAnalysisFeedback</code></a></td>
+<td><code>/tiyi.v1.AIService/ReviewAIAnalysisFeedback</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>system:write</code></td>
+</tr>
+<tr>
 <td><a href="services/ai.html#aiservicedraftcustomrule"><code>DraftCustomRule</code></a></td>
 <td><code>/tiyi.v1.AIService/DraftCustomRule</code></td>
 <td>unary</td>
-<td>(<code>ai:propose</code>)</td>
+<td><code>ai:read</code> and <code>ai:propose</code> and <code>policy:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiserviceprepareaiipdisposition"><code>PrepareAIIPDisposition</code></a></td>
+<td><code>/tiyi.v1.AIService/PrepareAIIPDisposition</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:propose</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code> and <code>telemetry:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicetestaiproposal"><code>TestAIProposal</code></a></td>
+<td><code>/tiyi.v1.AIService/TestAIProposal</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>policy:preview</code> and <code>policy:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiserviceprepareaituning"><code>PrepareAITuning</code></a></td>
+<td><code>/tiyi.v1.AIService/PrepareAITuning</code></td>
+<td>unary</td>
+<td><code>ai:propose</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicegetaituningreview"><code>GetAITuningReview</code></a></td>
+<td><code>/tiyi.v1.AIService/GetAITuningReview</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicereplayaituning"><code>ReplayAITuning</code></a></td>
+<td><code>/tiyi.v1.AIService/ReplayAITuning</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>policy:preview</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicestreamaituninganalysis"><code>StreamAITuningAnalysis</code></a></td>
+<td><code>/tiyi.v1.AIService/StreamAITuningAnalysis</code></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>policy:read</code> and <code>site:read</code> and <code>log:read</code></td>
 </tr>
 <tr>
 <td><a href="services/ai.html#aiservicetranslatelogquery"><code>TranslateLogQuery</code></a></td>
@@ -2055,16 +2254,82 @@
 <td><code>ai:read</code> and <code>log:read</code></td>
 </tr>
 <tr>
+<td><a href="services/ai.html#aiservicestreamapicontractanalysis"><code>StreamAPIContractAnalysis</code></a></td>
+<td><code>/tiyi.v1.AIService/StreamAPIContractAnalysis</code></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>site:read</code> and <code>telemetry:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicestreamruleimpactanalysis"><code>StreamRuleImpactAnalysis</code></a></td>
+<td><code>/tiyi.v1.AIService/StreamRuleImpactAnalysis</code></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>policy:read</code> and <code>log:read</code> and <code>telemetry:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicestreamoperationsanalysis"><code>StreamOperationsAnalysis</code></a></td>
+<td><code>/tiyi.v1.AIService/StreamOperationsAnalysis</code></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>system:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicestreamalertanalysis"><code>StreamAlertAnalysis</code></a></td>
+<td><code>/tiyi.v1.AIService/StreamAlertAnalysis</code></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>alert:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicecompareaialertrule"><code>CompareAIAlertRule</code></a></td>
+<td><code>/tiyi.v1.AIService/CompareAIAlertRule</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>alert:write</code> and <code>alert:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicestreamalerttuninganalysis"><code>StreamAlertTuningAnalysis</code></a></td>
+<td><code>/tiyi.v1.AIService/StreamAlertTuningAnalysis</code></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>alert:write</code> and <code>alert:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiserviceprepareaisecurityreport"><code>PrepareAISecurityReport</code></a></td>
+<td><code>/tiyi.v1.AIService/PrepareAISecurityReport</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>log:read</code> and <code>telemetry:read</code> and <code>site:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicestreamsecurityreportanalysis"><code>StreamSecurityReportAnalysis</code></a></td>
+<td><code>/tiyi.v1.AIService/StreamSecurityReportAnalysis</code></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>log:read</code> and <code>telemetry:read</code> and <code>site:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicestreamconfigurationreview"><code>StreamConfigurationReview</code></a></td>
+<td><code>/tiyi.v1.AIService/StreamConfigurationReview</code></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>system:apply</code> and <code>site:read</code> and <code>policy:read</code></td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicestreamcrsupgradereview"><code>StreamCrsUpgradeReview</code></a></td>
+<td><code>/tiyi.v1.AIService/StreamCrsUpgradeReview</code></td>
+<td>server stream</td>
+<td><code>ai:read</code> and <code>policy:preview</code> and <code>policy:read</code> and <code>site:read</code></td>
+</tr>
+<tr>
 <td><a href="services/ai.html#aiservicestreamchat"><code>StreamChat</code></a></td>
 <td><code>/tiyi.v1.AIService/StreamChat</code></td>
 <td>server stream</td>
-<td><code>ai:read</code> and <code>log:read</code></td>
+<td><code>ai:read</code></td>
 </tr>
 <tr>
 <td><a href="services/ai.html#aiserviceapplyaiproposal"><code>ApplyAIProposal</code></a></td>
 <td><code>/tiyi.v1.AIService/ApplyAIProposal</code></td>
 <td>unary</td>
 <td>(<code>ai:apply</code>)</td>
+</tr>
+<tr>
+<td><a href="services/ai.html#aiservicereviseaiproposal"><code>ReviseAIProposal</code></a></td>
+<td><code>/tiyi.v1.AIService/ReviseAIProposal</code></td>
+<td>unary</td>
+<td><code>ai:read</code> and <code>ai:propose</code> and <code>policy:read</code></td>
 </tr>
 <tr>
 <td><a href="services/ai.html#aiservicerejectaiproposal"><code>RejectAIProposal</code></a></td>
@@ -2337,7 +2602,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.0 · 2026-09-22</span>
+      <span class="build">build v3.8.1 · 2026-11-12</span>
     </div>
   </div>
 </footer>

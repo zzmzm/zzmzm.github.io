@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<title>authz.proto — authz — 太一文档</title>
+<title>authz.proto — authz — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="authz.proto — authz v3.8.0 完整协议参考；字段名与协议注释保留英文。可从侧栏返回中文任务指南。 Schema: tiyi.v1 · authz.proto · English guide · 中文指南 · Full RPC index Messages AuthorizationRu" />
+<meta name="description" content="Tiyi v3.8.1 public reference: authz.proto — authz" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +80,7 @@
         <li><a href="../rpc-index.html">全部 RPC</a></li>
         <li><a href="../permissions.html">权限</a></li>
         <li><a href="../cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="../../release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 版本说明</a></li>
       </ul>
     </div>
@@ -94,10 +95,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<span class="docs-eyebrow">Tiyi v3.8.0</span>
-<!-- v3.8.0 public API reference, derived from the verified protobuf contract. -->
+<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+
 <h1 id="authzproto-authz">authz.proto — authz</h1>
-<p class="lede">Schema: <code>tiyi.v1</code> · <code>authz.proto</code> · <a href="../../../../docs/api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>authz.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="messages">Messages</h2>
 <h3 id="authorizationrule">AuthorizationRule</h3>
 <p>AuthorizationRule is the single source of truth for one RPC's transport authorization. An option must be present on every method: public=true no bearer token is required empty rule authenticated user, scoped to their own session any_permission at least one listed code is required all_permission every listed code is required When both any_permission and all_permission are populated, both conditions must pass. The reserved tiyi:superadmin code satisfies every condition.</p>
@@ -148,7 +149,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.0 · 2026-09-22</span>
+      <span class="build">build v3.8.1 · 2026-11-12</span>
     </div>
   </div>
 </footer>

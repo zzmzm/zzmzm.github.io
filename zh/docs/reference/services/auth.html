@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<title>auth.proto — Authentication and session lifecycle — 太一文档</title>
+<title>auth.proto — Authentication and session lifecycle — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="auth.proto — Authentication and session lifecycle v3.8.0 完整协议参考；字段名与协议注释保留英文。可从侧栏返回中文任务指南。 Schema: tiyi.v1 · auth.proto · English guide · 中文指南 · Full RPC i" />
+<meta name="description" content="Tiyi v3.8.1 public reference: auth.proto — Authentication and session lifecycle" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +80,7 @@
         <li><a href="../rpc-index.html">全部 RPC</a></li>
         <li><a href="../permissions.html">权限</a></li>
         <li><a href="../cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="../../release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 版本说明</a></li>
       </ul>
     </div>
@@ -94,10 +95,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<span class="docs-eyebrow">Tiyi v3.8.0</span>
-<!-- v3.8.0 public API reference, derived from the verified protobuf contract. -->
+<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+
 <h1 id="authproto-authentication-and-session-lifecycle">auth.proto — Authentication and session lifecycle</h1>
-<p class="lede">Schema: <code>tiyi.v1</code> · <code>auth.proto</code> · <a href="../../../../docs/api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>auth.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="authservice">AuthService</h3>
 <table>
@@ -954,6 +955,21 @@
 </tr>
 </tbody>
 </table>
+<p><a id="authservicebegintotpenrollment"></a></p>
+<p><a id="authservicechangepassword"></a></p>
+<p><a id="authservicecompleteauthenticationchallenge"></a></p>
+<p><a id="authserviceconfirmtotpenrollment"></a></p>
+<p><a id="authservicedisabletotp"></a></p>
+<p><a id="authservicegetaccesscodes"></a></p>
+<p><a id="authservicegetloginoptions"></a></p>
+<p><a id="authservicegetmfastatus"></a></p>
+<p><a id="authservicegetuserinfo"></a></p>
+<p><a id="authservicelogin"></a></p>
+<p><a id="authservicelogout"></a></p>
+<p><a id="authservicerefresh"></a></p>
+<p><a id="authserviceregeneraterecoverycodes"></a></p>
+<p><a id="currentuser"></a></p>
+<p><a id="loginprovider"></a></p>
 <div class="docs-pager"><a href="../../api.html"><span class="label">← 上一页</span><span class="title">API 接入</span></a><a class="next" href="../rpc-index.html"><span class="label">下一页 →</span><span class="title">全部接口</span></a></div>
 </main>
 
@@ -967,7 +983,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.0 · 2026-09-22</span>
+      <span class="build">build v3.8.1 · 2026-11-12</span>
     </div>
   </div>
 </footer>

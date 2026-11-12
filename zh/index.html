@@ -54,7 +54,7 @@
 <!-- ============= HERO ============= -->
 <section class="hero container">
   <span class="hero-eyebrow">
-    <span class="tag">v3.8.0 · 已发布</span>
+    <span class="tag">v3.8.1 · 已发布</span>
     API 发现、结构学习与请求校验
   </span>
 
@@ -215,6 +215,7 @@
         </div>
         <h3>OWASP CRS 4 开箱即用</h3>
         <p>Coraza 把结构化策略编译成 SecLang；真实 IP/CIDR 列表和由 MMDB 支撑的 Country Access 在 WAF 之前由原生处理器执行。新站点默认使用 Light：攻击评分与资源护栏继续执行，常见 MIME/解析器兼容问题只观察而不中断。Standard 保留严格协议执行；站点覆盖、可视化规则、偏执等级、阈值与排除都无需 fork 规则集。</p>
+        <p>自定义规则支持请求与响应字段的 AND/OR 分组，提供候选预览、请求测试和历史查看；仅向具备所需能力的节点发布。</p>
       </div>
 
       <div class="feature reveal">
@@ -264,6 +265,7 @@
         </div>
         <h3>内置可观测性</h3>
         <p>总览、执行分析与阈值告警使用日志采样前安全计数；事件分析保留采样关系调查，日志 → Bot 分析展示准入结果。覆盖缺口与 API 清单、WAF 压力、请求证据和受保护的本地 Prometheus 指标分别展示。</p>
+        <p>紧凑日志筛选与可编辑日历范围保持查询和导出一致；保留截止时间明确区分历史不可用与零事件。</p>
       </div>
 
       <div class="feature reveal">
@@ -320,8 +322,9 @@
           <!-- sparkles -->
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 14l.7 1.9 1.9.7-1.9.7L19 20l-.7-1.7-1.9-.7 1.9-.7z"/></svg>
         </div>
-        <h3>AI Copilot —— 只做顾问，绝不自治</h3>
-        <p>一个可选、默认关闭的 LLM 层，位于确定性 WAF 之侧 —— 绝不进入请求路径。解释任意事件或单条日志、把自然语言问题翻译成日志查询，并获得需你手动批准的策略调优或自定义规则草案。provider 无关（兼容 OpenAI、Azure、Ollama、vLLM）；每条提示都经脱敏、双重 RBAC 把关并限速。</p>
+        <h3>AI 助手：分析问题，提供操作建议</h3>
+        <p>分析安全事件和日志，通过对话生成查询条件与规则建议。是否应用由你决定。AI 默认关闭，按需配置服务，沿用现有数据权限；分析在管理端运行，不参与流量处理。</p>
+        <p>对话、建议记录和定时任务集中在同一个助手中。按时生成报告、复查或告警值班摘要，保存结果并通过已有告警渠道发送摘要。明确设置 IP、事件数条件和有效期后，可自动封禁；模型回答不能改变这些执行条件。</p>
       </div>
 
       <div class="feature reveal">
@@ -874,6 +877,13 @@
     <div class="timeline reveal">
       <div class="tl-item shipped">
         <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-version">v3.8.1</span><span class="tl-date">2026-11-12</span><span class="tl-tag shipped">已发布</span></div>
+        <div class="tl-title">AI 调查、经审核规则与理解保留期限的日志查询</div>
+        <div class="tl-body"><p>连续 AI 调查、可编辑建议、定时报告与明确授权的有界 IP 动作；分组自定义规则、请求/响应条件测试，以及从安全事件起草精确例外。</p><ul><li>紧凑筛选、可编辑日历时间范围与按已应用查询导出。</li><li>过期历史明确显示不可用，页面切换与当前页面上下文可靠恢复。</li></ul><p>v3.8.0 状态先备份再签名更新，发布新规则格式前升级 Agent。<a href="docs/release-3.8.1.html">发行说明</a>。</p></div>
+      </div>
+
+      <div class="tl-item shipped">
+        <span class="tl-dot"></span>
         <div class="tl-head"><span class="tl-version">v3.8.0</span><span class="tl-date">2026-09-22</span><span class="tl-tag shipped">已发布</span></div>
         <div class="tl-title">API 防护、精确安全统计与可靠运维</div>
         <div class="tl-body"><p>经审核的 OpenAPI 清单、接口校验、自动 JSON 学习与站点上传控制，配合精确安全计数、范围明确的 IP 处置、统一防护响应和有界的控制台/运行恢复。</p><ul><li>审核、发布与恢复 API 定义；学习不会自动开启拦截。</li><li>采样前记录安全计数，事件分析继续提供采样关系调查。</li><li>会话、DNS 续期、节点应用与设置编辑提供明确结果及恢复动作。</li></ul><p><strong>升级：</strong> v3.8.0 必须新建状态；先备份、重建并重新注册 Agent。 <a href="docs/release-3.8.0.html">发行说明</a> · <a href="docs/upgrade-migration.html">升级步骤</a>.</p></div>
@@ -1244,9 +1254,9 @@
           <span class="tl-version">2026-06-09</span>
           <span class="tl-tag shipped">已发布</span>
         </div>
-        <div class="tl-title">AI 顾问层 + 交互式 Copilot</div>
+        <div class="tl-title">AI 分析与对话</div>
         <div class="tl-body">
-          一个可选、默认关闭的 LLM 层，位于确定性 WAF 之侧 —— 在控制平面内，绝不进入请求路径。全局 <span class="mono">AI Copilot</span> 抽屉可解释任意事件或单条日志并分析过滤结果；对话式 <span class="mono">StreamChat</span> 智能体通过对只读、租户范围日志查询的工具调用，回答如「最近一小时 Top 攻击者」之类的问题。事件富化、策略调优、自然语言→查询翻译与规则草案均为建议，仅在运维显式、审计化批准后才应用。provider 无关（兼容 OpenAI / Azure / Ollama / vLLM）；每条提示都经脱敏、双重 RBAC 把关并限速。
+          <span class="mono">AI 助手</span>可分析安全事件、单条日志和筛选结果。直接询问“最近一小时哪些 IP 触发的安全事件最多”，即可查询有权访问的数据，获取解释或配置建议。建议由运维点击“应用”后执行。AI 默认关闭，配置服务后可用；分析在管理端运行，保留数据脱敏、权限检查和请求限额。
         </div>
       </div>
 
@@ -1357,6 +1367,13 @@
     </div>
 
     <div class="timeline reveal">
+      <div class="tl-item shipped">
+        <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-version">v3.8.1</span><span class="tl-date">2026-11-12</span><span class="tl-tag shipped">已发布</span></div>
+        <div class="tl-title">AI 调查、经审核规则与理解保留期限的日志查询</div>
+        <div class="tl-body"><p>连续 AI 调查、可编辑建议、定时报告与明确授权的有界 IP 动作；分组自定义规则、请求/响应条件测试，以及从安全事件起草精确例外。</p><ul><li>紧凑筛选、可编辑日历时间范围与按已应用查询导出。</li><li>过期历史明确显示不可用，页面切换与当前页面上下文可靠恢复。</li></ul><p>v3.8.0 状态先备份再签名更新，发布新规则格式前升级 Agent。<a href="docs/release-3.8.1.html">发行说明</a>。</p></div>
+      </div>
+
       <div class="tl-item shipped">
         <span class="tl-dot"></span>
         <div class="tl-head"><span class="tl-version">v3.8.0</span><span class="tl-date">2026-09-22</span><span class="tl-tag shipped">已发布</span></div>
@@ -1650,7 +1667,7 @@
 
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> 太一 · <a href="privacy.html">隐私政策</a> · <a href="terms.html">服务条款</a> · 商业分发 · Apache-2.0 上游</span>
-      <span class="build">build v3.8.0 · 2026-09-22</span>
+      <span class="build">build v3.8.1 · 2026-11-12</span>
     </div>
   </div>
 </footer>

@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<title>Permission catalog — Tiyi</title>
+<title>Permission catalog — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi ships 59 permissions . Roles are sets of permissions; a JWT carries the union of its user&#x27;s roles. tiyi:superadmin satisfies every check." />
+<meta name="description" content="Tiyi v3.8.1 public reference: Permission catalog" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +80,7 @@
         <li><a href="rpc-index.html">全部 RPC</a></li>
         <li><a href="permissions.html" aria-current="page">权限</a></li>
         <li><a href="cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="../release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="../release-3.8.0.html">v3.8.0 版本说明</a></li>
       </ul>
     </div>
@@ -94,10 +95,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<span class="docs-eyebrow">Tiyi v3.8.0</span>
-<!-- v3.8.0 public API reference, derived from the verified protobuf contract. -->
+<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+
 <h1 id="permission-catalog">Permission catalog</h1>
-<p>Tiyi ships <strong>59 permissions</strong>. Roles are sets of permissions; a JWT carries the union of its user's roles. <code>tiyi:superadmin</code> satisfies every check.</p>
+<p>Tiyi ships <strong>62 permissions</strong>. Roles are sets of permissions; a JWT carries the union of its user's roles. <code>tiyi:superadmin</code> satisfies every check.</p>
 <p>Read the live catalog from a running server with <code>tiyi role permissions</code> or <code>RoleService.ListPermissions</code> — this page is generated from the same seed data (<code>permissionSeeds()</code> in <code>internal/store/bootstrap.go</code>).</p>
 <table>
 <thead>
@@ -111,7 +112,7 @@
 <tr>
 <td><code>site:read</code></td>
 <td>Read sites and compiled config previews.</td>
-<td><a href="services/log.html#logservicegetsitelogpolicy"><code>LogService.GetSiteLogPolicy</code></a>, <a href="services/operation_control.html#operationcontrolservicegetrequestinspection"><code>OperationControlService.GetRequestInspection</code></a>, <a href="services/operation_control.html#operationcontrolservicegetoperationcontrolstate"><code>OperationControlService.GetOperationControlState</code></a>, <a href="services/operation_control.html#operationcontrolservicelistoperationcontrolhistory"><code>OperationControlService.ListOperationControlHistory</code></a> <em>+27 more</em></td>
+<td><a href="services/log.html#logservicegetsitelogpolicy"><code>LogService.GetSiteLogPolicy</code></a>, <a href="services/ai.html#aiserviceprepareaiipdisposition"><code>AIService.PrepareAIIPDisposition</code></a>, <a href="services/ai.html#aiserviceprepareaituning"><code>AIService.PrepareAITuning</code></a>, <a href="services/ai.html#aiservicegetaituningreview"><code>AIService.GetAITuningReview</code></a> <em>+37 more</em></td>
 </tr>
 <tr>
 <td><code>site:write</code></td>
@@ -146,7 +147,7 @@
 <tr>
 <td><code>policy:read</code></td>
 <td>Read WAF policies, templates, versions, rules, lists, and plugins.</td>
-<td><a href="services/policy.html#policyservicelistpolicies"><code>PolicyService.ListPolicies</code></a>, <a href="services/policy.html#policyservicegetpolicy"><code>PolicyService.GetPolicy</code></a>, <a href="services/policy.html#policyservicelistpolicytemplates"><code>PolicyService.ListPolicyTemplates</code></a>, <a href="services/policy.html#policyservicelistpolicyversions"><code>PolicyService.ListPolicyVersions</code></a> <em>+35 more</em></td>
+<td><a href="services/policy.html#policyservicelistpolicies"><code>PolicyService.ListPolicies</code></a>, <a href="services/policy.html#policyservicegetpolicy"><code>PolicyService.GetPolicy</code></a>, <a href="services/policy.html#policyservicelistpolicytemplates"><code>PolicyService.ListPolicyTemplates</code></a>, <a href="services/policy.html#policyservicelistpolicyversions"><code>PolicyService.ListPolicyVersions</code></a> <em>+51 more</em></td>
 </tr>
 <tr>
 <td><code>policy:write</code></td>
@@ -161,7 +162,7 @@
 <tr>
 <td><code>policy:preview</code></td>
 <td>Preview SecLang and CRS impact.</td>
-<td><a href="services/policy.html#policyservicepreviewseclang"><code>PolicyService.PreviewSecLang</code></a>, <a href="services/policy.html#policyservicepreviewcrsimpact"><code>PolicyService.PreviewCrsImpact</code></a>, <a href="services/rule.html#customruleservicepreviewcustomrule"><code>CustomRuleService.PreviewCustomRule</code></a></td>
+<td><a href="services/policy.html#policyservicepreviewseclang"><code>PolicyService.PreviewSecLang</code></a>, <a href="services/policy.html#policyservicepreviewcrsimpact"><code>PolicyService.PreviewCrsImpact</code></a>, <a href="services/ai.html#aiservicetestaiproposal"><code>AIService.TestAIProposal</code></a>, <a href="services/ai.html#aiservicereplayaituning"><code>AIService.ReplayAITuning</code></a> <em>+3 more</em></td>
 </tr>
 <tr>
 <td><code>policy:test</code></td>
@@ -271,7 +272,7 @@
 <tr>
 <td><code>log:read</code></td>
 <td>Query and tail logs.</td>
-<td><a href="services/log.html#logservicequerysecurityevents"><code>LogService.QuerySecurityEvents</code></a>, <a href="services/log.html#logservicequeryaccessevents"><code>LogService.QueryAccessEvents</code></a>, <a href="services/log.html#logservicequeryerrorevents"><code>LogService.QueryErrorEvents</code></a>, <a href="services/log.html#logservicegetsecurityevent"><code>LogService.GetSecurityEvent</code></a> <em>+12 more</em></td>
+<td><a href="services/log.html#logservicequerysecurityevents"><code>LogService.QuerySecurityEvents</code></a>, <a href="services/log.html#logservicequeryaccessevents"><code>LogService.QueryAccessEvents</code></a>, <a href="services/log.html#logservicequeryerrorevents"><code>LogService.QueryErrorEvents</code></a>, <a href="services/log.html#logservicegetsecurityevent"><code>LogService.GetSecurityEvent</code></a> <em>+20 more</em></td>
 </tr>
 <tr>
 <td><code>log:export</code></td>
@@ -281,7 +282,7 @@
 <tr>
 <td><code>telemetry:read</code></td>
 <td>Read exact telemetry and API inventory counters.</td>
-<td><a href="services/operation_control.html#operationcontrolservicegetrequestinspection"><code>OperationControlService.GetRequestInspection</code></a>, <a href="services/operation_control.html#operationcontrolservicegetoperationcontrolstate"><code>OperationControlService.GetOperationControlState</code></a>, <a href="services/operation_control.html#operationcontrolservicelistoperationcontrolhistory"><code>OperationControlService.ListOperationControlHistory</code></a>, <a href="services/api_schema.html#apischemaservicegetschemavalidation"><code>ApiSchemaService.GetSchemaValidation</code></a> <em>+16 more</em></td>
+<td><a href="services/ai.html#aiserviceprepareaiipdisposition"><code>AIService.PrepareAIIPDisposition</code></a>, <a href="services/ai.html#aiservicestreamapicontractanalysis"><code>AIService.StreamAPIContractAnalysis</code></a>, <a href="services/ai.html#aiservicestreamruleimpactanalysis"><code>AIService.StreamRuleImpactAnalysis</code></a>, <a href="services/ai.html#aiserviceprepareaisecurityreport"><code>AIService.PrepareAISecurityReport</code></a> <em>+21 more</em></td>
 </tr>
 <tr>
 <td><code>api_inventory:write</code></td>
@@ -296,7 +297,7 @@
 <tr>
 <td><code>alert:read</code></td>
 <td>Read and stream alerts.</td>
-<td><a href="services/alert.html#alertservicelistalerts"><code>AlertService.ListAlerts</code></a>, <a href="services/alert.html#alertservicegetalert"><code>AlertService.GetAlert</code></a>, <a href="services/alert.html#alertservicelistalertrules"><code>AlertService.ListAlertRules</code></a>, <a href="services/alert.html#alertservicegetalertrule"><code>AlertService.GetAlertRule</code></a> <em>+4 more</em></td>
+<td><a href="services/alert.html#alertservicelistalerts"><code>AlertService.ListAlerts</code></a>, <a href="services/alert.html#alertservicegetalert"><code>AlertService.GetAlert</code></a>, <a href="services/alert.html#alertservicelistalertrules"><code>AlertService.ListAlertRules</code></a>, <a href="services/alert.html#alertservicegetalertrule"><code>AlertService.GetAlertRule</code></a> <em>+7 more</em></td>
 </tr>
 <tr>
 <td><code>alert:ack</code></td>
@@ -311,17 +312,32 @@
 <tr>
 <td><code>alert:write</code></td>
 <td>Manage alert rules and channels.</td>
-<td><a href="services/alert.html#alertserviceupsertalertrule"><code>AlertService.UpsertAlertRule</code></a>, <a href="services/alert.html#alertservicereplayalertrule"><code>AlertService.ReplayAlertRule</code></a>, <a href="services/alert.html#alertservicedeletealertrule"><code>AlertService.DeleteAlertRule</code></a>, <a href="services/alert.html#alertserviceupsertalertchannel"><code>AlertService.UpsertAlertChannel</code></a> <em>+7 more</em></td>
+<td><a href="services/alert.html#alertserviceupsertalertrule"><code>AlertService.UpsertAlertRule</code></a>, <a href="services/alert.html#alertservicereplayalertrule"><code>AlertService.ReplayAlertRule</code></a>, <a href="services/alert.html#alertservicedeletealertrule"><code>AlertService.DeleteAlertRule</code></a>, <a href="services/alert.html#alertserviceupsertalertchannel"><code>AlertService.UpsertAlertChannel</code></a> <em>+9 more</em></td>
+</tr>
+<tr>
+<td><code>ai:schedule:read</code></td>
+<td>Read own scheduled analyses and results.</td>
+<td><a href="services/ai.html#aiservicegetaischedulecapabilities"><code>AIService.GetAIScheduleCapabilities</code></a>, <a href="services/ai.html#aiserviceprepareaischedule"><code>AIService.PrepareAISchedule</code></a>, <a href="services/ai.html#aiservicecreateaischedule"><code>AIService.CreateAISchedule</code></a>, <a href="services/ai.html#aiserviceupdateaischedule"><code>AIService.UpdateAISchedule</code></a> <em>+12 more</em></td>
+</tr>
+<tr>
+<td><code>ai:schedule:write</code></td>
+<td>Create and run own scheduled analyses; sources and actions require their business permissions.</td>
+<td><a href="services/ai.html#aiserviceprepareaischedule"><code>AIService.PrepareAISchedule</code></a>, <a href="services/ai.html#aiservicecreateaischedule"><code>AIService.CreateAISchedule</code></a>, <a href="services/ai.html#aiserviceupdateaischedule"><code>AIService.UpdateAISchedule</code></a>, <a href="services/ai.html#aiservicerunaischedulenow"><code>AIService.RunAIScheduleNow</code></a> <em>+3 more</em></td>
+</tr>
+<tr>
+<td><code>ai:schedule:manage</code></td>
+<td>Inspect minimal schedule metadata and stop or archive schedules in this tenant.</td>
+<td><a href="services/ai.html#aiservicemanageaischedule"><code>AIService.ManageAISchedule</code></a></td>
 </tr>
 <tr>
 <td><code>ai:read</code></td>
 <td>Use AI log analysis, chat, and read advisory proposals.</td>
-<td><a href="services/ai.html#aiservicelistaiproposals"><code>AIService.ListAIProposals</code></a>, <a href="services/ai.html#aiservicegetaiproposal"><code>AIService.GetAIProposal</code></a>, <a href="services/ai.html#aiservicegetaistatus"><code>AIService.GetAIStatus</code></a>, <a href="services/ai.html#aiservicetranslatelogquery"><code>AIService.TranslateLogQuery</code></a> <em>+2 more</em></td>
+<td><a href="services/ai.html#aiservicegetaischedulecapabilities"><code>AIService.GetAIScheduleCapabilities</code></a>, <a href="services/ai.html#aiserviceprepareaischedule"><code>AIService.PrepareAISchedule</code></a>, <a href="services/ai.html#aiservicecreateaischedule"><code>AIService.CreateAISchedule</code></a>, <a href="services/ai.html#aiserviceupdateaischedule"><code>AIService.UpdateAISchedule</code></a> <em>+41 more</em></td>
 </tr>
 <tr>
 <td><code>ai:propose</code></td>
 <td>Generate AI advisory proposals (drafts; mutates nothing).</td>
-<td><a href="services/ai.html#aiservicedraftcustomrule"><code>AIService.DraftCustomRule</code></a>, <a href="services/ai.html#aiservicerejectaiproposal"><code>AIService.RejectAIProposal</code></a></td>
+<td><a href="services/ai.html#aiservicedraftcustomrule"><code>AIService.DraftCustomRule</code></a>, <a href="services/ai.html#aiserviceprepareaiipdisposition"><code>AIService.PrepareAIIPDisposition</code></a>, <a href="services/ai.html#aiserviceprepareaituning"><code>AIService.PrepareAITuning</code></a>, <a href="services/ai.html#aiservicereviseaiproposal"><code>AIService.ReviseAIProposal</code></a> <em>+1 more</em></td>
 </tr>
 <tr>
 <td><code>ai:apply</code></td>
@@ -371,17 +387,17 @@
 <tr>
 <td><code>system:read</code></td>
 <td>Read system settings, health, and dashboard statistics.</td>
-<td><a href="services/log.html#logservicegetgloballogpolicy"><code>LogService.GetGlobalLogPolicy</code></a>, <a href="services/system.html#systemservicehealth"><code>SystemService.Health</code></a>, <a href="services/system.html#systemservicegetsystemsettings"><code>SystemService.GetSystemSettings</code></a>, <a href="services/system.html#systemservicegetobservationpipelinestats"><code>SystemService.GetObservationPipelineStats</code></a> <em>+4 more</em></td>
+<td><a href="services/log.html#logservicegetgloballogpolicy"><code>LogService.GetGlobalLogPolicy</code></a>, <a href="services/ai.html#aiservicestreamoperationsanalysis"><code>AIService.StreamOperationsAnalysis</code></a>, <a href="services/system.html#systemservicehealth"><code>SystemService.Health</code></a>, <a href="services/system.html#systemservicegetsystemsettings"><code>SystemService.GetSystemSettings</code></a> <em>+5 more</em></td>
 </tr>
 <tr>
 <td><code>system:write</code></td>
 <td>Update system settings.</td>
-<td><a href="services/log.html#logserviceupdategloballogpolicy"><code>LogService.UpdateGlobalLogPolicy</code></a>, <a href="services/ai.html#aiservicesetaiprovidersecret"><code>AIService.SetAIProviderSecret</code></a>, <a href="services/system.html#systemserviceupdatesystemsettings"><code>SystemService.UpdateSystemSettings</code></a>, <a href="services/system.html#systemserviceimportlicense"><code>SystemService.ImportLicense</code></a> <em>+5 more</em></td>
+<td><a href="services/log.html#logserviceupdategloballogpolicy"><code>LogService.UpdateGlobalLogPolicy</code></a>, <a href="services/ai.html#aiservicelistaianalysisfeedback"><code>AIService.ListAIAnalysisFeedback</code></a>, <a href="services/ai.html#aiservicegetaianalysisfeedback"><code>AIService.GetAIAnalysisFeedback</code></a>, <a href="services/ai.html#aiservicereviewaianalysisfeedback"><code>AIService.ReviewAIAnalysisFeedback</code></a> <em>+8 more</em></td>
 </tr>
 <tr>
 <td><code>system:apply</code></td>
 <td>Preview and apply declarative manifests.</td>
-<td><a href="services/system.html#systemservicepreviewapply"><code>SystemService.PreviewApply</code></a>, <a href="services/system.html#systemserviceapply"><code>SystemService.Apply</code></a></td>
+<td><a href="services/ai.html#aiservicestreamconfigurationreview"><code>AIService.StreamConfigurationReview</code></a>, <a href="services/system.html#systemservicepreviewapply"><code>SystemService.PreviewApply</code></a>, <a href="services/system.html#systemserviceapply"><code>SystemService.Apply</code></a></td>
 </tr>
 <tr>
 <td><code>system:update:read</code></td>
@@ -461,7 +477,7 @@
 <tbody>
 <tr>
 <td><code>telemetry:read</code></td>
-<td>every <code>/api/v1/telemetry/*</code> route (see <a href="../../../docs/api.html#http">HTTP endpoints</a>)</td>
+<td>every <code>/api/v1/telemetry/*</code> route (see <a href="../api.html#http">HTTP endpoints</a>)</td>
 </tr>
 <tr>
 <td><code>api_inventory:write</code></td>
@@ -472,8 +488,8 @@
 <td>the <code>block</code> action on the same route, <strong>and</strong> <code>policy:write</code>, because it writes a custom rule</td>
 </tr>
 <tr>
-<td><code>log:read</code></td>
-<td>declared as an all-of requirement by <code>AIService.StreamAnalysis</code> and <code>AIService.StreamChat</code></td>
+<td>AI evidence sources</td>
+<td><code>StreamAnalysis</code> requires <code>log:read</code>; general <code>StreamChat</code> also requires <code>site:read</code>. Referenced chat and <code>GetAIConversationContext</code> recheck every captured source permission and the tenant/user owner in-handler.</td>
 </tr>
 <tr>
 <td><code>policy:custom:seclang</code></td>
@@ -496,7 +512,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.0 · 2026-09-22</span>
+      <span class="build">build v3.8.1 · 2026-11-12</span>
     </div>
   </div>
 </footer>

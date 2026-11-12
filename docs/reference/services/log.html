@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>log.proto — Observation v2: events, evidence, exports, log policy — Tiyi</title>
+<title>log.proto — Observation v2: events, evidence, exports, log policy — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Schema: tiyi.v1 · log.proto · English guide · 中文指南 · Full RPC index" />
+<meta name="description" content="Tiyi v3.8.1 public reference: log.proto — Observation v2: events, evidence, exports, log policy" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="../rpc-index.html">All RPCs</a></li>
         <li><a href="../permissions.html">Permissions</a></li>
         <li><a href="../cli-options.html">All CLI flags</a></li>
+        <li><a href="../../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 notes</a></li>
       </ul>
     </div>
@@ -95,10 +96,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<span class="docs-eyebrow">Tiyi v3.8.0</span>
-<!-- v3.8.0 public API reference, derived from the verified protobuf contract. -->
+<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+
 <h1 id="logproto-observation-v2-events-evidence-exports-log-policy">log.proto — Observation v2: events, evidence, exports, log policy</h1>
-<p class="lede">Schema: <code>tiyi.v1</code> · <code>log.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../../zh/docs/api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>log.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="logservice">LogService</h3>
 <table>
@@ -506,8 +507,7 @@
 <li><strong>Kind</strong> unary</li>
 <li><strong>Auth</strong> (<code>log:read</code>)</li>
 </ul>
-<p><a id="querysecurityeventsrequest"></a>
-<strong>Request</strong> — <code>tiyi.v1.QuerySecurityEventsRequest</code></p>
+<p><strong>Request</strong> — <code>tiyi.v1.QuerySecurityEventsRequest</code></p>
 <table>
 <thead>
 <tr>
@@ -624,6 +624,13 @@
 <td>singular</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>retention</code></td>
+<td><code>retention</code></td>
+<td><a href="#logqueryretention"><code>LogQueryRetention</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
 </tbody>
 </table>
 <h3 id="logservicequeryaccessevents">LogService.QueryAccessEvents</h3>
@@ -632,8 +639,7 @@
 <li><strong>Kind</strong> unary</li>
 <li><strong>Auth</strong> (<code>log:read</code>)</li>
 </ul>
-<p><a id="queryaccesseventsrequest"></a>
-<strong>Request</strong> — <code>tiyi.v1.QueryAccessEventsRequest</code></p>
+<p><strong>Request</strong> — <code>tiyi.v1.QueryAccessEventsRequest</code></p>
 <table>
 <thead>
 <tr>
@@ -772,8 +778,7 @@
 <li><strong>Kind</strong> unary</li>
 <li><strong>Auth</strong> (<code>log:read</code>)</li>
 </ul>
-<p><a id="queryerroreventsrequest"></a>
-<strong>Request</strong> — <code>tiyi.v1.QueryErrorEventsRequest</code></p>
+<p><strong>Request</strong> — <code>tiyi.v1.QueryErrorEventsRequest</code></p>
 <table>
 <thead>
 <tr>
@@ -1134,6 +1139,13 @@
 <td><code>filename</code></td>
 <td><code>filename</code></td>
 <td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>retention</code></td>
+<td><code>retention</code></td>
+<td><a href="#logqueryretention"><code>LogQueryRetention</code></a></td>
 <td>singular</td>
 <td>—</td>
 </tr>
@@ -1558,6 +1570,13 @@
 <td><a href="#logtopentry"><code>LogTopEntry</code></a></td>
 <td>repeated</td>
 <td>—</td>
+</tr>
+<tr>
+<td><code>retention</code></td>
+<td><code>retention</code></td>
+<td><a href="#logqueryretention"><code>LogQueryRetention</code></a></td>
+<td>singular</td>
+<td>Expired dates are omitted from the trend, rather than filled with zeros.</td>
 </tr>
 </tbody>
 </table>
@@ -2560,6 +2579,35 @@
 </tr>
 </tbody>
 </table>
+<h3 id="logqueryretention">LogQueryRetention</h3>
+<p>Present when requested security history crosses the current retention cutoff. This policy boundary does not guarantee complete capture after retained_from.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>retained_from</code></td>
+<td><code>retainedFrom</code></td>
+<td><code>google.protobuf.Timestamp</code></td>
+<td>singular</td>
+<td><em>RFC 3339 string, e.g. <code>2026-07-26T09:00:00Z</code>.</em></td>
+</tr>
+<tr>
+<td><code>fully_expired</code></td>
+<td><code>fullyExpired</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>The entire requested interval precedes retained_from; an empty result does not establish that no security events occurred in that interval.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="logstoragehealth">LogStorageHealth</h3>
 <table>
 <thead>
@@ -3127,6 +3175,132 @@
 </tr>
 </tbody>
 </table>
+<h3 id="ruleexecution">RuleExecution</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td><code>version</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>policy_id</code></td>
+<td><code>policyId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>policy_revision</code></td>
+<td><code>policyRevision</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>coverage</code></td>
+<td><code>coverage</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>observed or logical_only; optimized backends cannot prove individual leaves.</td>
+</tr>
+<tr>
+<td><code>total_nodes</code></td>
+<td><code>totalNodes</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>nodes_truncated</code></td>
+<td><code>nodesTruncated</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>nodes</code></td>
+<td><code>nodes</code></td>
+<td><a href="#ruleexecutionnode"><code>RuleExecutionNode</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>definition_sha256</code></td>
+<td><code>definitionSha256</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Digest of the frozen executable/spec/source map, computed before serving. Groups historical observations without joining today's rule definition.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ruleexecutionnode">RuleExecutionNode</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>kind</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>state</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>target</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td><code>operator</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>negated</code></td>
+<td><code>negated</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>Value-level predicate negation; distinct from a NOT group.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="securityevent">SecurityEvent</h3>
 <table>
 <thead>
@@ -3446,6 +3620,13 @@
 <td><code>bool</code></td>
 <td>singular</td>
 <td>—</td>
+</tr>
+<tr>
+<td><code>rule_execution</code></td>
+<td><code>ruleExecution</code></td>
+<td><a href="#ruleexecution"><code>RuleExecution</code></a></td>
+<td>singular</td>
+<td>Optional admitted historical compiler-edge evidence. No request values, selectors or configured operands; absence never proves a condition false.</td>
 </tr>
 </tbody>
 </table>
@@ -3886,6 +4067,61 @@
 </tr>
 </tbody>
 </table>
+<p><a id="accessevent"></a></p>
+<p><a id="accesslogrankingdimension"></a></p>
+<p><a id="detailpolicyannotation"></a></p>
+<p><a id="detailretentiontier"></a></p>
+<p><a id="detailselection"></a></p>
+<p><a id="errorevent"></a></p>
+<p><a id="globallogpolicy"></a></p>
+<p><a id="logdetailmode"></a></p>
+<p><a id="logpolicy"></a></p>
+<p><a id="logpolicysource"></a></p>
+<p><a id="logpolicysources"></a></p>
+<p><a id="logpressurepolicy"></a></p>
+<p><a id="logqueryretention"></a></p>
+<p><a id="logservicedeletesitelogpolicyoverride"></a></p>
+<p><a id="logservicedownloadrequestevidencebody"></a></p>
+<p><a id="logserviceexportaccessevents"></a></p>
+<p><a id="logserviceexporterrorevents"></a></p>
+<p><a id="logserviceexportsecurityevents"></a></p>
+<p><a id="logservicegetaccessevent"></a></p>
+<p><a id="logservicegetaccesslogrankings"></a></p>
+<p><a id="logservicegetaccesslogsummary"></a></p>
+<p><a id="logservicegeterrorevent"></a></p>
+<p><a id="logservicegetgloballogpolicy"></a></p>
+<p><a id="logservicegetrequestevidenceheaders"></a></p>
+<p><a id="logservicegetrequestevidencemetadata"></a></p>
+<p><a id="logservicegetsecurityevent"></a></p>
+<p><a id="logservicegetsecuritylogsummary"></a></p>
+<p><a id="logservicegetsitelogpolicy"></a></p>
+<p><a id="logservicequeryaccessevents"></a></p>
+<p><a id="logservicequeryerrorevents"></a></p>
+<p><a id="logservicequerysecurityevents"></a></p>
+<p><a id="logservicestreamrequestevidencebody"></a></p>
+<p><a id="logservicetailsecurityevents"></a></p>
+<p><a id="logserviceupdategloballogpolicy"></a></p>
+<p><a id="logserviceupsertsitelogpolicyoverride"></a></p>
+<p><a id="logstorageestimatestate"></a></p>
+<p><a id="logstoragehealth"></a></p>
+<p><a id="logstoragehealthstatus"></a></p>
+<p><a id="logtopentry"></a></p>
+<p><a id="logtrendbucket"></a></p>
+<p><a id="queryaccesseventsrequest"></a></p>
+<p><a id="queryerroreventsrequest"></a></p>
+<p><a id="querysecurityeventsrequest"></a></p>
+<p><a id="requestevidencebodymode"></a></p>
+<p><a id="requestevidenceheader"></a></p>
+<p><a id="requestevidencemetadata"></a></p>
+<p><a id="requestevidencemode"></a></p>
+<p><a id="requestevidencesummary"></a></p>
+<p><a id="resolvedlogpolicy"></a></p>
+<p><a id="ruleexecution"></a></p>
+<p><a id="ruleexecutionnode"></a></p>
+<p><a id="securityevent"></a></p>
+<p><a id="securitymessage"></a></p>
+<p><a id="securitysummarydimension"></a></p>
+<p><a id="sitelogpolicyoverride"></a></p>
 <div class="docs-pager"><a href="../../api.html"><span class="label">← Previous</span><span class="title">API integration</span></a><a class="next" href="../rpc-index.html"><span class="label">Next →</span><span class="title">All RPCs</span></a></div>
 </main>
 
@@ -3899,7 +4135,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.0 · 2026-09-22</span>
+      <span class="build">build v3.8.1 · 2026-11-12</span>
     </div>
   </div>
 </footer>

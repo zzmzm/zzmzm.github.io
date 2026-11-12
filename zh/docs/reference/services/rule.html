@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<title>rule.proto — Rule primitives shared by policy services — Tiyi</title>
+<title>rule.proto — Rule primitives shared by policy services — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Schema: tiyi.v1 · rule.proto · English guide · 中文指南 · Full RPC index" />
+<meta name="description" content="Tiyi v3.8.1 public reference: rule.proto — Rule primitives shared by policy services" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +80,7 @@
         <li><a href="../rpc-index.html">全部 RPC</a></li>
         <li><a href="../permissions.html">权限</a></li>
         <li><a href="../cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="../../release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 版本说明</a></li>
       </ul>
     </div>
@@ -94,10 +95,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<span class="docs-eyebrow">Tiyi v3.8.0</span>
-<!-- v3.8.0 public API reference, derived from the verified protobuf contract. -->
+<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+
 <h1 id="ruleproto-rule-primitives-shared-by-policy-services">rule.proto — Rule primitives shared by policy services</h1>
-<p class="lede">Schema: <code>tiyi.v1</code> · <code>rule.proto</code> · <a href="../../../../docs/api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>rule.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="ruleoverrideservice">RuleOverrideService</h3>
 <table>
@@ -109,6 +110,16 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="#ruleoverrideservicepreviewruleoverridebatch"><code>PreviewRuleOverrideBatch</code></a></td>
+<td>unary</td>
+<td>(<code>policy:read</code>)</td>
+</tr>
+<tr>
+<td><a href="#ruleoverrideservicepreviewruleoverride"><code>PreviewRuleOverride</code></a></td>
+<td>unary</td>
+<td>(<code>policy:read</code>)</td>
+</tr>
 <tr>
 <td><a href="#ruleoverrideservicelistruleoverrides"><code>ListRuleOverrides</code></a></td>
 <td>unary</td>
@@ -162,6 +173,11 @@
 <td>(<code>policy:read</code>)</td>
 </tr>
 <tr>
+<td><a href="#customruleservicegetcustomrulehistory"><code>GetCustomRuleHistory</code></a></td>
+<td>unary</td>
+<td><code>policy:read</code> and <code>log:read</code></td>
+</tr>
+<tr>
 <td><a href="#customruleservicecreatecustomrule"><code>CreateCustomRule</code></a></td>
 <td>unary</td>
 <td>(<code>policy:custom:write</code>)</td>
@@ -185,6 +201,16 @@
 <td><a href="#customruleservicepreviewcustomrule"><code>PreviewCustomRule</code></a></td>
 <td>unary</td>
 <td>(<code>policy:preview</code>)</td>
+</tr>
+<tr>
+<td><a href="#customruleserviceanalyzecustomruleexpression"><code>AnalyzeCustomRuleExpression</code></a></td>
+<td>unary</td>
+<td>(<code>policy:read</code>)</td>
+</tr>
+<tr>
+<td><a href="#customruleservicetestcustomrulecandidate"><code>TestCustomRuleCandidate</code></a></td>
+<td>unary</td>
+<td><code>policy:read</code> and <code>policy:preview</code></td>
 </tr>
 <tr>
 <td><a href="#customruleservicelistcustomruletemplates"><code>ListCustomRuleTemplates</code></a></td>
@@ -518,6 +544,103 @@
 </tbody>
 </table>
 <h2 id="rpcs">RPCs</h2>
+<h3 id="ruleoverrideservicepreviewruleoverridebatch">RuleOverrideService.PreviewRuleOverrideBatch</h3>
+<p>Review a bounded group using the same planner as the atomic write.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.RuleOverrideService/PreviewRuleOverrideBatch</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> (<code>policy:read</code>)</li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.PreviewRuleOverrideBatchRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>overrides</code></td>
+<td><code>overrides</code></td>
+<td><a href="#ruleoverride"><code>RuleOverride</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.PreviewRuleOverrideBatchResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plan</code></td>
+<td><code>plan</code></td>
+<td><a href="#ruleoverridebatchplan"><code>RuleOverrideBatchPlan</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ruleoverrideservicepreviewruleoverride">RuleOverrideService.PreviewRuleOverride</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.RuleOverrideService/PreviewRuleOverride</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> (<code>policy:read</code>)</li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.PreviewRuleOverrideRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>override</code></td>
+<td><code>override</code></td>
+<td><a href="#ruleoverride"><code>RuleOverride</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.PreviewRuleOverrideResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plan</code></td>
+<td><code>plan</code></td>
+<td><a href="#ruleoverridechangeplan"><code>RuleOverrideChangePlan</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 <h3 id="ruleoverrideservicelistruleoverrides">RuleOverrideService.ListRuleOverrides</h3>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.RuleOverrideService/ListRuleOverrides</code></li>
@@ -651,7 +774,14 @@
 <td><code>override</code></td>
 <td><a href="#ruleoverride"><code>RuleOverride</code></a></td>
 <td>singular</td>
-<td>—</td>
+<td>Empty ID adds intent: compatible field exclusions merge, duplicates are no-ops. A persisted ID explicitly edits/moves that exception.</td>
+</tr>
+<tr>
+<td><code>expected_plan_token</code></td>
+<td><code>expectedPlanToken</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Bind the write to a preview. A stale/different draft is rejected.</td>
 </tr>
 </tbody>
 </table>
@@ -671,6 +801,13 @@
 <td><code>override</code></td>
 <td><code>override</code></td>
 <td><a href="#ruleoverride"><code>RuleOverride</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td><code>plan</code></td>
+<td><a href="#ruleoverridechangeplan"><code>RuleOverrideChangePlan</code></a></td>
 <td>singular</td>
 <td>—</td>
 </tr>
@@ -749,6 +886,13 @@
 <td>repeated</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>expected_plan_token</code></td>
+<td><code>expectedPlanToken</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Required for reviewed batches and request-constrained exceptions.</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Response</strong> — <code>tiyi.v1.BulkUpsertRuleOverridesResponse</code></p>
@@ -769,6 +913,20 @@
 <td><a href="#ruleoverride"><code>RuleOverride</code></a></td>
 <td>repeated</td>
 <td>—</td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td><code>plan</code></td>
+<td><a href="#ruleoverridebatchplan"><code>RuleOverrideBatchPlan</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>application_error</code></td>
+<td><code>applicationError</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Configuration committed, but immediate delivery failed. Saving and node application are separate outcomes; do not repeat the reviewed write.</td>
 </tr>
 </tbody>
 </table>
@@ -808,6 +966,13 @@
 <td><code>query</code></td>
 <td><code>query</code></td>
 <td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>detectors_only</code></td>
+<td><code>detectorsOnly</code></td>
+<td><code>bool</code></td>
 <td>singular</td>
 <td>—</td>
 </tr>
@@ -946,6 +1111,174 @@
 <td><code>rule</code></td>
 <td><code>rule</code></td>
 <td><a href="#customrule"><code>CustomRule</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="customruleservicegetcustomrulehistory">CustomRuleService.GetCustomRuleHistory</h3>
+<p>Bounded retained execution history; works independently of AI settings.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.CustomRuleService/GetCustomRuleHistory</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>policy:read</code> and <code>log:read</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.GetCustomRuleHistoryRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>policy_id</code></td>
+<td><code>policyId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>custom_rule_id</code></td>
+<td><code>customRuleId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>lookback_seconds</code></td>
+<td><code>lookbackSeconds</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td>Default one hour, at most seven days; newest 200 retained numeric-ID samples. <em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>logical_rule_id</code></td>
+<td><code>logicalRuleId</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td>Alternative to custom_rule_id, using retained identity (also after deletion). <em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>site_id</code></td>
+<td><code>siteId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>time_range</code></td>
+<td><code>timeRange</code></td>
+<td><a href="common.html#timerange"><code>TimeRange</code></a></td>
+<td>singular</td>
+<td>Optional fixed historical window, at most seven days. Mutually exclusive with a nonzero lookback_seconds. Old retained events need not be recent.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.GetCustomRuleHistoryResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window_start</code></td>
+<td><code>windowStart</code></td>
+<td><code>google.protobuf.Timestamp</code></td>
+<td>singular</td>
+<td><em>RFC 3339 string, e.g. <code>2026-07-26T09:00:00Z</code>.</em></td>
+</tr>
+<tr>
+<td><code>window_end</code></td>
+<td><code>windowEnd</code></td>
+<td><code>google.protobuf.Timestamp</code></td>
+<td>singular</td>
+<td><em>RFC 3339 string, e.g. <code>2026-07-26T09:00:00Z</code>.</em></td>
+</tr>
+<tr>
+<td><code>sample_limit</code></td>
+<td><code>sampleLimit</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>samples_checked</code></td>
+<td><code>samplesChecked</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>details_available</code></td>
+<td><code>detailsAvailable</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>missing_details</code></td>
+<td><code>missingDetails</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>unversioned_events</code></td>
+<td><code>unversionedEvents</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>other_policy_events</code></td>
+<td><code>otherPolicyEvents</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>omitted_variant_events</code></td>
+<td><code>omittedVariantEvents</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>has_more_samples</code></td>
+<td><code>hasMoreSamples</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td><code>variants</code></td>
+<td><a href="#customrulehistoryvariant"><code>CustomRuleHistoryVariant</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>site_id</code></td>
+<td><code>siteId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Query site scope. Current-rule queries infer a site-bound rule's current scope; historical-identity queries use the selected event's retained site.</td>
+</tr>
+<tr>
+<td><code>historical_identity</code></td>
+<td><code>historicalIdentity</code></td>
+<td><code>bool</code></td>
 <td>singular</td>
 <td>—</td>
 </tr>
@@ -1201,13 +1534,251 @@
 <td><code>seclang</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>—</td>
+<td>Historical synthetic policy context. Never use this as a raw-rule seed.</td>
 </tr>
 <tr>
 <td><code>warnings</code></td>
 <td><code>warnings</code></td>
 <td><code>string</code></td>
 <td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rule_seclang</code></td>
+<td><code>ruleSeclang</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Only the candidate rule fragment, without policy-level directives.</td>
+</tr>
+<tr>
+<td><code>syntax_validated</code></td>
+<td><code>syntaxValidated</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>resolved_phase</code></td>
+<td><code>resolvedPhase</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>resolved_placement</code></td>
+<td><code>resolvedPlacement</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>diagnostics</code></td>
+<td><code>diagnostics</code></td>
+<td><a href="#customrulediagnostic"><code>CustomRuleDiagnostic</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="customruleserviceanalyzecustomruleexpression">CustomRuleService.AnalyzeCustomRuleExpression</h3>
+<p>Pure authoring analysis. No policy execution, persistence or Raw privilege.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.CustomRuleService/AnalyzeCustomRuleExpression</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> (<code>policy:read</code>)</li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.AnalyzeCustomRuleExpressionRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>visual_spec</code></td>
+<td><code>visualSpec</code></td>
+<td><code>google.protobuf.Struct</code></td>
+<td>singular</td>
+<td><em>free-form JSON object.</em></td>
+</tr>
+<tr>
+<td><code>upgrade_legacy</code></td>
+<td><code>upgradeLegacy</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>Explicitly adapt a version-1 draft. Unsupported fields fail without loss.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.AnalyzeCustomRuleExpressionResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>visual_spec</code></td>
+<td><code>visualSpec</code></td>
+<td><code>google.protobuf.Struct</code></td>
+<td>singular</td>
+<td>Set only when the model passes the shared compiler. Authoring text is not persisted: the canonical version-2 tree is the source of execution truth. <em>free-form JSON object.</em></td>
+</tr>
+<tr>
+<td><code>expression_text</code></td>
+<td><code>expressionText</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>valid</code></td>
+<td><code>valid</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>diagnostics</code></td>
+<td><code>diagnostics</code></td>
+<td><a href="#customrulediagnostic"><code>CustomRuleDiagnostic</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>expression</code></td>
+<td><code>expression</code></td>
+<td><code>google.protobuf.Struct</code></td>
+<td>singular</td>
+<td>Parsed tree may be available even when model validation fails. <em>free-form JSON object.</em></td>
+</tr>
+<tr>
+<td><code>catalog</code></td>
+<td><code>catalog</code></td>
+<td><code>google.protobuf.Struct</code></td>
+<td>singular</td>
+<td>Server-owned field/operator/transform hints and resource bounds. <em>free-form JSON object.</em></td>
+</tr>
+<tr>
+<td><code>warnings</code></td>
+<td><code>warnings</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="customruleservicetestcustomrulecandidate">CustomRuleService.TestCustomRuleCandidate</h3>
+<p>Execute an unsaved candidate and baseline against the same frozen inputs.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.CustomRuleService/TestCustomRuleCandidate</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>policy:read</code> and <code>policy:preview</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.TestCustomRuleCandidateRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rule</code></td>
+<td><code>rule</code></td>
+<td><a href="#customrule"><code>CustomRule</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>sample</code></td>
+<td><code>sample</code></td>
+<td><a href="policy.html#testpolicyrequest"><code>TestPolicyRequest</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.TestCustomRuleCandidateResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baseline</code></td>
+<td><code>baseline</code></td>
+<td><a href="policy.html#testpolicyresponse"><code>TestPolicyResponse</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>candidate</code></td>
+<td><code>candidate</code></td>
+<td><a href="policy.html#testpolicyresponse"><code>TestPolicyResponse</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>rule_matched</code></td>
+<td><code>ruleMatched</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>evaluation_status</code></td>
+<td><code>evaluationStatus</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>matched, not_matched, incomplete, not_observed, disabled, not_reached, missing_response, missing_response_body, or unsupported_response.</td>
+</tr>
+<tr>
+<td><code>policy_revision</code></td>
+<td><code>policyRevision</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>resolved_phase</code></td>
+<td><code>resolvedPhase</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>resolved_placement</code></td>
+<td><code>resolvedPlacement</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>trace</code></td>
+<td><code>trace</code></td>
+<td><a href="policy.html#ruleevaluationtrace"><code>RuleEvaluationTrace</code></a></td>
+<td>singular</td>
 <td>—</td>
 </tr>
 </tbody>
@@ -4148,7 +4719,7 @@
 <td><code>githubTag</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>When set, fetch from github.com/coreruleset/<slug>-rule-exclusions-plugin at this release tag. Takes precedence over archive when both are set.</slug></td>
+<td>When set, fetch from github.com/coreruleset/<slug>-rule-exclusions-plugin at this release tag. Takes precedence over archive when both are set.</td>
 </tr>
 <tr>
 <td><code>archive</code></td>
@@ -4689,7 +5260,7 @@
 </tbody>
 </table>
 <h3 id="crsexclusionplugin">CrsExclusionPlugin</h3>
-<p>CrsExclusionPlugin is a single curated rule-exclusion-package row in the tenant-wide catalog. Slugs identify upstream packages for common web applications (WordPress, Drupal, Nextcloud, …). The compiler uses each package's tx.<slug>-rule-exclusions-plugin_enabled gate for path scoping.</slug></p>
+<p>CrsExclusionPlugin is a single curated rule-exclusion-package row in the tenant-wide catalog. Slugs identify upstream packages for common web applications (WordPress, Drupal, Nextcloud, …). The compiler uses each package's tx.<slug>-rule-exclusions-plugin_enabled gate for path scoping.</p>
 <table>
 <thead>
 <tr>
@@ -4762,7 +5333,7 @@
 <td><code>source</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>"github:<tag>" or "uploaded"</tag></td>
+<td>"github:<tag>" or "uploaded"</td>
 </tr>
 <tr>
 <td><code>source_version</code></td>
@@ -5301,7 +5872,210 @@
 <td><code>visualSpec</code></td>
 <td><code>google.protobuf.Struct</code></td>
 <td>singular</td>
-<td>Optional visual-builder spec. When set the server compiles this into SecLang; when absent the <code>seclang</code> field is treated as raw. See internal/waf/visualrule for the schema. <em>free-form JSON object.</em></td>
+<td>Optional visual-builder spec. When set the server compiles this into SecLang; when absent the <code>seclang</code> field is treated as raw. V1 uses conditions/condition_logic. V2 uses all/any/not/leaf expression nodes and currently qualifies complete request metadata only. See internal/waf/visualrule for the schema. <em>free-form JSON object.</em></td>
+</tr>
+<tr>
+<td><code>authoring_warnings</code></td>
+<td><code>authoringWarnings</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>Output-only warnings about the saved executable and its authoring metadata.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="customrulediagnostic">CustomRuleDiagnostic</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td><code>code</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>stage</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>message</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>line</code></td>
+<td><code>line</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>column</code></td>
+<td><code>column</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="customrulehistorynode">CustomRuleHistoryNode</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td><code>path</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>kind</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>target</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td><code>operator</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>negated</code></td>
+<td><code>negated</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>matched</code></td>
+<td><code>matched</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>not_matched</code></td>
+<td><code>notMatched</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>short_circuited</code></td>
+<td><code>shortCircuited</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>not_observed</code></td>
+<td><code>notObserved</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="customrulehistoryvariant">CustomRuleHistoryVariant</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>policy_revision</code></td>
+<td><code>policyRevision</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>definition_sha256</code></td>
+<td><code>definitionSha256</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td><code>events</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>logical_only</code></td>
+<td><code>logicalOnly</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>partial_events</code></td>
+<td><code>partialEvents</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>omitted_node_observations</code></td>
+<td><code>omittedNodeObservations</code></td>
+<td><code>uint32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>nodes</code></td>
+<td><code>nodes</code></td>
+<td><a href="#customrulehistorynode"><code>CustomRuleHistoryNode</code></a></td>
+<td>repeated</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -6787,7 +7561,7 @@
 <td><code>countingKey</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>Per-client identity: "ip" | "session" | "header:<name>".</name></td>
+<td>Per-client identity: "ip" | "session" | "header:<name>".</td>
 </tr>
 <tr>
 <td><code>request_count</code></td>
@@ -6913,7 +7687,7 @@
 <td><code>scope</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>Optional path prefix (<code>@beginsWith</code>). When set the override is scoped to requests whose URI starts with this string. CRS docs § 2-3 Example 5.</td>
+<td>Optional canonical, segment-bounded path prefix. Empty means all paths in the selected site/policy; otherwise includes this path and children. Distinct scopes coexist. Methods/hosts are unrestricted when their lists are empty; path_exact opts into exact rather than path-tree matching.</td>
 </tr>
 <tr>
 <td><code>score_override</code></td>
@@ -6928,6 +7702,139 @@
 <td><a href="#ruleoverrideaction"><code>RuleOverrideAction</code></a></td>
 <td>singular</td>
 <td>Required canonical action verb.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Display metadata; never used to infer executable scope.</td>
+</tr>
+<tr>
+<td><code>path_exact</code></td>
+<td><code>pathExact</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>False retains the historical segment-bounded path-and-children match.</td>
+</tr>
+<tr>
+<td><code>methods</code></td>
+<td><code>methods</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>Empty lists mean every method / every host in the selected owner.</td>
+</tr>
+<tr>
+<td><code>hosts</code></td>
+<td><code>hosts</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ruleoverridebatchplan">RuleOverrideBatchPlan</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td><code>token</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>changes</code></td>
+<td><code>changes</code></td>
+<td><a href="#ruleoverridechangeplan"><code>RuleOverrideChangePlan</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ruleoverridechangeplan">RuleOverrideChangePlan</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td><code>token</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>kind</code></td>
+<td><a href="#ruleoverridechangekind"><code>RuleOverrideChangeKind</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td><code>result</code></td>
+<td><a href="#ruleoverride"><code>RuleOverride</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>related</code></td>
+<td><code>related</code></td>
+<td><a href="#ruleoverride"><code>RuleOverride</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>added_targets</code></td>
+<td><code>addedTargets</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>covered_targets</code></td>
+<td><code>coveredTargets</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>conflict</code></td>
+<td><code>conflict</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>replaced_policy_overrides</code></td>
+<td><code>replacedPolicyOverrides</code></td>
+<td><a href="#ruleoverride"><code>RuleOverride</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>source_id</code></td>
+<td><code>sourceId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Removed only when moving an existing exception into another scope row.</td>
 </tr>
 </tbody>
 </table>
@@ -7033,6 +7940,166 @@
 </tr>
 </tbody>
 </table>
+<h3 id="ruleoverridechangekind">RuleOverrideChangeKind</h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Number</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RULE_OVERRIDE_CHANGE_KIND_UNSPECIFIED</code></td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>RULE_OVERRIDE_CHANGE_KIND_CREATE</code></td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>RULE_OVERRIDE_CHANGE_KIND_MERGE</code></td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>RULE_OVERRIDE_CHANGE_KIND_UPDATE</code></td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>RULE_OVERRIDE_CHANGE_KIND_MOVE_MERGE</code></td>
+<td>4</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>RULE_OVERRIDE_CHANGE_KIND_COVERED</code></td>
+<td>5</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>RULE_OVERRIDE_CHANGE_KIND_CONFLICT</code></td>
+<td>6</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><a id="countryaccessrule"></a></p>
+<p><a id="countryaccessservicedeletecountryaccessrule"></a></p>
+<p><a id="countryaccessservicegetcountryaccessrule"></a></p>
+<p><a id="countryaccessservicegetcountrycatalog"></a></p>
+<p><a id="countryaccessservicelistcountryaccessrules"></a></p>
+<p><a id="countryaccessserviceupsertcountryaccessrule"></a></p>
+<p><a id="countryaccesstarget"></a></p>
+<p><a id="countrycatalog"></a></p>
+<p><a id="countrycatalogentry"></a></p>
+<p><a id="crscategory"></a></p>
+<p><a id="crsexclusionplugin"></a></p>
+<p><a id="crsplugin"></a></p>
+<p><a id="crsrule"></a></p>
+<p><a id="crsruleset"></a></p>
+<p><a id="crsservicedeletepolicyexclusionplugin"></a></p>
+<p><a id="crsservicegetcrsexclusionplugin"></a></p>
+<p><a id="crsservicegetcrspluginconfigschema"></a></p>
+<p><a id="crsservicegetcrsrule"></a></p>
+<p><a id="crsservicegetcrsruleset"></a></p>
+<p><a id="crsserviceimportcrsexclusionplugin"></a></p>
+<p><a id="crsservicelistcrscategories"></a></p>
+<p><a id="crsservicelistcrsexclusionplugins"></a></p>
+<p><a id="crsservicelistcrsplugins"></a></p>
+<p><a id="crsservicelistcrsrules"></a></p>
+<p><a id="crsservicelistcrsrulesets"></a></p>
+<p><a id="crsservicelistcrstags"></a></p>
+<p><a id="crsservicelistpolicyexclusionplugins"></a></p>
+<p><a id="crsservicelistupstreamcrsexclusionpluginreleases"></a></p>
+<p><a id="crsserviceupsertpolicyexclusionplugin"></a></p>
+<p><a id="crstag"></a></p>
+<p><a id="customrule"></a></p>
+<p><a id="customrulediagnostic"></a></p>
+<p><a id="customrulehistorynode"></a></p>
+<p><a id="customrulehistoryvariant"></a></p>
+<p><a id="customruleserviceanalyzecustomruleexpression"></a></p>
+<p><a id="customruleservicecreatecustomrule"></a></p>
+<p><a id="customruleservicecreatefromtemplate"></a></p>
+<p><a id="customruleservicedeletecustomrule"></a></p>
+<p><a id="customruleservicegetcustomrule"></a></p>
+<p><a id="customruleservicegetcustomrulehistory"></a></p>
+<p><a id="customruleservicelistcustomrules"></a></p>
+<p><a id="customruleservicelistcustomruletemplates"></a></p>
+<p><a id="customruleservicepreviewcustomrule"></a></p>
+<p><a id="customruleservicereordercustomrules"></a></p>
+<p><a id="customruleservicetestcustomrulecandidate"></a></p>
+<p><a id="customruleserviceupdatecustomrule"></a></p>
+<p><a id="customruletemplate"></a></p>
+<p><a id="iplist"></a></p>
+<p><a id="iplistapplytarget"></a></p>
+<p><a id="iplistbindingrecord"></a></p>
+<p><a id="iplistdeployment"></a></p>
+<p><a id="iplistdeploymenttarget"></a></p>
+<p><a id="iplistentry"></a></p>
+<p><a id="iplistheldupdate"></a></p>
+<p><a id="iplistreference"></a></p>
+<p><a id="iplistrollout"></a></p>
+<p><a id="iplistscopehit"></a></p>
+<p><a id="iplistserviceacceptheldiplistupdate"></a></p>
+<p><a id="iplistserviceaddentries"></a></p>
+<p><a id="iplistserviceapplyiplist"></a></p>
+<p><a id="iplistservicecloneiplist"></a></p>
+<p><a id="iplistservicecreateiplist"></a></p>
+<p><a id="iplistservicecreateiplistsubscription"></a></p>
+<p><a id="iplistservicedeleteglobaliplistbinding"></a></p>
+<p><a id="iplistservicedeleteiplist"></a></p>
+<p><a id="iplistservicedeleteiplistbinding"></a></p>
+<p><a id="iplistservicediscardheldiplistupdate"></a></p>
+<p><a id="iplistserviceexportcsv"></a></p>
+<p><a id="iplistservicegetiplist"></a></p>
+<p><a id="iplistservicegetiplisteditimpact"></a></p>
+<p><a id="iplistservicelistglobaliplistbindings"></a></p>
+<p><a id="iplistservicelistiplistbindings"></a></p>
+<p><a id="iplistservicelistiplistentries"></a></p>
+<p><a id="iplistservicelistiplistreferences"></a></p>
+<p><a id="iplistservicelistiplists"></a></p>
+<p><a id="iplistservicelistiplistsyncruns"></a></p>
+<p><a id="iplistservicelookupip"></a></p>
+<p><a id="iplistservicelookupipscopes"></a></p>
+<p><a id="iplistservicepauseiplistsync"></a></p>
+<p><a id="iplistserviceremoveentries"></a></p>
+<p><a id="iplistservicereplaceiplistentries"></a></p>
+<p><a id="iplistserviceresumeiplistsync"></a></p>
+<p><a id="iplistservicesynciplistnow"></a></p>
+<p><a id="iplistservicetestiplistsource"></a></p>
+<p><a id="iplistserviceupdateiplist"></a></p>
+<p><a id="iplistserviceupdateiplistsubscription"></a></p>
+<p><a id="iplistserviceupsertglobaliplistbinding"></a></p>
+<p><a id="iplistserviceupsertiplistbinding"></a></p>
+<p><a id="iplistsource"></a></p>
+<p><a id="iplistsourceheader"></a></p>
+<p><a id="iplistsourceheadermutation"></a></p>
+<p><a id="iplistsourceinput"></a></p>
+<p><a id="iplistsyncrun"></a></p>
+<p><a id="iplistsyncstatus"></a></p>
+<p><a id="policycrsexclusionplugin"></a></p>
+<p><a id="ratelimitendpointrecord"></a></p>
+<p><a id="ratelimitservicedeleteratelimitendpoint"></a></p>
+<p><a id="ratelimitservicelistratelimitendpoints"></a></p>
+<p><a id="ratelimitserviceupsertratelimitendpoint"></a></p>
+<p><a id="ruleoverride"></a></p>
+<p><a id="ruleoverrideaction"></a></p>
+<p><a id="ruleoverridebatchplan"></a></p>
+<p><a id="ruleoverridechangekind"></a></p>
+<p><a id="ruleoverridechangeplan"></a></p>
+<p><a id="ruleoverrideservicebulkupsertruleoverrides"></a></p>
+<p><a id="ruleoverrideservicedeleteruleoverride"></a></p>
+<p><a id="ruleoverrideservicegetruleoverride"></a></p>
+<p><a id="ruleoverrideservicelistcrsrulesforpolicy"></a></p>
+<p><a id="ruleoverrideservicelistruleoverrides"></a></p>
+<p><a id="ruleoverrideservicepreviewruleoverride"></a></p>
+<p><a id="ruleoverrideservicepreviewruleoverridebatch"></a></p>
+<p><a id="ruleoverrideserviceupsertruleoverride"></a></p>
+<p><a id="upstreamcrsexclusionpluginrelease"></a></p>
 <div class="docs-pager"><a href="../../api.html"><span class="label">← 上一页</span><span class="title">API 接入</span></a><a class="next" href="../rpc-index.html"><span class="label">下一页 →</span><span class="title">全部接口</span></a></div>
 </main>
 
@@ -7046,7 +8113,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.0 · 2026-09-22</span>
+      <span class="build">build v3.8.1 · 2026-11-12</span>
     </div>
   </div>
 </footer>

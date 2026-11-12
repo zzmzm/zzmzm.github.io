@@ -116,4 +116,8 @@
   <url><loc>https://www.tiyisec.com/docs/cluster-deployment.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.tiyisec.com/zh/docs/single-deployment.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.tiyisec.com/zh/docs/cluster-deployment.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://www.tiyisec.com/docs/release-3.8.1.html</loc><lastmod>2026-11-12</lastmod></url>
+<url><loc>https://www.tiyisec.com/zh/docs/release-3.8.1.html</loc><lastmod>2026-11-12</lastmod></url>
+<url><loc>https://www.tiyisec.com/docs/reference/services/ai_schedule.html</loc><lastmod>2026-11-12</lastmod></url>
+<url><loc>https://www.tiyisec.com/zh/docs/reference/services/ai_schedule.html</loc><lastmod>2026-11-12</lastmod></url>
 </urlset>

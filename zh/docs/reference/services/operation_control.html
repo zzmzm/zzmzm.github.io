@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<title>operation_control.proto — operation_control — Tiyi</title>
+<title>operation_control.proto — operation_control — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Schema: tiyi.v1 · operation_control.proto · English guide · 中文指南 · Full RPC index" />
+<meta name="description" content="Tiyi v3.8.1 public reference: operation_control.proto — operation_control" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +80,7 @@
         <li><a href="../rpc-index.html">全部 RPC</a></li>
         <li><a href="../permissions.html">权限</a></li>
         <li><a href="../cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="../../release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 版本说明</a></li>
       </ul>
     </div>
@@ -94,10 +95,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<span class="docs-eyebrow">Tiyi v3.8.0</span>
-<!-- v3.8.0 public API reference, derived from the verified protobuf contract. -->
+<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+
 <h1 id="operation_controlproto-operation_control">operation_control.proto — operation_control</h1>
-<p class="lede">Schema: <code>tiyi.v1</code> · <code>operation_control.proto</code> · <a href="../../../../docs/api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>operation_control.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="operationcontrolservice">OperationControlService</h3>
 <table>
@@ -506,8 +507,7 @@
 <li><strong>Kind</strong> unary</li>
 <li><strong>Auth</strong> <code>api_inventory:write</code> and <code>site:write</code></li>
 </ul>
-<p><a id="previewbodychangerequest"></a>
-<strong>Request</strong> — <code>tiyi.v1.PreviewBodyChangeRequest</code></p>
+<p><strong>Request</strong> — <code>tiyi.v1.PreviewBodyChangeRequest</code></p>
 <table>
 <thead>
 <tr>
@@ -1871,6 +1871,26 @@
 </tr>
 </tbody>
 </table>
+<p><a id="bodychangeapproval"></a></p>
+<p><a id="bodycontrolapproval"></a></p>
+<p><a id="bodycontroldraft"></a></p>
+<p><a id="operationcontrolattempt"></a></p>
+<p><a id="operationcontrolhistoryitem"></a></p>
+<p><a id="operationcontrolintent"></a></p>
+<p><a id="operationcontrolmanifestentry"></a></p>
+<p><a id="operationcontrolrequiredtarget"></a></p>
+<p><a id="operationcontrolreview"></a></p>
+<p><a id="operationcontrolserviceapplybodycontrol"></a></p>
+<p><a id="operationcontrolservicechangebodycontrol"></a></p>
+<p><a id="operationcontrolservicegetoperationcontrolstate"></a></p>
+<p><a id="operationcontrolservicegetrequestinspection"></a></p>
+<p><a id="operationcontrolservicelistoperationcontrolhistory"></a></p>
+<p><a id="operationcontrolservicepreviewbodychange"></a></p>
+<p><a id="operationcontrolservicepreviewbodycontrol"></a></p>
+<p><a id="operationcontrolservicereplaceoperationcontrols"></a></p>
+<p><a id="operationcontrolservicerollbackoperationcontrols"></a></p>
+<p><a id="operationcontroltarget"></a></p>
+<p><a id="previewbodychangerequest"></a></p>
 <div class="docs-pager"><a href="../../api.html"><span class="label">← 上一页</span><span class="title">API 接入</span></a><a class="next" href="../rpc-index.html"><span class="label">下一页 →</span><span class="title">全部接口</span></a></div>
 </main>
 
@@ -1884,7 +1904,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.0 · 2026-09-22</span>
+      <span class="build">build v3.8.1 · 2026-11-12</span>
     </div>
   </div>
 </footer>

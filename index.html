@@ -54,7 +54,7 @@
 <!-- ============= HERO ============= -->
 <section class="hero container">
   <span class="hero-eyebrow">
-    <span class="tag">v3.8.0 · released</span>
+    <span class="tag">v3.8.1 · released</span>
     API discovery, learning + request validation
   </span>
 
@@ -216,6 +216,7 @@
         </div>
         <h3>OWASP CRS 4 out of the box</h3>
         <p>Coraza compiles structured policies into SecLang while literal IP/CIDR lists and MMDB-backed Country Access run in native handlers ahead of the WAF. New sites start on Light: attack scoring and resource guards stay enforcing while common MIME/parser compatibility mismatches remain observable instead of disruptive. Standard keeps strict protocol enforcement, and per-site overrides, visual rules, paranoia levels, thresholds, and exclusions require no ruleset fork.</p>
+        <p>Group AND/OR custom-rule conditions across supported request and response fields, preview and test candidates, inspect history, and publish only to nodes with the required capabilities.</p>
       </div>
 
       <div class="feature reveal">
@@ -269,6 +270,7 @@
         </div>
         <h3>Built-in observability</h3>
         <p>Overview, Enforcement and threshold alerts use security counters collected before sampling. Event Analysis keeps sampled relationship pivots, while Logs → Bot Analytics shows admission outcomes. Coverage gaps stay visible alongside API Inventory, WAF pressure, retained evidence and protected local Prometheus metrics.</p>
+        <p>Compact log filters and editable calendar ranges keep queries and exports aligned. Retention cutoffs distinguish unavailable history from zero events.</p>
       </div>
 
       <div class="feature reveal">
@@ -330,8 +332,9 @@
           <!-- sparkles -->
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 14l.7 1.9 1.9.7-1.9.7L19 20l-.7-1.7-1.9-.7 1.9-.7z"/></svg>
         </div>
-        <h3>AI Copilot — advisory, never autonomous</h3>
-        <p>An optional, default-off LLM layer beside the deterministic WAF — never in the request path. Explain a security event or log entry, translate plain-English questions into log queries, and get policy-tuning or custom-rule drafts you approve by hand. Provider-agnostic (OpenAI-compatible, Azure, Ollama, vLLM); every prompt redacted, dual-RBAC gated, and rate-limited.</p>
+        <h3>AI Copilot: investigate and act on suggestions</h3>
+        <p>Analyze security events and logs, then turn questions into queries and rule suggestions. You decide which suggestions to apply. AI is off by default, uses your configured provider and existing data permissions, and runs in the management service.</p>
+        <p>Keep Chat, Suggestion history and Scheduled tasks together. Schedule reports, follow-ups and alert handover summaries, save their results and send summaries through existing alert channels. Explicit IP targets, event-count conditions and expiry can authorize automatic blocking; model prose cannot change those conditions.</p>
       </div>
 
       <div class="feature reveal">
@@ -903,6 +906,13 @@
     <div class="timeline reveal">
       <div class="tl-item shipped">
         <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-version">v3.8.1</span><span class="tl-date">2026-11-12</span><span class="tl-tag shipped">Shipped</span></div>
+        <div class="tl-title">AI investigation, reviewed rules and retention-aware log search</div>
+        <div class="tl-body"><p>Continue AI investigations, review editable suggestions and schedule reports or explicitly bounded IP actions. Author grouped custom rules, test request/response conditions and draft narrow exceptions from security events.</p><ul><li>Compact log filters, editable calendar ranges and applied-query exports.</li><li>Expired history is reported as unavailable; console navigation and page-owned context recover reliably.</li></ul><p>Back up v3.8.0 state and use the signed update path. Upgrade Agents before publishing new rule formats. <a href="docs/release-3.8.1.html">Release notes</a>.</p></div>
+      </div>
+
+      <div class="tl-item shipped">
+        <span class="tl-dot"></span>
         <div class="tl-head"><span class="tl-version">v3.8.0</span><span class="tl-date">2026-09-22</span><span class="tl-tag shipped">Shipped</span></div>
         <div class="tl-title">API protection, exact security statistics and reliable operations</div>
         <div class="tl-body"><p>Reviewed OpenAPI catalogs, per-endpoint validation, automatic JSON learning and site-owned upload controls. Exact security counters, scoped IP remediation, shared protection responses and bounded console/runtime recovery complete this release.</p><ul><li>Review, publish and restore API definitions; learning never enables blocking automatically.</li><li>Count security observations before sampling; retain Event Analysis for sampled relationships.</li><li>Recover sessions, DNS renewals, node application and settings edits with explicit results.</li></ul><p><strong>Upgrade:</strong> v3.8.0 requires fresh state; back up, rebuild and re-enroll Agents. <a href="docs/release-3.8.0.html">Release notes</a> · <a href="docs/upgrade-migration.html">Upgrade steps</a>.</p></div>
@@ -1273,9 +1283,9 @@
           <span class="tl-version">2026-06-09</span>
           <span class="tl-tag shipped">Shipped</span>
         </div>
-        <div class="tl-title">AI advisory layer + interactive Copilot</div>
+        <div class="tl-title">AI analysis and conversation</div>
         <div class="tl-body">
-          An optional, default-off LLM layer beside the deterministic WAF — in the control plane, never in the request path. A global <span class="mono">AI Copilot</span> slide-over explains any incident or log event and analyzes filtered results; a conversational <span class="mono">StreamChat</span> agent answers questions like "top attackers in the last hour" by tool-calling over read-only, tenant-scoped log queries. Incident enrichment, policy-tuning, NL→query translation and draft rules stay advisory — applied only on explicit, audited operator approval. Provider-agnostic (OpenAI-compatible / Azure / Ollama / vLLM); every prompt redacted, dual-RBAC gated, and rate-limited.
+          <span class="mono">AI Copilot</span> analyzes security events, individual logs and filtered results. Ask questions such as "Which IPs generated the most security events in the last hour?" to query permitted data and get explanations or configuration suggestions. Suggestions require the operator's Apply action. AI is off by default; configure a provider to enable it. Analysis runs in the management service, with data redaction, permissions and request limits.
         </div>
       </div>
 
@@ -1386,6 +1396,13 @@
     </div>
 
     <div class="timeline reveal">
+      <div class="tl-item shipped">
+        <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-version">v3.8.1</span><span class="tl-date">2026-11-12</span><span class="tl-tag shipped">Shipped</span></div>
+        <div class="tl-title">AI investigation, reviewed rules and retention-aware log search</div>
+        <div class="tl-body"><p>Continue AI investigations, review editable suggestions and schedule reports or explicitly bounded IP actions. Author grouped custom rules, test request/response conditions and draft narrow exceptions from security events.</p><ul><li>Compact log filters, editable calendar ranges and applied-query exports.</li><li>Expired history is reported as unavailable; console navigation and page-owned context recover reliably.</li></ul><p>Back up v3.8.0 state and use the signed update path. Upgrade Agents before publishing new rule formats. <a href="docs/release-3.8.1.html">Release notes</a>.</p></div>
+      </div>
+
       <div class="tl-item shipped">
         <span class="tl-dot"></span>
         <div class="tl-head"><span class="tl-version">v3.8.0</span><span class="tl-date">2026-09-22</span><span class="tl-tag shipped">Shipped</span></div>
@@ -1679,7 +1696,7 @@
 
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Tiyi · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · proprietary · Apache-2.0 upstreams</span>
-      <span class="build">build v3.8.0 · 2026-09-22</span>
+      <span class="build">build v3.8.1 · 2026-11-12</span>
     </div>
   </div>
 </footer>
