@@ -81,6 +81,7 @@
         <li><a href="reference/rpc-index.html">全部 RPC</a></li>
         <li><a href="reference/permissions.html">权限</a></li>
         <li><a href="reference/cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="release-3.8.2.html">v3.8.2 版本说明</a></li>
         <li><a href="release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="release-3.8.0.html">v3.8.0 版本说明</a></li>
       </ul>
@@ -387,6 +388,19 @@ IP 列表只包含地址，需绑定允许/拒绝/观察行为；国家访问规
 <h3 id="_3">查询保留历史</h3>
 <p>访问、安全与错误日志保留常用筛选，通过筛选入口逐一增加条件；点击条件标签编辑，明确点击移除。相对时间预设立即应用，自定义日期与时间确认后应用。日历按下一本地午夜作为排他结束时间，覆盖最后一天；导出使用已应用查询，不使用未提交编辑。</p>
 <p>检查显示时区与保留截止时间。整个范围过期表示历史不可用，不代表没有事件；将范围移到仍保留的日期。查询跳过过期分区，真实存储与校验错误仍会报告。缺失采样不能证明流量覆盖完整。</p>
+<h2 id="v382">v3.8.2 防护与调查</h2>
+<p>上线新 CRS 包时，先验证上游发行签名，然后运行
+<code>tiyi crs ingest --archive &lt;archive&gt;</code>。执行
+<code>tiyi policy preview-impact &lt;policy-id&gt; --crs-ruleset-id &lt;ruleset-id&gt;</code>
+查看插件、站点覆盖和规则覆盖。先在试点策略启用，验证节点结果和正常应用流量后再扩大范围。
+管理排除包可使用 <code>tiyi crs exclusion-package list</code> 和
+<code>tiyi crs exclusion-package --help</code>。</p>
+<p>日志与事件分析在查询和导出前校验所选站点的保留范围。刷新会重新核对保留范围，
+并保留仍可查询的导入调查时段。时间范围被调整后，请使用页面展示的实际区间关联其他系统的数据。</p>
+<p>OCSF 事件在 RFC 5424 内使用 1.4.0 格式，访问事件为 HTTP Activity，安全事件为
+Detection Finding。已有 SIEM 集成升级后应核对字段映射。原始 Caddy 与 Coraza
+格式继续发送各自的原生字节。</p>
+<p>启用可选的 AI 公共研究后，查看回答下方的来源。搜索发现与成功读取的网页分别标注。</p>
 <div class="docs-pager"><a href="responses.html"><span class="label">← 上一页</span><span class="title">拦截响应</span></a><a class="next" href="auto-remediation.html"><span class="label">下一页 →</span><span class="title">自动处置</span></a></div>
 </main>
 
@@ -400,7 +414,7 @@ IP 列表只包含地址，需绑定允许/拒绝/观察行为；国家访问规
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.1 · 2026-11-12</span>
+      <span class="build">build v3.8.2 · 2026-11-29</span>
     </div>
   </div>
 </footer>

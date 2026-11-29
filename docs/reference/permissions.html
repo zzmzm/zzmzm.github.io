@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>Permission catalog — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.1 public reference: Permission catalog" />
+<meta name="description" content="Tiyi v3.8.2 public reference: Permission catalog" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="rpc-index.html">All RPCs</a></li>
         <li><a href="permissions.html" aria-current="page">Permissions</a></li>
         <li><a href="cli-options.html">All CLI flags</a></li>
+        <li><a href="../release-3.8.2.html">v3.8.2 notes</a></li>
         <li><a href="../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../release-3.8.0.html">v3.8.0 notes</a></li>
       </ul>
@@ -96,8 +97,7 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
-
+<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
 <h1 id="permission-catalog">Permission catalog</h1>
 <p>Tiyi ships <strong>62 permissions</strong>. Roles are sets of permissions; a JWT carries the union of its user's roles. <code>tiyi:superadmin</code> satisfies every check.</p>
 <p>Read the live catalog from a running server with <code>tiyi role permissions</code> or <code>RoleService.ListPermissions</code> — this page is generated from the same seed data (<code>permissionSeeds()</code> in <code>internal/store/bootstrap.go</code>).</p>
@@ -273,7 +273,7 @@
 <tr>
 <td><code>log:read</code></td>
 <td>Query and tail logs.</td>
-<td><a href="services/log.html#logservicequerysecurityevents"><code>LogService.QuerySecurityEvents</code></a>, <a href="services/log.html#logservicequeryaccessevents"><code>LogService.QueryAccessEvents</code></a>, <a href="services/log.html#logservicequeryerrorevents"><code>LogService.QueryErrorEvents</code></a>, <a href="services/log.html#logservicegetsecurityevent"><code>LogService.GetSecurityEvent</code></a> <em>+20 more</em></td>
+<td><a href="services/log.html#logservicegetlogquerybounds"><code>LogService.GetLogQueryBounds</code></a>, <a href="services/log.html#logservicequerysecurityevents"><code>LogService.QuerySecurityEvents</code></a>, <a href="services/log.html#logservicequeryaccessevents"><code>LogService.QueryAccessEvents</code></a>, <a href="services/log.html#logservicequeryerrorevents"><code>LogService.QueryErrorEvents</code></a> <em>+21 more</em></td>
 </tr>
 <tr>
 <td><code>log:export</code></td>
@@ -513,7 +513,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.1 · 2026-11-12</span>
+      <span class="build">build v3.8.2 · 2026-11-29</span>
     </div>
   </div>
 </footer>

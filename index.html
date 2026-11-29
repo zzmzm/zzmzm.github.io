@@ -54,7 +54,7 @@
 <!-- ============= HERO ============= -->
 <section class="hero container">
   <span class="hero-eyebrow">
-    <span class="tag">v3.8.1 · released</span>
+    <span class="tag">v3.8.2 · released</span>
     API discovery, learning + request validation
   </span>
 
@@ -215,6 +215,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <h3>OWASP CRS 4 out of the box</h3>
+        <p>Fresh installs include CRS 4.25.2 LTS. Preview signed CRS updates and check policy and plugin compatibility before rollout.</p>
         <p>Coraza compiles structured policies into SecLang while literal IP/CIDR lists and MMDB-backed Country Access run in native handlers ahead of the WAF. New sites start on Light: attack scoring and resource guards stay enforcing while common MIME/parser compatibility mismatches remain observable instead of disruptive. Standard keeps strict protocol enforcement, and per-site overrides, visual rules, paranoia levels, thresholds, and exclusions require no ruleset fork.</p>
         <p>Group AND/OR custom-rule conditions across supported request and response fields, preview and test candidates, inspect history, and publish only to nodes with the required capabilities.</p>
       </div>
@@ -270,7 +271,7 @@
         </div>
         <h3>Built-in observability</h3>
         <p>Overview, Enforcement and threshold alerts use security counters collected before sampling. Event Analysis keeps sampled relationship pivots, while Logs → Bot Analytics shows admission outcomes. Coverage gaps stay visible alongside API Inventory, WAF pressure, retained evidence and protected local Prometheus metrics.</p>
-        <p>Compact log filters and editable calendar ranges keep queries and exports aligned. Retention cutoffs distinguish unavailable history from zero events.</p>
+        <p>Compact log filters and editable calendar ranges keep queries and exports aligned. Retention checks keep historical searches and exports within available data and preserve the selected investigation window.</p>
       </div>
 
       <div class="feature reveal">
@@ -288,7 +289,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8 6 8-6"/><path d="M4 17l8-6 8 6"/></svg>
         </div>
         <h3>Request evidence + direct SIEM</h3>
-        <p>Fresh installs retain bounded request headers/body evidence for security events; the in-console preview now starts with an HTTP-style request line. Operators can turn it off or attach it to retained Attack and Access logs. Independent producer-side SIEM queues send native Caddy/Coraza or formatted events over UDP, TCP, or TLS without entering the request path.</p>
+        <p>Fresh installs retain bounded request headers/body evidence for security events; the in-console preview now starts with an HTTP-style request line. Operators can turn it off or attach it to retained Attack and Access logs. Independent producer-side SIEM queues send native Caddy/Coraza or formatted events over UDP, TCP, or TLS. Formatted output supports OCSF 1.4.0.</p>
       </div>
 
       <div class="feature reveal">
@@ -333,7 +334,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 14l.7 1.9 1.9.7-1.9.7L19 20l-.7-1.7-1.9-.7 1.9-.7z"/></svg>
         </div>
         <h3>AI Copilot: investigate and act on suggestions</h3>
-        <p>Analyze security events and logs, then turn questions into queries and rule suggestions. You decide which suggestions to apply. AI is off by default, uses your configured provider and existing data permissions, and runs in the management service.</p>
+        <p>Analyze security events and logs, then turn questions into queries and rule suggestions. You decide which suggestions to apply. AI is off by default, uses your configured provider and existing data permissions, and runs in the management service. Optional public research displays the sources for each answer.</p>
         <p>Keep Chat, Suggestion history and Scheduled tasks together. Schedule reports, follow-ups and alert handover summaries, save their results and send summaries through existing alert channels. Explicit IP targets, event-count conditions and expiry can authorize automatic blocking; model prose cannot change those conditions.</p>
       </div>
 
@@ -906,6 +907,13 @@
     <div class="timeline reveal">
       <div class="tl-item shipped">
         <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-version">v3.8.2</span><span class="tl-date">2026-11-29</span><span class="tl-tag shipped">Shipped</span></div>
+        <div class="tl-title">CRS compatibility, reliable investigations, and operator fixes</div>
+        <div class="tl-body"><p>New installs include OWASP CRS 4.25.2 LTS. Signed CRS 4.31.0 can be previewed and activated with method and protocol compatibility checks.</p><ul><li>Retained log windows, investigations, and exports stay aligned.</li><li>Caddy, Coraza, ACME, Agent queues, OCSF output, and console workflows receive reliability updates.</li></ul><p><a href="docs/release-3.8.2.html">Release notes</a></p></div>
+      </div>
+
+      <div class="tl-item shipped">
+        <span class="tl-dot"></span>
         <div class="tl-head"><span class="tl-version">v3.8.1</span><span class="tl-date">2026-11-12</span><span class="tl-tag shipped">Shipped</span></div>
         <div class="tl-title">AI investigation, reviewed rules and retention-aware log search</div>
         <div class="tl-body"><p>Continue AI investigations, review editable suggestions and schedule reports or explicitly bounded IP actions. Author grouped custom rules, test request/response conditions and draft narrow exceptions from security events.</p><ul><li>Compact log filters, editable calendar ranges and applied-query exports.</li><li>Expired history is reported as unavailable; console navigation and page-owned context recover reliably.</li></ul><p>Back up v3.8.0 state and use the signed update path. Upgrade Agents before publishing new rule formats. <a href="docs/release-3.8.1.html">Release notes</a>.</p></div>
@@ -1398,6 +1406,13 @@
     <div class="timeline reveal">
       <div class="tl-item shipped">
         <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-version">v3.8.2</span><span class="tl-date">2026-11-29</span><span class="tl-tag shipped">Shipped</span></div>
+        <div class="tl-title">CRS compatibility, reliable investigations, and operator fixes</div>
+        <div class="tl-body"><p>New installs include OWASP CRS 4.25.2 LTS. Signed CRS 4.31.0 can be previewed and activated with method and protocol compatibility checks.</p><ul><li>Retained log windows, investigations, and exports stay aligned.</li><li>Caddy, Coraza, ACME, Agent queues, OCSF output, and console workflows receive reliability updates.</li></ul><p><a href="docs/release-3.8.2.html">Release notes</a></p></div>
+      </div>
+
+      <div class="tl-item shipped">
+        <span class="tl-dot"></span>
         <div class="tl-head"><span class="tl-version">v3.8.1</span><span class="tl-date">2026-11-12</span><span class="tl-tag shipped">Shipped</span></div>
         <div class="tl-title">AI investigation, reviewed rules and retention-aware log search</div>
         <div class="tl-body"><p>Continue AI investigations, review editable suggestions and schedule reports or explicitly bounded IP actions. Author grouped custom rules, test request/response conditions and draft narrow exceptions from security events.</p><ul><li>Compact log filters, editable calendar ranges and applied-query exports.</li><li>Expired history is reported as unavailable; console navigation and page-owned context recover reliably.</li></ul><p>Back up v3.8.0 state and use the signed update path. Upgrade Agents before publishing new rule formats. <a href="docs/release-3.8.1.html">Release notes</a>.</p></div>
@@ -1696,7 +1711,7 @@
 
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Tiyi · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · proprietary · Apache-2.0 upstreams</span>
-      <span class="build">build v3.8.1 · 2026-11-12</span>
+      <span class="build">build v3.8.2 · 2026-11-29</span>
     </div>
   </div>
 </footer>

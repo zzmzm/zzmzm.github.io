@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>ai.proto — AI copilot and advisory proposals — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.1 public reference: ai.proto — AI copilot and advisory proposals" />
+<meta name="description" content="Tiyi v3.8.2 public reference: ai.proto — AI copilot and advisory proposals" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +80,7 @@
         <li><a href="../rpc-index.html">全部 RPC</a></li>
         <li><a href="../permissions.html">权限</a></li>
         <li><a href="../cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="../../release-3.8.2.html">v3.8.2 版本说明</a></li>
         <li><a href="../../release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 版本说明</a></li>
       </ul>
@@ -95,9 +96,8 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
-
-<h1 id="aiproto-ai-copilot-and-advisory-proposals">ai.proto — AI copilot and advisory proposals</h1>
+<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<h1 id="aiproto--ai-copilot-and-advisory-proposals">ai.proto — AI copilot and advisory proposals</h1>
 <p>Schema: <code>tiyi.v1</code> · <code>ai.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="aiservice">AIService</h3>
@@ -680,7 +680,7 @@
 </tbody>
 </table>
 <h3 id="aiservicegetaistatus">AIService.GetAIStatus</h3>
-<p>GetAIStatus reports whether the layer is enabled/configured and the provider settings — drives the UI "AI Advisor" availability banner.</p>
+<p>GetAIStatus reports whether the layer is enabled/configured and the provider settings — drives the UI &quot;AI Advisor&quot; availability banner.</p>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/GetAIStatus</code></li>
 <li><strong>Kind</strong> unary</li>
@@ -1039,7 +1039,7 @@
 <td><code>intent</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>intent is the operator's natural-language description / CVE / threat intel ("block requests with X-Debug header to /admin").</td>
+<td>intent is the operator's natural-language description / CVE / threat intel (&quot;block requests with X-Debug header to /admin&quot;).</td>
 </tr>
 <tr>
 <td><code>policy_id</code></td>
@@ -1618,7 +1618,7 @@
 <td><code>query</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>e.g. "SQLi from CN in the last 6h that weren't blocked"</td>
+<td>e.g. &quot;SQLi from CN in the last 6h that weren't blocked&quot;</td>
 </tr>
 </tbody>
 </table>
@@ -2486,7 +2486,7 @@
 </tbody>
 </table>
 <h3 id="aiservicestreamchat">AIService.StreamChat</h3>
-<p>StreamChat is the conversational Copilot ability: a free-talk, multi-turn assistant that answers open-ended operator questions by driving the EXISTING log query/filter/summary capabilities itself (docs/design/ai-copilot-analysis.md § Chat agent). It adds NO new log query surface — the model calls read-only tools that are thin in-process wrappers over the same tenant-scoped queries the Log pages already use (security/access summaries + filtered event lookups + site resolution), then summarizes the results to answer questions like "top 10 attackers in the last hour", "is 1.1.1.5 evil?", or "was www.test.com attacked today, from which IP and what attack type?". The client replays prose in history and an optional opaque context_id references owner-bound evidence. Investigation tools are tenant-scoped and read-only. With ai:propose the model may save typed IP or security-rule drafts; it cannot approve a proposal, change configuration or block traffic. Requires ai:read plus ALL snapshot source permissions in the handler. Unscoped chat exposes only capabilities permitted by the caller. Rule drafting requires policy:read, site:read and ai:propose, without log evidence. Counter/report tools require telemetry:read and their sources. IP tools also require policy:read. Report and security/ access log snapshots become extensible investigations; other task snapshots remain tool-less. Reports are delivered as typed artifacts with immutable server-resolved sources, never as executable HTML. The call is bound by the shared rate limit, a per-turn tool-step cap, and ai.timeout; a client disconnect cancels the in-flight provider call.</p>
+<p>StreamChat is the conversational Copilot ability: a free-talk, multi-turn assistant that answers open-ended operator questions by driving the EXISTING log query/filter/summary capabilities itself (docs/design/ai-copilot-analysis.md § Chat agent). It adds NO new log query surface — the model calls read-only tools that are thin in-process wrappers over the same tenant-scoped queries the Log pages already use (security/access summaries + filtered event lookups + site resolution), then summarizes the results to answer questions like &quot;top 10 attackers in the last hour&quot;, &quot;is 1.1.1.5 evil?&quot;, or &quot;was www.test.com attacked today, from which IP and what attack type?&quot;. The client replays prose in history and an optional opaque context_id references owner-bound evidence. Investigation tools are tenant-scoped and read-only. With ai:propose the model may save typed IP or security-rule drafts; it cannot approve a proposal, change configuration or block traffic. Requires ai:read plus ALL snapshot source permissions in the handler. Unscoped chat exposes only capabilities permitted by the caller. Rule drafting requires policy:read, site:read and ai:propose, without log evidence. Counter/report tools require telemetry:read and their sources. IP tools also require policy:read. Report and security/ access log snapshots become extensible investigations; other task snapshots remain tool-less. Reports are delivered as typed artifacts with immutable server-resolved sources, never as executable HTML. The call is bound by the shared rate limit, a per-turn tool-step cap, and ai.timeout; a client disconnect cancels the in-flight provider call.</p>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.AIService/StreamChat</code></li>
 <li><strong>Kind</strong> server stream — server-streaming; the response is a stream of messages</li>
@@ -2685,6 +2685,13 @@
 <td><code>string</code></td>
 <td>singular</td>
 <td>Server-computed saved decision, evidence and preview capabilities.</td>
+</tr>
+<tr>
+<td><code>public_sources</code></td>
+<td><code>publicSources</code></td>
+<td><a href="#aipublicsource"><code>AIPublicSource</code></a></td>
+<td>repeated</td>
+<td>Successful research sources from this turn; independent of model prose.</td>
 </tr>
 </tbody>
 </table>
@@ -3423,6 +3430,13 @@
 <td>singular</td>
 <td>completed server-captured answer only</td>
 </tr>
+<tr>
+<td><code>public_sources</code></td>
+<td><code>publicSources</code></td>
+<td><a href="#aipublicsource"><code>AIPublicSource</code></a></td>
+<td>repeated</td>
+<td>At most 16 retained research sources; URL-deduplicated.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="aicustomrulerevision">AICustomRuleRevision</h3>
@@ -3633,6 +3647,63 @@
 <td><code>google.protobuf.Timestamp</code></td>
 <td>singular</td>
 <td><em>RFC 3339 string, e.g. <code>2026-07-26T09:00:00Z</code>.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="aipublicsource">AIPublicSource</h3>
+<p>Public evidence returned by a successful server-side research tool. Search discoveries remain distinct from fetched pages and NVD records.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>title</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td><code>url</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>source_kind</code></td>
+<td><code>sourceKind</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>retrieved_at</code></td>
+<td><code>retrievedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>published_at</code></td>
+<td><code>publishedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>modified_at</code></td>
+<td><code>modifiedAt</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -4495,7 +4566,7 @@
 <td><code>role</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>"user" | "assistant"</td>
+<td>&quot;user&quot; | &quot;assistant&quot;</td>
 </tr>
 <tr>
 <td><code>content</code></td>
@@ -4559,7 +4630,7 @@
 <td><code>view</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>operator's view, e.g. "simple" | "detail"</td>
+<td>operator's view, e.g. &quot;simple&quot; | &quot;detail&quot;</td>
 </tr>
 <tr>
 <td><code>columns</code></td>
@@ -4585,7 +4656,7 @@
 </tbody>
 </table>
 <h3 id="logtablerow">LogTableRow</h3>
-<p>LogTable is the operator's CURRENT table view, sent verbatim: only the columns visible in the UI (simple vs detail), the rows on the current page, exactly as displayed. "What you see is what is analyzed" — no server-side sampling or aggregation. The handler caps row/cell counts and redacts secret substrings before the model sees it, but otherwise passes the cells through.</p>
+<p>LogTable is the operator's CURRENT table view, sent verbatim: only the columns visible in the UI (simple vs detail), the rows on the current page, exactly as displayed. &quot;What you see is what is analyzed&quot; — no server-side sampling or aggregation. The handler caps row/cell counts and redacts secret substrings before the model sees it, but otherwise passes the cells through.</p>
 <table>
 <thead>
 <tr>
@@ -4766,89 +4837,6 @@
 </tr>
 </tbody>
 </table>
-<p><a id="aianalysiscontext"></a></p>
-<p><a id="aianalysisfeedback"></a></p>
-<p><a id="aianalysissource"></a></p>
-<p><a id="aichangeiplistconsumer"></a></p>
-<p><a id="aichangereviewsummary"></a></p>
-<p><a id="aiclientipdiagnosticrequest"></a></p>
-<p><a id="aiconversationcontext"></a></p>
-<p><a id="aicustomrulerevision"></a></p>
-<p><a id="aifieldcomparison"></a></p>
-<p><a id="aiipinvestigationquery"></a></p>
-<p><a id="aiproposal"></a></p>
-<p><a id="aiproposalkind"></a></p>
-<p><a id="aiproposalstatus"></a></p>
-<p><a id="aireportartifact"></a></p>
-<p><a id="aireportsection"></a></p>
-<p><a id="aireportsource"></a></p>
-<p><a id="aisecurityreport"></a></p>
-<p><a id="aisecurityreportcounters"></a></p>
-<p><a id="aisecurityreportexample"></a></p>
-<p><a id="aisecurityreportpoint"></a></p>
-<p><a id="aisecurityreportscope"></a></p>
-<p><a id="aiserviceapplyaiproposal"></a></p>
-<p><a id="aiservicecancelaischedulerun"></a></p>
-<p><a id="aiservicecompareaialertrule"></a></p>
-<p><a id="aiservicecontinueaischedulerun"></a></p>
-<p><a id="aiservicecreateaischedule"></a></p>
-<p><a id="aiservicedraftcustomrule"></a></p>
-<p><a id="aiservicegetaianalysisfeedback"></a></p>
-<p><a id="aiservicegetaiconversationcontext"></a></p>
-<p><a id="aiservicegetaiproposal"></a></p>
-<p><a id="aiservicegetaischedule"></a></p>
-<p><a id="aiservicegetaischedulecapabilities"></a></p>
-<p><a id="aiservicegetaischedulerun"></a></p>
-<p><a id="aiservicegetaistatus"></a></p>
-<p><a id="aiservicegetaituningreview"></a></p>
-<p><a id="aiservicelistaianalysisfeedback"></a></p>
-<p><a id="aiservicelistaiproposals"></a></p>
-<p><a id="aiservicelistaischeduleruns"></a></p>
-<p><a id="aiservicelistaischedules"></a></p>
-<p><a id="aiservicemanageaischedule"></a></p>
-<p><a id="aiserviceprepareaiipdisposition"></a></p>
-<p><a id="aiserviceprepareaischedule"></a></p>
-<p><a id="aiserviceprepareaisecurityreport"></a></p>
-<p><a id="aiserviceprepareaituning"></a></p>
-<p><a id="aiservicepreviewaischedulerun"></a></p>
-<p><a id="aiservicerejectaiproposal"></a></p>
-<p><a id="aiservicereplayaituning"></a></p>
-<p><a id="aiserviceretryaischeduleeffect"></a></p>
-<p><a id="aiserviceretryaischedulerun"></a></p>
-<p><a id="aiservicereviewaianalysisfeedback"></a></p>
-<p><a id="aiservicereviseaiproposal"></a></p>
-<p><a id="aiservicerunaischedulenow"></a></p>
-<p><a id="aiservicesetaiprovidersecret"></a></p>
-<p><a id="aiservicesetaischedulerunread"></a></p>
-<p><a id="aiservicesetaischedulestate"></a></p>
-<p><a id="aiservicestreamaituninganalysis"></a></p>
-<p><a id="aiservicestreamalertanalysis"></a></p>
-<p><a id="aiservicestreamalerttuninganalysis"></a></p>
-<p><a id="aiservicestreamanalysis"></a></p>
-<p><a id="aiservicestreamapicontractanalysis"></a></p>
-<p><a id="aiservicestreamchat"></a></p>
-<p><a id="aiservicestreamconfigurationreview"></a></p>
-<p><a id="aiservicestreamcrsupgradereview"></a></p>
-<p><a id="aiservicestreamoperationsanalysis"></a></p>
-<p><a id="aiservicestreamruleimpactanalysis"></a></p>
-<p><a id="aiservicestreamsecurityreportanalysis"></a></p>
-<p><a id="aiservicesubmitaianalysisfeedback"></a></p>
-<p><a id="aiservicetestaiproposal"></a></p>
-<p><a id="aiservicetranslatelogquery"></a></p>
-<p><a id="aiserviceupdateaischedule"></a></p>
-<p><a id="aituningcaseresult"></a></p>
-<p><a id="aituningdeployment"></a></p>
-<p><a id="aituningreport"></a></p>
-<p><a id="aituningrevision"></a></p>
-<p><a id="aituningsample"></a></p>
-<p><a id="aituningtrafficwindow"></a></p>
-<p><a id="aiviewscope"></a></p>
-<p><a id="chatturn"></a></p>
-<p><a id="logeventref"></a></p>
-<p><a id="logkind"></a></p>
-<p><a id="logtable"></a></p>
-<p><a id="logtablerow"></a></p>
-<p><a id="securityeventquery"></a></p>
 <div class="docs-pager"><a href="../../api.html"><span class="label">← 上一页</span><span class="title">API 接入</span></a><a class="next" href="../rpc-index.html"><span class="label">下一页 →</span><span class="title">全部接口</span></a></div>
 </main>
 
@@ -4862,7 +4850,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.1 · 2026-11-12</span>
+      <span class="build">build v3.8.2 · 2026-11-29</span>
     </div>
   </div>
 </footer>

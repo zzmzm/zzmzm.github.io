@@ -52,6 +52,20 @@
     <div class="timeline">
       <div class="tl-item shipped">
         <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-version">v3.8.2</span><span class="tl-date">2026-11-29</span><span class="tl-tag shipped">Shipped</span></div>
+        <div class="tl-title">CRS compatibility, reliable investigations, and operator fixes</div>
+        <div class="tl-body"><p>New installs include OWASP CRS 4.25.2 LTS. Signed CRS 4.31.0 can be previewed and activated with method and protocol compatibility checks.</p><ul><li>Retained log windows, investigations, and exports stay aligned.</li><li>Caddy, Coraza, ACME, Agent queues, OCSF output, and console workflows receive reliability updates.</li></ul><p><a href="docs/release-3.8.2.html">Release notes</a></p></div>
+      </div>
+
+      <div class="tl-item shipped">
+        <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-version">v3.8.1</span><span class="tl-date">2026-11-12</span><span class="tl-tag shipped">Shipped</span></div>
+        <div class="tl-title">AI investigation, reviewed rules and retention-aware log search</div>
+        <div class="tl-body"><p>Continue AI investigations, review editable suggestions and schedule reports or explicitly bounded IP actions. Author grouped custom rules, test request/response conditions and draft narrow exceptions from security events.</p><ul><li>Compact log filters, editable calendar ranges and applied-query exports.</li><li>Expired history is reported as unavailable; console navigation and page-owned context recover reliably.</li></ul><p>Back up v3.8.0 state and use the signed update path. Upgrade Agents before publishing new rule formats. <a href="docs/release-3.8.1.html">Release notes</a>.</p></div>
+      </div>
+
+      <div class="tl-item shipped">
+        <span class="tl-dot"></span>
         <div class="tl-head"><span class="tl-version">v3.8.0</span><span class="tl-date">2026-09-22</span><span class="tl-tag shipped">Shipped</span></div>
         <div class="tl-title">API protection, exact security statistics and reliable operations</div>
         <div class="tl-body"><p>Reviewed OpenAPI catalogs, per-endpoint validation, automatic JSON learning and site-owned upload controls. Exact security counters, scoped IP remediation, shared protection responses and bounded console/runtime recovery complete this release.</p><ul><li>Review, publish and restore API definitions; learning never enables blocking automatically.</li><li>Count security observations before sampling; retain Event Analysis for sampled relationships.</li><li>Recover sessions, DNS renewals, node application and settings edits with explicit results.</li></ul><p><strong>Upgrade:</strong> v3.8.0 requires fresh state; back up, rebuild and re-enroll Agents. <a href="docs/release-3.8.0.html">Release notes</a> · <a href="docs/upgrade-migration.html">Upgrade steps</a>.</p></div>
@@ -983,7 +997,7 @@
   <div class="container">
     <div class="footer-bottom" style="padding-top: 0; border: 0;">
       <span>© <span data-year>2026</span> Tiyi · proprietary distribution · Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.1 · 2026-11-12</span>
+      <span class="build">build v3.8.2 · 2026-11-29</span>
     </div>
   </div>
 </footer>

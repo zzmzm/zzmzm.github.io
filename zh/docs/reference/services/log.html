@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>log.proto — Observation v2: events, evidence, exports, log policy — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.1 public reference: log.proto — Observation v2: events, evidence, exports, log policy" />
+<meta name="description" content="Tiyi v3.8.2 public reference: log.proto — Observation v2: events, evidence, exports, log policy" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +80,7 @@
         <li><a href="../rpc-index.html">全部 RPC</a></li>
         <li><a href="../permissions.html">权限</a></li>
         <li><a href="../cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="../../release-3.8.2.html">v3.8.2 版本说明</a></li>
         <li><a href="../../release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 版本说明</a></li>
       </ul>
@@ -95,9 +96,8 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
-
-<h1 id="logproto-observation-v2-events-evidence-exports-log-policy">log.proto — Observation v2: events, evidence, exports, log policy</h1>
+<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<h1 id="logproto--observation-v2-events-evidence-exports-log-policy">log.proto — Observation v2: events, evidence, exports, log policy</h1>
 <p>Schema: <code>tiyi.v1</code> · <code>log.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="logservice">LogService</h3>
@@ -110,6 +110,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="#logservicegetlogquerybounds"><code>GetLogQueryBounds</code></a></td>
+<td>unary</td>
+<td>(<code>log:read</code>)</td>
+</tr>
 <tr>
 <td><a href="#logservicegetgloballogpolicy"><code>GetGlobalLogPolicy</code></a></td>
 <td>unary</td>
@@ -223,6 +228,75 @@
 </tbody>
 </table>
 <h2 id="rpcs">RPCs</h2>
+<h3 id="logservicegetlogquerybounds">LogService.GetLogQueryBounds</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.LogService/GetLogQueryBounds</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> (<code>log:read</code>)</li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.GetLogQueryBoundsRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><code>kind</code></td>
+<td><a href="#logquerykind"><code>LogQueryKind</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>site_id</code></td>
+<td><code>siteId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.GetLogQueryBoundsResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>retained_from</code></td>
+<td><code>retainedFrom</code></td>
+<td><code>google.protobuf.Timestamp</code></td>
+<td>singular</td>
+<td><em>RFC 3339 string, e.g. <code>2026-07-26T09:00:00Z</code>.</em></td>
+</tr>
+<tr>
+<td><code>observed_at</code></td>
+<td><code>observedAt</code></td>
+<td><code>google.protobuf.Timestamp</code></td>
+<td>singular</td>
+<td><em>RFC 3339 string, e.g. <code>2026-07-26T09:00:00Z</code>.</em></td>
+</tr>
+<tr>
+<td><code>metric_fine_retained_from</code></td>
+<td><code>metricFineRetainedFrom</code></td>
+<td><code>google.protobuf.Timestamp</code></td>
+<td>singular</td>
+<td><em>RFC 3339 string, e.g. <code>2026-07-26T09:00:00Z</code>.</em></td>
+</tr>
+</tbody>
+</table>
 <h3 id="logservicegetgloballogpolicy">LogService.GetGlobalLogPolicy</h3>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.LogService/GetGlobalLogPolicy</code></li>
@@ -2764,7 +2838,7 @@
 <td><code>label</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>Human-friendly label for the key, when one is available. For the security-log top-rules aggregation this is the matched CRS rule message (for example "SQL Injection Attack Detected via libinjection" for rule 942100). Empty when the aggregator has no enrichment.</td>
+<td>Human-friendly label for the key, when one is available. For the security-log top-rules aggregation this is the matched CRS rule message (for example &quot;SQL Injection Attack Detected via libinjection&quot; for rule 942100). Empty when the aggregator has no enrichment.</td>
 </tr>
 <tr>
 <td><code>geo</code></td>
@@ -3871,6 +3945,38 @@
 </tr>
 </tbody>
 </table>
+<h3 id="logquerykind">LogQueryKind</h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Number</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LOG_QUERY_KIND_UNSPECIFIED</code></td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>LOG_QUERY_KIND_ACCESS</code></td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>LOG_QUERY_KIND_SECURITY</code></td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>LOG_QUERY_KIND_ERROR</code></td>
+<td>3</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 <h3 id="logstorageestimatestate">LogStorageEstimateState</h3>
 <table>
 <thead>
@@ -4066,61 +4172,10 @@
 </tr>
 </tbody>
 </table>
-<p><a id="accessevent"></a></p>
-<p><a id="accesslogrankingdimension"></a></p>
-<p><a id="detailpolicyannotation"></a></p>
-<p><a id="detailretentiontier"></a></p>
-<p><a id="detailselection"></a></p>
-<p><a id="errorevent"></a></p>
-<p><a id="globallogpolicy"></a></p>
-<p><a id="logdetailmode"></a></p>
-<p><a id="logpolicy"></a></p>
-<p><a id="logpolicysource"></a></p>
-<p><a id="logpolicysources"></a></p>
-<p><a id="logpressurepolicy"></a></p>
-<p><a id="logqueryretention"></a></p>
-<p><a id="logservicedeletesitelogpolicyoverride"></a></p>
-<p><a id="logservicedownloadrequestevidencebody"></a></p>
-<p><a id="logserviceexportaccessevents"></a></p>
-<p><a id="logserviceexporterrorevents"></a></p>
-<p><a id="logserviceexportsecurityevents"></a></p>
-<p><a id="logservicegetaccessevent"></a></p>
-<p><a id="logservicegetaccesslogrankings"></a></p>
-<p><a id="logservicegetaccesslogsummary"></a></p>
-<p><a id="logservicegeterrorevent"></a></p>
-<p><a id="logservicegetgloballogpolicy"></a></p>
-<p><a id="logservicegetrequestevidenceheaders"></a></p>
-<p><a id="logservicegetrequestevidencemetadata"></a></p>
-<p><a id="logservicegetsecurityevent"></a></p>
-<p><a id="logservicegetsecuritylogsummary"></a></p>
-<p><a id="logservicegetsitelogpolicy"></a></p>
-<p><a id="logservicequeryaccessevents"></a></p>
-<p><a id="logservicequeryerrorevents"></a></p>
-<p><a id="logservicequerysecurityevents"></a></p>
-<p><a id="logservicestreamrequestevidencebody"></a></p>
-<p><a id="logservicetailsecurityevents"></a></p>
-<p><a id="logserviceupdategloballogpolicy"></a></p>
-<p><a id="logserviceupsertsitelogpolicyoverride"></a></p>
-<p><a id="logstorageestimatestate"></a></p>
-<p><a id="logstoragehealth"></a></p>
-<p><a id="logstoragehealthstatus"></a></p>
-<p><a id="logtopentry"></a></p>
-<p><a id="logtrendbucket"></a></p>
+<h2 id="additional-message-anchors">Additional message anchors</h2>
 <p><a id="queryaccesseventsrequest"></a></p>
 <p><a id="queryerroreventsrequest"></a></p>
 <p><a id="querysecurityeventsrequest"></a></p>
-<p><a id="requestevidencebodymode"></a></p>
-<p><a id="requestevidenceheader"></a></p>
-<p><a id="requestevidencemetadata"></a></p>
-<p><a id="requestevidencemode"></a></p>
-<p><a id="requestevidencesummary"></a></p>
-<p><a id="resolvedlogpolicy"></a></p>
-<p><a id="ruleexecution"></a></p>
-<p><a id="ruleexecutionnode"></a></p>
-<p><a id="securityevent"></a></p>
-<p><a id="securitymessage"></a></p>
-<p><a id="securitysummarydimension"></a></p>
-<p><a id="sitelogpolicyoverride"></a></p>
 <div class="docs-pager"><a href="../../api.html"><span class="label">← 上一页</span><span class="title">API 接入</span></a><a class="next" href="../rpc-index.html"><span class="label">下一页 →</span><span class="title">全部接口</span></a></div>
 </main>
 
@@ -4134,7 +4189,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.1 · 2026-11-12</span>
+      <span class="build">build v3.8.2 · 2026-11-29</span>
     </div>
   </div>
 </footer>
