@@ -80,6 +80,7 @@
         <li><a href="reference/rpc-index.html">全部 RPC</a></li>
         <li><a href="reference/permissions.html">权限</a></li>
         <li><a href="reference/cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="release-3.8.3.html">v3.8.3 版本说明</a></li>
         <li><a href="release-3.8.2.html">v3.8.2 版本说明</a></li>
         <li><a href="release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="release-3.8.0.html">v3.8.0 版本说明</a></li>
@@ -98,7 +99,7 @@
   <main class="docs-content" role="main">
 <span class="docs-eyebrow">Tiyi v3.8.0</span>
 <h1 id="导入导出与迁移站点">导入、导出与迁移站点</h1>
-<p class="lede">适用版本：<strong>v3.8.0</strong>。想从文件创建站点，使用下方模板；想搬迁已有站点，优先让太一导出完整配置。
+<p class="lede">适用版本：<strong>v3.8.3</strong>。想从文件创建站点，使用下方模板；想搬迁已有站点，优先让太一导出完整配置。
 只迁移站点无需拷贝数据库。要搬迁整个 Controller，使用<a href="upgrade-migration.html">完整备份与恢复</a>。</p>
 <h2 id="1-可以直接编辑的导入模板">1. 可以直接编辑的导入模板</h2>
 <p>准备可访问的源站 <code>http://127.0.0.1:9000</code>，或替换为你的地址。为避免意外接管流量，模板把新站点设为<strong>停用</strong>。
@@ -218,8 +219,7 @@ sudo tiyi site export -o all-sites.json
 <li>ACME 托管证书导入后成为上传证书，不会继承自动续期账号。需要自动续期时在目标端重新签发并绑定托管证书。</li>
 <li>启用后验证所有域名、路由、TLS、正常请求和 WAF，再切换 DNS。记录旧实例作为回退点。</li>
 </ol>
-<p>批量归档逐站点导入；中间失败会保留前面成功的站点，并报告进度，失败站点创建的资源会清理。
-修正后只重试未成功的条目，直接重复整个归档可能碰到已存在冲突。不要假设全归档是一个事务。</p>
+<p>归档导入会保留已完成的批次，并复用同一归档中已保存且未变化的共享资源。控制台可选择<strong>暂停</strong>，再点<strong>继续</strong>或重新选择原 JSON 文件。CLI 用同一文件重新运行 <code>sudo tiyi site import FILE</code> 即可续跑。核对已保存数量及配置发布结果，再验证站点流量。</p>
 <div class="docs-pager"><a href="configuration.html"><span class="label">← 上一页</span><span class="title">配置与模板</span></a><a class="next" href="api-protection.html"><span class="label">下一页 →</span><span class="title">API 防护</span></a></div>
 </main>
 
@@ -233,7 +233,7 @@ sudo tiyi site export -o all-sites.json
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

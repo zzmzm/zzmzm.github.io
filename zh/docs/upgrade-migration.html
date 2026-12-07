@@ -80,6 +80,7 @@
         <li><a href="reference/rpc-index.html">全部 RPC</a></li>
         <li><a href="reference/permissions.html">权限</a></li>
         <li><a href="reference/cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="release-3.8.3.html">v3.8.3 版本说明</a></li>
         <li><a href="release-3.8.2.html">v3.8.2 版本说明</a></li>
         <li><a href="release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="release-3.8.0.html">v3.8.0 版本说明</a></li>
@@ -98,7 +99,8 @@
   <main class="docs-content" role="main">
 <span class="docs-eyebrow">Tiyi v3.8.0</span>
 <h1 id="升级与迁移太一">升级与迁移太一</h1>
-<p>v3.8.1 → v3.8.2 使用常规签名更新。先备份，保留现有状态，重启并验证。详见 <a href="release-3.8.2.html">v3.8.2 发行说明</a>。</p>
+<p>先备份完整安装和匹配的二进制，再按指南执行签名更新。保留 Controller 状态和 Agent 注册。重启后核对服务健康、配置发布结果和站点正常流量。</p>
+<p>Controller 和 Agent 支持读取上一版配置包。还有已注册的 Agent 未上报共享策略文件能力时，Controller 继续发布上一版格式。升级 Agent 后核对节点应用结果。升级 Controller 状态或发布新版配置包后，如需回退，请恢复匹配的升级前 Controller 备份以及受影响的 Agent 状态。v3.7.2 及更早版本请按指南重建状态。<a href="release-3.8.3.html">发行说明</a></p>
 <p>v3.8.0 → v3.8.1：先备份、常规签名更新、重启并验证。启动时迁移 v3.8.0 状态，不要清除；发布新规则格式前升级 Agent。 <a href="release-3.8.1.html">v3.8.1</a>.</p>
 <p class="lede">先按目标选择流程：</p>
 <table>
@@ -280,7 +282,7 @@ ss -ltnp
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

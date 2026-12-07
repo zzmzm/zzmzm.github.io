@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>v3.8.3 Release notes — Tiyi Docs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Tiyi v3.8.3 · 2026-12-07" />
+<meta name="theme-color" content="#0A0E1A" />
+<link rel="icon" href="../favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../assets/css/main.css" />
+<!-- Apply theme before paint to avoid FOUC -->
+<script>(function () { try { var t = localStorage.getItem('tiyi:theme') || 'dark'; if (t !== 'dark' && t !== 'light') t = 'dark'; document.documentElement.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = 'dark'; } })();</script>
+</head>
+
+<body class="docs" data-assets-base="../assets/img/">
+<div class="bg-field" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <img src="../assets/img/tiyi-logo.png" alt="Tiyi logo" />
+      <span>Tiyi</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#tour">Product</a>
+      <a href="../index.html#pricing">Pricing</a>
+      <a href="index.html" style="color:var(--fg)">Docs</a>
+      <a href="../changelog.html">Changelog</a>
+      <button class="nav-toggle" type="button" data-action="toggle-theme" aria-label="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="nav-toggle nav-lang" href="../zh/docs/release-3.8.3.html" hreflang="zh-CN" aria-label="Switch to Chinese">中文</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="../index.html#pricing">Get Tiyi</a>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-layout">
+
+  <aside class="docs-sidebar" aria-label="Docs navigation">
+    <div class="docs-nav-group">
+      <h4>Get started</h4>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="quickstart.html">Quickstart</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="configuration.html">Configuration &amp; templates</a></li>
+        <li><a href="practice.html">Practice and advanced use</a></li>
+        <li><a href="existing-site.html">Add Tiyi to an existing Nginx site</a></li>
+      </ul>
+    </div>
+    <div class="docs-nav-group">
+      <h4>Operate</h4>
+      <ul>
+        <li><a href="operations.html">Operations guide</a></li>
+        <li><a href="auto-remediation.html">Automatic remediation</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="upgrade-migration.html">Upgrade and migration</a></li>
+        <li><a href="site-import.html">Import / export sites</a></li>
+        <li><a href="api-protection.html">API protection</a></li>
+        <li><a href="responses.html">Protection responses</a></li>
+      </ul>
+    </div>
+    <div class="docs-nav-group">
+      <h4>Concepts</h4>
+      <ul>
+        <li><a href="concepts.html">How it works</a></li>
+      </ul>
+    </div>
+    <div class="docs-nav-group">
+      <h4>Reference</h4>
+      <ul>
+        <li><a href="cli.html">CLI reference</a></li>
+        <li><a href="api.html">API reference</a></li>
+        <li><a href="reference/index.html">Full reference</a></li>
+        <li><a href="reference/rpc-index.html">All RPCs</a></li>
+        <li><a href="reference/permissions.html">Permissions</a></li>
+        <li><a href="reference/cli-options.html">All CLI flags</a></li>
+        <li><a href="release-3.8.3.html" aria-current="page">v3.8.3 notes</a></li>
+        <li><a href="release-3.8.2.html">v3.8.2 notes</a></li>
+        <li><a href="release-3.8.1.html">v3.8.1 notes</a></li>
+      </ul>
+    </div>
+    <div class="docs-nav-group">
+      <h4>Run in production</h4>
+      <ul>
+        <li><a href="deployment.html">Deployment</a></li>
+        <li><a href="single-deployment.html">Single-server deployment</a></li>
+        <li><a href="cluster-deployment.html">Cluster deployment</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="docs-content" role="main">
+<h1 id="tiyi-v383">Tiyi v3.8.3</h1>
+<h2 id="highlights">Highlights</h2>
+<ul>
+<li>In API Assets, review saved request and response examples together, compare the learned request structure, and use it to draft a request definition. Sampling keeps a bounded set of successful JSON exchanges, with up to six pairs while watching an endpoint. Saved examples can contain application data. Use the existing access permissions to control who can view them, or set <code>TIYI_API_EXAMPLES=off</code> and restart the corresponding processes to disable sampling.</li>
+<li>Site archive imports can pause and resume with the original JSON file. The console and CLI distinguish saved entries from configuration publication, and the importer reuses shared resources already saved from the archive.</li>
+<li>Site edits and WAF mode changes report publication progress for the submitted change. Policy description edits and eligible display-name changes can save without reloading the proxy. Manual IP lists support incremental edits, and the rule exception editor lets you select CRS rules from the policy ruleset.</li>
+<li>Shared policy files and compact configuration inputs reduce duplicate work on large deployments. HTTP/1.1 connection handoff is bounded during supported local configuration switches. Exact HTTP status totals use less memory.</li>
+<li>Console tabs coordinate session refresh and sign-out. Management pages support search as you type and put refresh, filters, and primary actions in a consistent layout.</li>
+</ul>
+<h2 id="upgrade-from-v382">Upgrade from v3.8.2</h2>
+<p>Back up the complete installation and matching binary, then follow the signed update guide. Retain the existing Controller state and Agent enrollments. Restart and verify service health, configuration publication, and normal site traffic.</p>
+<p>Controllers and Agents accept the previous configuration bundle format. The Controller uses it while any enrolled Agent has yet to advertise shared policy files. Upgrade the Agents and verify their application results. For a rollback after upgrading the Controller state or publishing the new bundle format, restore the matching pre-update Controller backup and, where applicable, Agent state. For v3.7.2 and earlier, follow the fresh-state migration. <a href="https://www.tiyisec.com/docs/upgrade-migration.html">Backup and signed update guide</a></p>
+<h2 id="signed-downloads">Signed downloads</h2>
+<p>The Linux amd64 and arm64 archives include the executable, its signature, release metadata, these notes, and license notices. Verify <code>SHA256SUMS</code> and <code>SHA256SUMS.sig</code> with the published <code>release-key.pub</code>.</p>
+<div class="docs-pager"><a href="release-3.8.2.html"><span class="label">← Previous</span><span class="title">v3.8.2 notes</span></a></div>
+</main>
+
+  <aside class="docs-toc" id="docs-toc" aria-label="On this page">
+    <h4>On this page</h4>
+  </aside>
+
+</div>
+
+<footer class="footer docs-release-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

@@ -81,6 +81,7 @@
         <li><a href="reference/rpc-index.html">All RPCs</a></li>
         <li><a href="reference/permissions.html">Permissions</a></li>
         <li><a href="reference/cli-options.html">All CLI flags</a></li>
+        <li><a href="release-3.8.3.html">v3.8.3 notes</a></li>
         <li><a href="release-3.8.2.html">v3.8.2 notes</a></li>
         <li><a href="release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="release-3.8.0.html">v3.8.0 notes</a></li>
@@ -99,7 +100,7 @@
   <main class="docs-content" role="main">
 <span class="docs-eyebrow">Tiyi v3.8.0</span>
 <h1 id="import-export-and-move-sites">Import, export, and move sites</h1>
-<p class="lede">For <strong>v3.8.0</strong>. Use the starter below to create a site from a file. For an existing site, export its complete configuration first.
+<p class="lede">For <strong>v3.8.3</strong>. Use the starter below to create a site from a file. For an existing site, export its complete configuration first.
 Moving sites does not require copying the database. For an entire Controller, follow <a href="upgrade-migration.html">backup and migration</a>.</p>
 <h2 id="1-copyable-import-starter">1. Copyable import starter</h2>
 <p>Prepare a reachable origin at <code>http://127.0.0.1:9000</code>, or replace that URL. The starter creates a <strong>disabled</strong> site so you can inspect it before serving traffic.
@@ -219,8 +220,7 @@ Even when <code>containsSecrets</code> is false, upstream headers can contain se
 <li>Imported managed ACME certificates become uploaded certificates; the renewal account is not transferred. Issue and bind a new managed certificate if you need automatic renewal.</li>
 <li>Enable and verify all domains, routes, TLS, normal traffic, and WAF behavior before switching DNS. Keep the old installation as a rollback point.</li>
 </ol>
-<p>Archives import one site at a time. If a later site fails, earlier successes remain and progress is reported; resources created for the failed site are cleaned up.
-Retry only entries that did not succeed. Replaying the whole archive can conflict with already imported resources; the archive is not one transaction.</p>
+<p>Archive import keeps completed batches and reuses unchanged shared resources from the same archive. In the console, choose <strong>Pause</strong>, then <strong>Continue</strong> or select the original JSON file again. On the CLI, rerun <code>sudo tiyi site import FILE</code> with that same file. Check the saved count and configuration publication separately before verifying site traffic.</p>
 <div class="docs-pager"><a href="configuration.html"><span class="label">← Previous</span><span class="title">Configuration &amp; templates</span></a><a class="next" href="api-protection.html"><span class="label">Next →</span><span class="title">Protect APIs</span></a></div>
 </main>
 
@@ -234,7 +234,7 @@ Retry only entries that did not succeed. Replaying the whole archive can conflic
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

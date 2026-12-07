@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>alert.proto — Alerting: rules, channels, alerts, silences — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.2 public reference: alert.proto — Alerting: rules, channels, alerts, silences" />
+<meta name="description" content="Tiyi v3.8.3 public reference: alert.proto — Alerting: rules, channels, alerts, silences" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="../rpc-index.html">All RPCs</a></li>
         <li><a href="../permissions.html">Permissions</a></li>
         <li><a href="../cli-options.html">All CLI flags</a></li>
+        <li><a href="../../release-3.8.3.html">v3.8.3 notes</a></li>
         <li><a href="../../release-3.8.2.html">v3.8.2 notes</a></li>
         <li><a href="../../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 notes</a></li>
@@ -97,10 +98,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 <h1 id="alertproto-alerting-rules-channels-alerts-silences">alert.proto — Alerting: rules, channels, alerts, silences</h1>
-<p>Schema: <code>tiyi.v1</code> · <code>alert.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>alert.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../../zh/docs/api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="alertservice">AlertService</h3>
 <table>
@@ -647,6 +648,7 @@
 </tr>
 </tbody>
 </table>
+<span id="replayalertruleresponse"></span>
 <h3 id="alertservicereplayalertrule">AlertService.ReplayAlertRule</h3>
 <p>Replays an unsaved security-threshold condition against immutable facts from the preceding 24 hours. The response is read-only and does not create alerts, lifecycle events, or notification jobs.</p>
 <ul>
@@ -2107,40 +2109,6 @@
 </tr>
 </tbody>
 </table>
-<p><a id="alert"></a></p>
-<p><a id="alertchannel"></a></p>
-<p><a id="alertchannelkind"></a></p>
-<p><a id="alertnote"></a></p>
-<p><a id="alertnotificationlocale"></a></p>
-<p><a id="alertnotificationtemplate"></a></p>
-<p><a id="alertrule"></a></p>
-<p><a id="alertrulenotification"></a></p>
-<p><a id="alertserviceackalert"></a></p>
-<p><a id="alertserviceapplyalertchanneltorules"></a></p>
-<p><a id="alertservicecreatealertsilence"></a></p>
-<p><a id="alertservicedeletealertchannel"></a></p>
-<p><a id="alertservicedeletealertrule"></a></p>
-<p><a id="alertservicedeletealertsilence"></a></p>
-<p><a id="alertservicegetalert"></a></p>
-<p><a id="alertservicegetalertchannel"></a></p>
-<p><a id="alertservicegetalertrule"></a></p>
-<p><a id="alertservicelistalertchannels"></a></p>
-<p><a id="alertservicelistalertnotes"></a></p>
-<p><a id="alertservicelistalertrules"></a></p>
-<p><a id="alertservicelistalerts"></a></p>
-<p><a id="alertservicelistalertsilences"></a></p>
-<p><a id="alertservicepreviewalertrulenotification"></a></p>
-<p><a id="alertservicepreviewalertsilence"></a></p>
-<p><a id="alertservicereplayalertrule"></a></p>
-<p><a id="alertserviceresolvealert"></a></p>
-<p><a id="alertservicetestalertchannel"></a></p>
-<p><a id="alertserviceupsertalertchannel"></a></p>
-<p><a id="alertserviceupsertalertrule"></a></p>
-<p><a id="alertseverity"></a></p>
-<p><a id="alertsilence"></a></p>
-<p><a id="alertstatus"></a></p>
-<div class="docs-pager"><a href="../../api.html"><span class="label">← Previous</span><span class="title">API integration</span></a><a class="next" href="../rpc-index.html"><span class="label">Next →</span><span class="title">All RPCs</span></a></div>
-<a id="replayalertruleresponse"></a>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="On this page">
@@ -2153,7 +2121,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

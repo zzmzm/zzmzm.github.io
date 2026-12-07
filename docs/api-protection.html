@@ -81,6 +81,7 @@
         <li><a href="reference/rpc-index.html">All RPCs</a></li>
         <li><a href="reference/permissions.html">Permissions</a></li>
         <li><a href="reference/cli-options.html">All CLI flags</a></li>
+        <li><a href="release-3.8.3.html">v3.8.3 notes</a></li>
         <li><a href="release-3.8.2.html">v3.8.2 notes</a></li>
         <li><a href="release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="release-3.8.0.html">v3.8.0 notes</a></li>
@@ -99,7 +100,7 @@
   <main class="docs-content" role="main">
 <span class="docs-eyebrow">Tiyi v3.8.0</span>
 <h1 id="discover-document-and-protect-apis">Discover, document, and protect APIs</h1>
-<p class="lede">For <strong>v3.8.0</strong>. In <strong>Application Delivery → API Assets</strong>, select a site to inspect observed endpoints,
+<p class="lede">For <strong>v3.8.3</strong>. In <strong>Application Delivery → API Assets</strong>, select a site to inspect observed endpoints,
 import OpenAPI/Swagger, review request definitions, and choose off, observe, or enforce per endpoint.</p>
 <table>
 <thead>
@@ -237,11 +238,8 @@ If legitimate traffic is affected, restore Observe and republish, or restore a r
 <p>The undeclared-endpoint allow/observe/block policy is separate and limited to published document coverage.
 Keep it at allow when first importing a partial specification; review health checks, callbacks, static paths, and older legitimate clients before restricting it.</p>
 <h2 id="5-learn-from-json-when-no-document-exists">5. Learn from JSON when no document exists</h2>
-<p>Open <strong>Traffic learning</strong> for eligible POST/PUT/PATCH endpoints and send successful legitimate JSON requests through Tiyi.
-Learning retains bounded field structures, types, and counts without field values. Review saved versions, save the current version for review,
-download an OpenAPI draft, or create an editable request definition. Continue through the same review, preview, and publication steps.
-Learning does not overwrite manual definitions or turn on enforcement. Check the displayed state for insufficient samples, error responses, unmatched traffic, or paused learning.
-Field names can themselves be sensitive; pause collection or clear learning records when needed.</p>
+<p>In <strong>API Assets</strong>, open an endpoint and choose <strong>Traffic samples</strong>. Use the time and status selector to choose a saved exchange, and <strong>Raw body</strong> to see captured values. <strong>Request definition → Learning results</strong> shows the structure that can become an editable request definition. Review the draft before saving or publishing it.</p>
+<p>The node keeps up to two successful JSON exchanges per recognized endpoint and can collect four while the drawer is open. Choose <strong>Collect up to 6 pairs</strong> to raise the watch's target. Each captured body is limited to 16 KiB and examples expire after 24 hours, with earlier eviction under quota pressure. Only complete eligible request bodies contribute to learning. Examples can contain application data. Limit access to authorized operators, or set <code>TIYI_API_EXAMPLES=off</code> and restart the corresponding processes to disable example collection.</p>
 <h2 id="6-uploads-and-request-size">6. Uploads and request size</h2>
 <p>Use the site's policy <strong>Request inspection</strong> settings for ordinary body size, per-file size, total uploads, parameter counts, and structural limits.
 Use the endpoint <strong>Request definition</strong> for allowed file fields and supported type/count requirements.
@@ -278,7 +276,7 @@ Never invent hashes or revisions or reuse an outdated preview. A successful call
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

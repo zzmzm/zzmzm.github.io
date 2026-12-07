@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>authz.proto — authz — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.2 public reference: authz.proto — authz" />
+<meta name="description" content="Tiyi v3.8.3 public reference: authz.proto — authz" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="../rpc-index.html">All RPCs</a></li>
         <li><a href="../permissions.html">Permissions</a></li>
         <li><a href="../cli-options.html">All CLI flags</a></li>
+        <li><a href="../../release-3.8.3.html">v3.8.3 notes</a></li>
         <li><a href="../../release-3.8.2.html">v3.8.2 notes</a></li>
         <li><a href="../../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 notes</a></li>
@@ -97,10 +98,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 <h1 id="authzproto-authz">authz.proto — authz</h1>
-<p>Schema: <code>tiyi.v1</code> · <code>authz.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>authz.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../../zh/docs/api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="messages">Messages</h2>
 <h3 id="authorizationrule">AuthorizationRule</h3>
 <p>AuthorizationRule is the single source of truth for one RPC's transport authorization. An option must be present on every method: public=true no bearer token is required empty rule authenticated user, scoped to their own session any_permission at least one listed code is required all_permission every listed code is required When both any_permission and all_permission are populated, both conditions must pass. The reserved tiyi:superadmin code satisfies every condition.</p>
@@ -138,7 +139,6 @@
 </tr>
 </tbody>
 </table>
-<div class="docs-pager"><a href="../../api.html"><span class="label">← Previous</span><span class="title">API integration</span></a><a class="next" href="../rpc-index.html"><span class="label">Next →</span><span class="title">All RPCs</span></a></div>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="On this page">
@@ -151,7 +151,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

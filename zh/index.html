@@ -54,7 +54,7 @@
 <!-- ============= HERO ============= -->
 <section class="hero container">
   <span class="hero-eyebrow">
-    <span class="tag">v3.8.2 · 已发布</span>
+    <span class="tag">v3.8.3 · 已发布</span>
     API 发现、结构学习与请求校验
   </span>
 
@@ -359,6 +359,7 @@
 </div>
         <h3>OpenAPI 校验与 JSON 学习</h3>
         <p>导入 OpenAPI 或 Swagger 并审核地址映射，也可从受支持的请求学习 JSON 字段名称与类型。审核并导出 OpenAPI 草稿，再为每个接口选择不校验、仅观察或强制校验；学习不会自动开启拦截。</p>
+        <p>查看已保存的请求和响应对，利用学习到的请求结构生成草稿。 <a href="docs/api-protection.html">API 防护指南</a></p>
       </div>
 
       <div class="feature reveal">
@@ -878,6 +879,13 @@
     <div class="timeline reveal">
       <div class="tl-item shipped">
         <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-version">v3.8.3</span><span class="tl-date">2026-12-07</span><span class="tl-tag shipped">已发布</span></div>
+        <div class="tl-title">API 成对样本、站点归档续跑与配置发布改进</div>
+        <div class="tl-body"><p>查看真实请求和响应对，按学习到的结构生成请求规范草稿。</p><ul><li>续跑站点归档导入，分别核对保存和发布结果。</li><li>大型配置复用共享策略文件，控制台列表和浏览器会话操作更流畅。</li></ul><p><a href="docs/release-3.8.3.html">发行说明</a></p></div>
+      </div>
+
+      <div class="tl-item shipped">
+        <span class="tl-dot"></span>
         <div class="tl-head"><span class="tl-version">v3.8.2</span><span class="tl-date">2026-11-29</span><span class="tl-tag shipped">已发布</span></div>
         <div class="tl-title">CRS 兼容性、可靠调查与运维修复</div>
         <div class="tl-body"><p>新安装内置 OWASP CRS 4.25.2 LTS。已验证上游签名的 CRS 4.31.0 可在预览并校验方法与协议兼容性后启用。</p><ul><li>日志保留范围、调查和导出使用一致的时间段。</li><li>更新 Caddy、Coraza、ACME、Agent 队列、OCSF 输出与控制台操作。</li></ul><p><a href="docs/release-3.8.2.html">发行说明</a></p></div>
@@ -1359,7 +1367,7 @@
       <a class="btn btn-ghost" href="changelog.html">查看完整更新日志 →</a>
       <div class="feature reveal"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 8h8M8 12h5"/></svg></div><h3>清晰的防护响应</h3><p>六类终止场景共用 HTML、JSON、text 与 XML 模板。向访客提供可理解的消息及请求 ID，切换设置分组时保留未保存草稿。</p></div>
 
-      <div class="feature reveal"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 8h8M8 12h5"/></svg></div><h3>可恢复的日常运维</h3><p>会话暂时失败、DNS 续期及节点应用可按明确结果重试；有界诊断和健康探测避免慢消费者拖住正常请求处理。</p></div>
+      <div class="feature reveal"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 8h8M8 12h5"/></svg></div><h3>可恢复的日常运维</h3><p>会话暂时失败、DNS 续期及节点应用可按明确结果重试；有界诊断和健康探测避免慢消费者拖住正常请求处理。</p><p>使用原文件续跑站点归档，分别核对已保存条目和发布结果。 <a href="docs/site-import.html">站点归档指南</a></p></div>
 
     </div>
   </div>
@@ -1375,6 +1383,13 @@
     </div>
 
     <div class="timeline reveal">
+      <div class="tl-item shipped">
+        <span class="tl-dot"></span>
+        <div class="tl-head"><span class="tl-version">v3.8.3</span><span class="tl-date">2026-12-07</span><span class="tl-tag shipped">已发布</span></div>
+        <div class="tl-title">API 成对样本、站点归档续跑与配置发布改进</div>
+        <div class="tl-body"><p>查看真实请求和响应对，按学习到的结构生成请求规范草稿。</p><ul><li>续跑站点归档导入，分别核对保存和发布结果。</li><li>大型配置复用共享策略文件，控制台列表和浏览器会话操作更流畅。</li></ul><p><a href="docs/release-3.8.3.html">发行说明</a></p></div>
+      </div>
+
       <div class="tl-item shipped">
         <span class="tl-dot"></span>
         <div class="tl-head"><span class="tl-version">v3.8.2</span><span class="tl-date">2026-11-29</span><span class="tl-tag shipped">已发布</span></div>
@@ -1682,7 +1697,7 @@
 
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> 太一 · <a href="privacy.html">隐私政策</a> · <a href="terms.html">服务条款</a> · 商业分发 · Apache-2.0 上游</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

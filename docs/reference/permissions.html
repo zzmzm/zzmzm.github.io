@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>Permission catalog — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.2 public reference: Permission catalog" />
+<meta name="description" content="Tiyi v3.8.3 public reference: Permission catalog" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="rpc-index.html">All RPCs</a></li>
         <li><a href="permissions.html" aria-current="page">Permissions</a></li>
         <li><a href="cli-options.html">All CLI flags</a></li>
+        <li><a href="../release-3.8.3.html">v3.8.3 notes</a></li>
         <li><a href="../release-3.8.2.html">v3.8.2 notes</a></li>
         <li><a href="../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../release-3.8.0.html">v3.8.0 notes</a></li>
@@ -97,7 +98,8 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
+
 <h1 id="permission-catalog">Permission catalog</h1>
 <p>Tiyi ships <strong>62 permissions</strong>. Roles are sets of permissions; a JWT carries the union of its user's roles. <code>tiyi:superadmin</code> satisfies every check.</p>
 <p>Read the live catalog from a running server with <code>tiyi role permissions</code> or <code>RoleService.ListPermissions</code> — this page is generated from the same seed data (<code>permissionSeeds()</code> in <code>internal/store/bootstrap.go</code>).</p>
@@ -118,7 +120,7 @@
 <tr>
 <td><code>site:write</code></td>
 <td>Create, update, enable, and disable sites.</td>
-<td><a href="services/log.html#logserviceupsertsitelogpolicyoverride"><code>LogService.UpsertSiteLogPolicyOverride</code></a>, <a href="services/log.html#logservicedeletesitelogpolicyoverride"><code>LogService.DeleteSiteLogPolicyOverride</code></a>, <a href="services/operation_control.html#operationcontrolservicepreviewbodycontrol"><code>OperationControlService.PreviewBodyControl</code></a>, <a href="services/operation_control.html#operationcontrolserviceapplybodycontrol"><code>OperationControlService.ApplyBodyControl</code></a> <em>+23 more</em></td>
+<td><a href="services/log.html#logserviceupsertsitelogpolicyoverride"><code>LogService.UpsertSiteLogPolicyOverride</code></a>, <a href="services/log.html#logservicedeletesitelogpolicyoverride"><code>LogService.DeleteSiteLogPolicyOverride</code></a>, <a href="services/operation_control.html#operationcontrolservicepreviewbodycontrol"><code>OperationControlService.PreviewBodyControl</code></a>, <a href="services/operation_control.html#operationcontrolserviceapplybodycontrol"><code>OperationControlService.ApplyBodyControl</code></a> <em>+26 more</em></td>
 </tr>
 <tr>
 <td><code>site:delete</code></td>
@@ -138,7 +140,7 @@
 <tr>
 <td><code>upstream:write</code></td>
 <td>Create and update upstream pools.</td>
-<td><a href="services/upstream.html#upstreamservicecreateupstream"><code>UpstreamService.CreateUpstream</code></a>, <a href="services/upstream.html#upstreamserviceupdateupstream"><code>UpstreamService.UpdateUpstream</code></a>, <a href="services/site.html#siteserviceimportsite"><code>SiteService.ImportSite</code></a></td>
+<td><a href="services/upstream.html#upstreamservicecreateupstream"><code>UpstreamService.CreateUpstream</code></a>, <a href="services/upstream.html#upstreamserviceupdateupstream"><code>UpstreamService.UpdateUpstream</code></a>, <a href="services/site.html#siteserviceimportsite"><code>SiteService.ImportSite</code></a>, <a href="services/site.html#siteserviceimportsitearchivebatch"><code>SiteService.ImportSiteArchiveBatch</code></a></td>
 </tr>
 <tr>
 <td><code>upstream:delete</code></td>
@@ -218,7 +220,7 @@
 <tr>
 <td><code>cert:write</code></td>
 <td>Upload certificate PEM material.</td>
-<td><a href="services/cert.html#certserviceuploadcert"><code>CertService.UploadCert</code></a>, <a href="services/cert.html#certservicecreatednsprovider"><code>CertService.CreateDNSProvider</code></a>, <a href="services/cert.html#certserviceupdatednsprovider"><code>CertService.UpdateDNSProvider</code></a>, <a href="services/site.html#siteserviceimportsite"><code>SiteService.ImportSite</code></a></td>
+<td><a href="services/cert.html#certserviceuploadcert"><code>CertService.UploadCert</code></a>, <a href="services/cert.html#certservicecreatednsprovider"><code>CertService.CreateDNSProvider</code></a>, <a href="services/cert.html#certserviceupdatednsprovider"><code>CertService.UpdateDNSProvider</code></a>, <a href="services/site.html#siteserviceimportsite"><code>SiteService.ImportSite</code></a> <em>+1 more</em></td>
 </tr>
 <tr>
 <td><code>cert:issue</code></td>
@@ -500,7 +502,6 @@
 </table>
 <p><code>policy:rule:override</code>, <code>policy:custom:write</code>, and <code>policy:iplist:write</code> are the required granular mutation permissions for their respective resources.</p>
 <p>Tiyi seeds three built-in roles: <strong>Administrator</strong> (all permissions), <strong>Auditor</strong> (read-only), and <strong>WAF Operator</strong> (daily WAF tuning without raw SecLang, alert-channel, identity, or platform administration). Create narrower roles with <code>RoleService.CreateRole</code> (<code>tiyi role create</code>) and assign them with <code>UserService.AssignRoles</code>.</p>
-<div class="docs-pager"><a href="../api.html"><span class="label">← Previous</span><span class="title">API integration</span></a><a class="next" href="rpc-index.html"><span class="label">Next →</span><span class="title">All RPCs</span></a></div>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="On this page">
@@ -513,7 +514,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

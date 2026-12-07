@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>agent.proto — Agents, groups, and the agent stream — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.2 public reference: agent.proto — Agents, groups, and the agent stream" />
+<meta name="description" content="Tiyi v3.8.3 public reference: agent.proto — Agents, groups, and the agent stream" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="../rpc-index.html">All RPCs</a></li>
         <li><a href="../permissions.html">Permissions</a></li>
         <li><a href="../cli-options.html">All CLI flags</a></li>
+        <li><a href="../../release-3.8.3.html">v3.8.3 notes</a></li>
         <li><a href="../../release-3.8.2.html">v3.8.2 notes</a></li>
         <li><a href="../../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 notes</a></li>
@@ -97,10 +98,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 <h1 id="agentproto-agents-groups-and-the-agent-stream">agent.proto — Agents, groups, and the agent stream</h1>
-<p>Schema: <code>tiyi.v1</code> · <code>agent.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>agent.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../../zh/docs/api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="agentservice">AgentService</h3>
 <table>
@@ -2307,6 +2308,13 @@
 <td><code>string</code></td>
 <td>repeated</td>
 <td>Exact qualified rule executors; absence supports legacy rules only.</td>
+</tr>
+<tr>
+<td><code>shared_policy_files</code></td>
+<td><code>sharedPolicyFiles</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>Accepts config bundles with a shared, content-addressed policy file table.</td>
 </tr>
 </tbody>
 </table>
@@ -4613,80 +4621,6 @@
 </tr>
 </tbody>
 </table>
-<p><a id="agent"></a></p>
-<p><a id="agentapplyresult"></a></p>
-<p><a id="agentcapabilities"></a></p>
-<p><a id="agentcommand"></a></p>
-<p><a id="agentcommandkind"></a></p>
-<p><a id="agentcommandresult"></a></p>
-<p><a id="agentcommandstatus"></a></p>
-<p><a id="agentevent"></a></p>
-<p><a id="agentgroup"></a></p>
-<p><a id="agentgroupselector"></a></p>
-<p><a id="agentgroupservicecreateagentgroup"></a></p>
-<p><a id="agentgroupservicedeleteagentgroup"></a></p>
-<p><a id="agentgroupservicegetagentgroup"></a></p>
-<p><a id="agentgroupservicelistagentgroups"></a></p>
-<p><a id="agentgroupserviceresolveagentgroup"></a></p>
-<p><a id="agentgroupserviceupdateagentgroup"></a></p>
-<p><a id="agenthello"></a></p>
-<p><a id="agentmetrics"></a></p>
-<p><a id="agentmetricspush"></a></p>
-<p><a id="agentobservationhealth"></a></p>
-<p><a id="agentservicecreatenodeinstallation"></a></p>
-<p><a id="agentservicedeleteagent"></a></p>
-<p><a id="agentserviceenroll"></a></p>
-<p><a id="agentservicegetagent"></a></p>
-<p><a id="agentservicegetconfigbundle"></a></p>
-<p><a id="agentservicegetnodecapabilities"></a></p>
-<p><a id="agentservicegetnodeinstallstatus"></a></p>
-<p><a id="agentservicegetnodeservingstate"></a></p>
-<p><a id="agentserviceissueenrollmenttoken"></a></p>
-<p><a id="agentservicelistagents"></a></p>
-<p><a id="agentservicelistconfigbundles"></a></p>
-<p><a id="agentservicelistnodemetricsamples"></a></p>
-<p><a id="agentservicelistnodes"></a></p>
-<p><a id="agentserviceretrynodeconfig"></a></p>
-<p><a id="agentservicestreamagentevents"></a></p>
-<p><a id="agentserviceupdateagent"></a></p>
-<p><a id="agentservinggrantack"></a></p>
-<p><a id="agentstatereport"></a></p>
-<p><a id="agentstatus"></a></p>
-<p><a id="agentstreamserviceconnect"></a></p>
-<p><a id="agentwelcome"></a></p>
-<p><a id="batchack"></a></p>
-<p><a id="challengedispatch"></a></p>
-<p><a id="challengeresponse"></a></p>
-<p><a id="configbundle"></a></p>
-<p><a id="configbundlesummary"></a></p>
-<p><a id="configupdate"></a></p>
-<p><a id="evidenceackstatus"></a></p>
-<p><a id="evidencechunk"></a></p>
-<p><a id="evidencecommit"></a></p>
-<p><a id="evidencedurableack"></a></p>
-<p><a id="evidencemanifest"></a></p>
-<p><a id="evidencereservoirreference"></a></p>
-<p><a id="evidenceretentioncontext"></a></p>
-<p><a id="evidenceuploadhello"></a></p>
-<p><a id="evidenceuploadserviceupload"></a></p>
-<p><a id="gapnotice"></a></p>
-<p><a id="gapnoticeack"></a></p>
-<p><a id="goaway"></a></p>
-<p><a id="node"></a></p>
-<p><a id="nodemetricsample"></a></p>
-<p><a id="observationackdurability"></a></p>
-<p><a id="observationackerrorcode"></a></p>
-<p><a id="observationbatch"></a></p>
-<p><a id="observationbatchackstatus"></a></p>
-<p><a id="observationbatchheader"></a></p>
-<p><a id="observationgapackstatus"></a></p>
-<p><a id="observationgapreason"></a></p>
-<p><a id="observationretentiontier"></a></p>
-<p><a id="observationstreamkind"></a></p>
-<p><a id="ping"></a></p>
-<p><a id="pingack"></a></p>
-<p><a id="signedservinggrant"></a></p>
-<div class="docs-pager"><a href="../../api.html"><span class="label">← Previous</span><span class="title">API integration</span></a><a class="next" href="../rpc-index.html"><span class="label">Next →</span><span class="title">All RPCs</span></a></div>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="On this page">
@@ -4699,7 +4633,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

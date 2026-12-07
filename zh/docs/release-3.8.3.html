@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>v3.8.3 发行说明 — Tiyi Docs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Tiyi v3.8.3 · 2026-12-07" />
+<meta name="theme-color" content="#0A0E1A" />
+<link rel="icon" href="../../favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../../assets/css/main.css" />
+<script>(function () { try { var t = localStorage.getItem('tiyi:theme') || 'dark'; if (t !== 'dark' && t !== 'light') t = 'dark'; document.documentElement.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = 'dark'; } })();</script>
+</head>
+
+<body class="docs" data-assets-base="../../assets/img/">
+<div class="bg-field" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <img src="../../assets/img/tiyi-logo.png" alt="太一 logo" />
+      <span>太一</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html#features">特性</a>
+      <a href="../index.html#tour">产品</a>
+      <a href="../index.html#pricing">价格</a>
+      <a href="index.html" style="color:var(--fg)">文档</a>
+      <a href="../changelog.html">更新日志</a>
+      <button class="nav-toggle" type="button" data-action="toggle-theme" aria-label="切换主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="nav-toggle nav-lang" href="../../docs/release-3.8.3.html" hreflang="en" aria-label="Switch to English">EN</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="../index.html#pricing">开始使用</a>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-layout">
+
+  <aside class="docs-sidebar" aria-label="文档导航">
+    <div class="docs-nav-group">
+      <h4>开始使用</h4>
+      <ul>
+        <li><a href="index.html">概览</a></li>
+        <li><a href="quickstart.html">快速开始</a></li>
+        <li><a href="installation.html">安装</a></li>
+        <li><a href="configuration.html">配置与模板</a></li>
+        <li><a href="practice.html">实战与进阶</a></li>
+        <li><a href="existing-site.html">已有 Nginx 网站接入太一</a></li>
+      </ul>
+    </div>
+    <div class="docs-nav-group">
+      <h4>运维</h4>
+      <ul>
+        <li><a href="operations.html">日常运维</a></li>
+        <li><a href="auto-remediation.html">自动处置</a></li>
+        <li><a href="troubleshooting.html">排障</a></li>
+        <li><a href="upgrade-migration.html">升级与迁移</a></li>
+        <li><a href="site-import.html">站点导入与导出</a></li>
+        <li><a href="api-protection.html">API 防护</a></li>
+        <li><a href="responses.html">防护响应</a></li>
+      </ul>
+    </div>
+    <div class="docs-nav-group">
+      <h4>核心概念</h4>
+      <ul>
+        <li><a href="concepts.html">工作方式</a></li>
+      </ul>
+    </div>
+    <div class="docs-nav-group">
+      <h4>参考</h4>
+      <ul>
+        <li><a href="cli.html">CLI 参考</a></li>
+        <li><a href="api.html">API 参考</a></li>
+        <li><a href="reference/index.html">完整参考</a></li>
+        <li><a href="reference/rpc-index.html">全部 RPC</a></li>
+        <li><a href="reference/permissions.html">权限</a></li>
+        <li><a href="reference/cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="release-3.8.3.html" aria-current="page">v3.8.3 版本说明</a></li>
+        <li><a href="release-3.8.2.html">v3.8.2 版本说明</a></li>
+        <li><a href="release-3.8.1.html">v3.8.1 版本说明</a></li>
+      </ul>
+    </div>
+    <div class="docs-nav-group">
+      <h4>生产环境</h4>
+      <ul>
+        <li><a href="deployment.html">部署</a></li>
+        <li><a href="single-deployment.html">单机部署</a></li>
+        <li><a href="cluster-deployment.html">集群部署</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="docs-content" role="main">
+<h1 id="tiyi-v383">太一 Tiyi v3.8.3</h1>
+<h2 id="_1">主要变化</h2>
+<ul>
+<li>在 API 资产中成对查看已保存的请求和响应，对照学习得到的请求结构并生成请求规范草稿。采样只保留少量成功的 JSON 交互，关注接口时最多采集 6 对。样本可能包含业务数据，请通过现有权限控制访问。也可设置 <code>TIYI_API_EXAMPLES=off</code> 并重启相应进程来关闭采样。</li>
+<li>站点归档导入可用原 JSON 文件暂停和续跑。控制台和 CLI 分别报告已保存条目和配置发布结果，导入会复用同一归档已保存的共享资源。</li>
+<li>站点编辑和 WAF 模式切换显示本次变更的发布进度。修改策略描述或满足条件的站点显示名称时可直接保存，避免重载代理。手工 IP 名单支持增量编辑，可在例外规则编辑器从当前策略的规则集选择 CRS 规则。</li>
+<li>共享策略文件和紧凑配置输入减少大型部署中的重复工作。适用的本地配置切换会限时交接 HTTP/1.1 连接。精确 HTTP 状态统计占用更少内存。</li>
+<li>控制台在同源页签间协调会话刷新和退出。管理列表支持即时搜索，刷新、筛选和主要操作的位置更一致。</li>
+</ul>
+<h2 id="v382">从 v3.8.2 升级</h2>
+<p>先备份完整安装和匹配的二进制，再按指南执行签名更新。保留 Controller 状态和 Agent 注册。重启后核对服务健康、配置发布结果和站点正常流量。</p>
+<p>Controller 和 Agent 支持读取上一版配置包。还有已注册的 Agent 未上报共享策略文件能力时，Controller 继续发布上一版格式。升级 Agent 后核对节点应用结果。升级 Controller 状态或发布新版配置包后，如需回退，请恢复匹配的升级前 Controller 备份以及受影响的 Agent 状态。v3.7.2 及更早版本请按指南重建状态。<a href="https://www.tiyisec.com/zh/docs/upgrade-migration.html">备份与签名更新指南</a></p>
+<h2 id="_2">签名下载</h2>
+<p>Linux amd64 与 arm64 压缩包包含可执行文件、签名、发行元数据、本文及许可声明。使用公开的 <code>release-key.pub</code> 校验 <code>SHA256SUMS</code> 和 <code>SHA256SUMS.sig</code>。</p>
+<div class="docs-pager"><a href="release-3.8.2.html"><span class="label">← 上一篇</span><span class="title">v3.8.2 版本说明</span></a></div>
+</main>
+
+  <aside class="docs-toc" id="docs-toc" aria-label="本页大纲">
+    <h4>本页大纲</h4>
+  </aside>
+
+</div>
+
+<footer class="footer docs-release-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

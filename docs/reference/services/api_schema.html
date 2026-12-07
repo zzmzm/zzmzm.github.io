@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>api_schema.proto — api_schema — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.2 public reference: api_schema.proto — api_schema" />
+<meta name="description" content="Tiyi v3.8.3 public reference: api_schema.proto — api_schema" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="../rpc-index.html">All RPCs</a></li>
         <li><a href="../permissions.html">Permissions</a></li>
         <li><a href="../cli-options.html">All CLI flags</a></li>
+        <li><a href="../../release-3.8.3.html">v3.8.3 notes</a></li>
         <li><a href="../../release-3.8.2.html">v3.8.2 notes</a></li>
         <li><a href="../../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 notes</a></li>
@@ -97,10 +98,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 <h1 id="api_schemaproto-api_schema">api_schema.proto — api_schema</h1>
-<p>Schema: <code>tiyi.v1</code> · <code>api_schema.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>api_schema.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../../zh/docs/api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="apischemaservice">ApiSchemaService</h3>
 <table>
@@ -436,6 +437,13 @@
 <td>singular</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>current_only</code></td>
+<td><code>currentOnly</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>Return the current field observations without loading saved drafts.</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Response</strong> — <code>tiyi.v1.GetSchemaLearningResponse</code></p>
@@ -650,6 +658,13 @@
 <td><code>string</code></td>
 <td>singular</td>
 <td>—</td>
+</tr>
+<tr>
+<td><code>request_schema_json</code></td>
+<td><code>requestSchemaJson</code></td>
+<td><code>bytes</code></td>
+<td>singular</td>
+<td>Optional edited JSON body schema when establishing an unlisted operation. <em>base64-encoded JSON string.</em></td>
 </tr>
 </tbody>
 </table>
@@ -2638,6 +2653,7 @@
 </tr>
 </tbody>
 </table>
+<span id="previewschemacontrolrequest"></span>
 <h3 id="schemacontrolapproval">SchemaControlApproval</h3>
 <table>
 <thead>
@@ -3137,44 +3153,6 @@
 </tr>
 </tbody>
 </table>
-<p><a id="apidocumentreportmetadata"></a></p>
-<p><a id="apischemaservicechangeschemacontrol"></a></p>
-<p><a id="apischemaservicechangeschemalearning"></a></p>
-<p><a id="apischemaserviceexportlearneddocument"></a></p>
-<p><a id="apischemaservicegetapidocumentreport"></a></p>
-<p><a id="apischemaservicegetapirequestdocument"></a></p>
-<p><a id="apischemaservicegetschemabindings"></a></p>
-<p><a id="apischemaservicegetschemacontract"></a></p>
-<p><a id="apischemaservicegetschemadetection"></a></p>
-<p><a id="apischemaservicegetschemalearning"></a></p>
-<p><a id="apischemaservicegetschemaprofile"></a></p>
-<p><a id="apischemaservicegetschemasource"></a></p>
-<p><a id="apischemaservicegetschemavalidation"></a></p>
-<p><a id="apischemaservicelistapidocumentreports"></a></p>
-<p><a id="apischemaservicelistschemabindings"></a></p>
-<p><a id="apischemaservicelistschemacontracts"></a></p>
-<p><a id="apischemaservicelistschemaprofiles"></a></p>
-<p><a id="apischemaservicelistschemasources"></a></p>
-<p><a id="apischemaservicepreviewapideclaration"></a></p>
-<p><a id="apischemaservicepreviewschemacontrol"></a></p>
-<p><a id="apischemaservicesnapshotschemalearning"></a></p>
-<p><a id="apischemaservicestageapicatalogchange"></a></p>
-<p><a id="apischemaservicestageapideclaration"></a></p>
-<p><a id="apischemaservicestageapirequestdocument"></a></p>
-<p><a id="apischemaservicestagelearneddocument"></a></p>
-<p><a id="apischemaservicestageschemabindings"></a></p>
-<p><a id="apischemaservicestageschemaprofile"></a></p>
-<p><a id="apischemaservicestageschemasource"></a></p>
-<p><a id="previewschemacontrolrequest"></a></p>
-<p><a id="schemabindings"></a></p>
-<p><a id="schemacontract"></a></p>
-<p><a id="schemacontrolapproval"></a></p>
-<p><a id="schemacoveragedecision"></a></p>
-<p><a id="schemamapping"></a></p>
-<p><a id="schemaprofile"></a></p>
-<p><a id="schemareconciliationdecision"></a></p>
-<p><a id="schemasource"></a></p>
-<div class="docs-pager"><a href="../../api.html"><span class="label">← Previous</span><span class="title">API integration</span></a><a class="next" href="../rpc-index.html"><span class="label">Next →</span><span class="title">All RPCs</span></a></div>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="On this page">
@@ -3187,7 +3165,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

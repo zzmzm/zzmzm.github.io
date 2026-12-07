@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>Tiyi CLI command reference — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.2 public reference: Tiyi CLI command reference" />
+<meta name="description" content="Tiyi v3.8.3 public reference: Tiyi CLI command reference" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +80,7 @@
         <li><a href="rpc-index.html">全部 RPC</a></li>
         <li><a href="permissions.html">权限</a></li>
         <li><a href="cli-options.html" aria-current="page">全部 CLI 参数</a></li>
+        <li><a href="../release-3.8.3.html">v3.8.3 版本说明</a></li>
         <li><a href="../release-3.8.2.html">v3.8.2 版本说明</a></li>
         <li><a href="../release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="../release-3.8.0.html">v3.8.0 版本说明</a></li>
@@ -1635,14 +1636,14 @@ to your powershell profile.</p>
 <p>Generate the autocompletion script for the zsh shell.</p>
 <p>If shell completion is not already enabled in your environment you will need
 to enable it.  You can execute the following once:</p>
-<pre><code>echo &quot;autoload -U compinit; compinit&quot; &gt;&gt; ~/.zshrc
+<pre><code>echo "autoload -U compinit; compinit" &gt;&gt; ~/.zshrc
 </code></pre>
 <p>To load completions in your current shell session:</p>
 <pre><code>source &lt;(tiyi completion zsh)
 </code></pre>
 <p>To load completions for every new session, execute once:</p>
 <h4 id="linux_1">Linux:</h4>
-<pre><code>tiyi completion zsh &gt; &quot;${fpath[1]}/_tiyi&quot;
+<pre><code>tiyi completion zsh &gt; "${fpath[1]}/_tiyi"
 </code></pre>
 <h4 id="macos_1">macOS:</h4>
 <pre><code>tiyi completion zsh &gt; $(brew --prefix)/share/zsh/site-functions/_tiyi
@@ -3883,9 +3884,9 @@ for example when rolling through waves.</p>
 <pre><code class="language-text">tiyi site policy-override set &lt;site-id&gt; [flags]
 </code></pre>
 <p>Set a per-site override for any of:
---blocking-pl / --executing-pl  (CRS docs § 2-2)
---inbound-threshold / --outbound-threshold  (CRS docs § 2-1)
---sampling-percentage  (CRS docs § 2-4)</p>
+    --blocking-pl / --executing-pl  (CRS docs § 2-2)
+    --inbound-threshold / --outbound-threshold  (CRS docs § 2-1)
+    --sampling-percentage  (CRS docs § 2-4)</p>
 <p>Unset flags inherit the attached policy's values. --policy-id is optional; when
 omitted, the site's currently attached policy is used.</p>
 <p>Flags:</p>
@@ -3941,15 +3942,15 @@ omitted, the site's currently attached policy is used.</p>
 <p>Replace the complete set of path routes for a site.</p>
 <p>Each --route is PREFIX=UPSTREAM_ID with an optional :strip suffix to strip the
 matched prefix before proxying (default: preserve the original path):</p>
-<p>tiyi site routing set s1 <br />
---route /api=11111111-1111-1111-1111-111111111111 <br />
---route /static=22222222-2222-2222-2222-222222222222:strip <br />
---unmatched 404</p>
+<p>tiyi site routing set s1 \
+    --route /api=11111111-1111-1111-1111-111111111111 \
+    --route /static=22222222-2222-2222-2222-222222222222:strip \
+    --unmatched 404</p>
 <p>Path prefixes are matched case-insensitively and on segment boundaries
 (/admin matches /admin and /admin/x, never /administrator); the server stores
-them canonicalized (lowercased, no trailing slash). --unmatched is &quot;default&quot;
+them canonicalized (lowercased, no trailing slash). --unmatched is "default"
 (fall through to the site's default upstream — which the site must then have)
-or &quot;404&quot; (strict allowlist).</p>
+or "404" (strict allowlist).</p>
 <p>Flags:</p>
 <pre><code class="language-text">  -h, --help                help for set
       --revision int        expected site revision for optimistic concurrency (0 = unchecked)
@@ -4055,7 +4056,7 @@ or &quot;404&quot; (strict allowlist).</p>
 <p>Store the AI provider API key under the KEK/DEK envelope (requires system:write).</p>
 <p>The key is read from stdin to keep it out of argv and shell history, is never
 returned by any RPC, and an empty value is a no-op that preserves the stored key.</p>
-<p>printf %s &quot;$OPENAI_API_KEY&quot; | tiyi system set-ai-key</p>
+<p>printf %s "$OPENAI_API_KEY" | tiyi system set-ai-key</p>
 <p>Flags:</p>
 <pre><code class="language-text">  -h, --help   help for set-ai-key
 </code></pre>
@@ -4101,54 +4102,54 @@ returned by any RPC, and an empty value is a no-op that preserves the stored key
 <p>Update one or more persisted system settings.</p>
 <p>Known setting namespaces:</p>
 <p>siem.*                          SIEM egress configuration.
-siem.destinations             JSON array of producer-owned destinations.</p>
+    siem.destinations             JSON array of producer-owned destinations.</p>
 <p>security.responses.config       Shared protection response configuration.
-Complete templates + six scenario objects.
-See QUICKSTART: Interception responses.</p>
+                                  Complete templates + six scenario objects.
+                                  See QUICKSTART: Interception responses.</p>
 <pre><code>  Logging and evidence policy is a revision-CAS LogService resource, not a
   system_setting namespace. Manage it through Administration → Settings →
   Logs &amp; evidence or the typed LogService policy RPCs.
 </code></pre>
 <p>ai.*                            AI log analysis and advisory layer
-(optional, default-off). The provider API
-key is NOT a setting — set it through
-SetAIProviderSecret or the web UI.
-ai.enabled                    bool   Enable the AI layer (default false).
-ai.provider                   string openai_compatible | azure_openai.
-ai.base_url                   string Provider base URL.
-ai.model_summary              string Summary/analysis model id.
-ai.model_reasoning            string Reasoning model id (proposals).
-ai.timeout_seconds            int    Whole-task timeout (default 30, max 120).
-ai.max_requests_per_minute    int    Actual provider calls per minute (default 60).
-ai.max_output_tokens          int    Streamed tokens (default 2048, range 256..8192).
-ai.redaction_profile          string Legacy; external AI always uses strict redaction.
-ai.web.enabled                bool   Public advisory/CVE research (default false).
-ai.web.search_url             string SearXNG JSON search endpoint (optional).
-Administrator-selected HTTP(S) URL; no credentials,
-query or fragment. Only this endpoint may be private.
+                                  (optional, default-off). The provider API
+                                  key is NOT a setting — set it through
+                                  SetAIProviderSecret or the web UI.
+    ai.enabled                    bool   Enable the AI layer (default false).
+    ai.provider                   string openai_compatible | azure_openai.
+    ai.base_url                   string Provider base URL.
+    ai.model_summary              string Summary/analysis model id.
+    ai.model_reasoning            string Reasoning model id (proposals).
+    ai.timeout_seconds            int    Whole-task timeout (default 30, max 120).
+    ai.max_requests_per_minute    int    Actual provider calls per minute (default 60).
+    ai.max_output_tokens          int    Streamed tokens (default 2048, range 256..8192).
+    ai.redaction_profile          string Legacy; external AI always uses strict redaction.
+    ai.web.enabled                bool   Public advisory/CVE research (default false).
+    ai.web.search_url             string SearXNG JSON search endpoint (optional).
+                                  Administrator-selected HTTP(S) URL; no credentials,
+                                  query or fragment. Only this endpoint may be private.
 Public template variables:
-{response.status_code}, {response.kind}, {response.source},
-{response.title}, {response.message}, {request.id}, {request.time}.
+  {response.status_code}, {response.kind}, {response.source},
+  {response.title}, {response.message}, {request.id}, {request.time}.
 Request data, rule/list IDs, thresholds and internal errors are not public inputs.</p>
 <p>Example (replace the complete shared configuration atomically):
-tiyi system settings update --values-json '{
-&quot;security.responses.config&quot;: {
-&quot;templates&quot;: {
-&quot;active&quot;: &quot;auto&quot;,
-&quot;html&quot;: {&quot;body&quot;:&quot;<h1>{response.title}</h1><p>{response.message}</p><p>{request.id}</p>&quot;,&quot;contentType&quot;:&quot;text/html; charset=utf-8&quot;},
-&quot;json&quot;: {&quot;body&quot;:&quot;{&quot;status&quot;:{response.status_code},&quot;title&quot;:&quot;{response.title}&quot;,&quot;message&quot;:&quot;{response.message}&quot;,&quot;request_id&quot;:&quot;{request.id}&quot;}&quot;,&quot;contentType&quot;:&quot;application/problem+json&quot;},
-&quot;plain&quot;: {&quot;body&quot;:&quot;{response.title}. {response.message} Request ID: {request.id}&quot;,&quot;contentType&quot;:&quot;text/plain; charset=utf-8&quot;},
-&quot;custom&quot;: {&quot;body&quot;:&quot;{response.title}. {response.message}&quot;,&quot;contentType&quot;:&quot;text/plain; charset=utf-8&quot;}
-},
-&quot;scenarios&quot;: {
-&quot;waf_block&quot;: {&quot;statusCode&quot;:403,&quot;title&quot;:&quot;Request blocked&quot;,&quot;message&quot;:&quot;Contact the site owner with the request ID.&quot;},
-&quot;ip_deny&quot;: {&quot;statusCode&quot;:403,&quot;title&quot;:&quot;Access denied&quot;,&quot;message&quot;:&quot;Access is not allowed.&quot;},
-&quot;country_deny&quot;: {&quot;statusCode&quot;:403,&quot;title&quot;:&quot;Access denied&quot;,&quot;message&quot;:&quot;Access is not allowed.&quot;},
-&quot;rate_limit&quot;: {&quot;statusCode&quot;:429,&quot;title&quot;:&quot;Too many requests&quot;,&quot;message&quot;:&quot;Please try again later.&quot;},
-&quot;bot_block&quot;: {&quot;statusCode&quot;:403,&quot;title&quot;:&quot;Browser verification required&quot;,&quot;message&quot;:&quot;Use a browser over HTTPS or contact the site owner for API access.&quot;},
-&quot;service_unavailable&quot;: {&quot;statusCode&quot;:503,&quot;title&quot;:&quot;Service unavailable&quot;,&quot;message&quot;:&quot;Please try again later.&quot;}
-}
-}
+  tiyi system settings update --values-json '{
+  "security.responses.config": {
+    "templates": {
+      "active": "auto",
+      "html": {"body":"<h1>{response.title}</h1><p>{response.message}</p><p>{request.id}</p>","contentType":"text/html; charset=utf-8"},
+      "json": {"body":"{\"status\":{response.status_code},\"title\":\"{response.title}\",\"message\":\"{response.message}\",\"request_id\":\"{request.id}\"}","contentType":"application/problem+json"},
+      "plain": {"body":"{response.title}. {response.message} Request ID: {request.id}","contentType":"text/plain; charset=utf-8"},
+      "custom": {"body":"{response.title}. {response.message}","contentType":"text/plain; charset=utf-8"}
+    },
+    "scenarios": {
+      "waf_block": {"statusCode":403,"title":"Request blocked","message":"Contact the site owner with the request ID."},
+      "ip_deny": {"statusCode":403,"title":"Access denied","message":"Access is not allowed."},
+      "country_deny": {"statusCode":403,"title":"Access denied","message":"Access is not allowed."},
+      "rate_limit": {"statusCode":429,"title":"Too many requests","message":"Please try again later."},
+      "bot_block": {"statusCode":403,"title":"Browser verification required","message":"Use a browser over HTTPS or contact the site owner for API access."},
+      "service_unavailable": {"statusCode":503,"title":"Service unavailable","message":"Please try again later."}
+    }
+  }
 }'</p>
 <p>Flags:</p>
 <pre><code class="language-text">  -h, --help                 help for update
@@ -4231,19 +4232,19 @@ tiyi system settings update --values-json '{
 <p>Configure the proxy topology and the ordered
 Header rules Tiyi uses to identify the real client IP.</p>
 <p>Common shapes:</p>
-<h1 id="sit-behind-cloudflare">Sit behind Cloudflare:</h1>
-<p>tiyi trust set --proxy 'Cloudflare CDN=<ip-list-id>' <br />
---header CF-Connecting-IP --header X-Forwarded-For</p>
-<h1 id="sit-behind-one-internal-lb">Sit behind one internal LB:</h1>
-<p>tiyi trust set --proxy 'Internal LB=<ip-list-id>' --header X-Forwarded-For</p>
-<h1 id="multiple-ordered-hops">Multiple ordered hops:</h1>
-<p>tiyi trust set --proxy 'Cloudflare CDN=<cloudflare-list-id>' <br />
---proxy 'Internal LB=<lb-list-id>' <br />
---header CF-Connecting-IP --header X-Forwarded-For</p>
-<h1 id="quick-fixed-extraction-no-topology-required">Quick fixed extraction; no topology required:</h1>
-<p>tiyi trust set --fixed-header X-Real-IP</p>
-<h1 id="replay-any-request-shape-to-see-what-the-data-plane-will-return">Replay any request shape to see what the data plane will return:</h1>
-<p>tiyi trust test --peer 173.245.48.5 --header 'CF-Connecting-IP: 203.0.113.9'</p>
+<p># Sit behind Cloudflare:
+  tiyi trust set --proxy 'Cloudflare CDN=<ip-list-id>' \
+      --header CF-Connecting-IP --header X-Forwarded-For</p>
+<p># Sit behind one internal LB:
+  tiyi trust set --proxy 'Internal LB=<ip-list-id>' --header X-Forwarded-For</p>
+<p># Multiple ordered hops:
+  tiyi trust set --proxy 'Cloudflare CDN=<cloudflare-list-id>' \
+      --proxy 'Internal LB=<lb-list-id>' \
+      --header CF-Connecting-IP --header X-Forwarded-For</p>
+<p># Quick fixed extraction; no topology required:
+  tiyi trust set --fixed-header X-Real-IP</p>
+<p># Replay any request shape to see what the data plane will return:
+  tiyi trust test --peer 173.245.48.5 --header 'CF-Connecting-IP: 203.0.113.9'</p>
 <p>Flags:</p>
 <pre><code class="language-text">      --admin-socket string   local admin Unix socket (default &quot;&lt;automatic local socket&gt;&quot;)
       --api string            remote ConnectRPC API base URL; defaults to local admin socket
@@ -4363,8 +4364,8 @@ disk.</p>
 <p>It does NOT restart the service — restart tiyi (systemd, Docker, …) after a
 successful update to run the new version. A tampered, unsigned, or wrong-key
 artifact is rejected and the on-disk binary is left untouched.</p>
-<p>Defaults come from update.* in the server config (or TIYI_UPDATE_* env);
-override with the flags below. The default mirror mode is &quot;auto&quot;: GitHub
+<p>Defaults come from update.<em> in the server config (or TIYI_UPDATE_</em> env);
+override with the flags below. The default mirror mode is "auto": GitHub
 primary, Gitee fallback. Use --check to report availability only, and --yes to
 actually download and install.</p>
 <p>Flags:</p>
@@ -4691,7 +4692,6 @@ actually download and install.</p>
 <pre><code class="language-text">  -c, --config string      path to the Tiyi config file (default &quot;/etc/tiyi/tiyi.yaml&quot;)
       --log-level string   override log level: debug | info | warn | error
 </code></pre>
-<div class="docs-pager"><a href="../api.html"><span class="label">← 上一页</span><span class="title">API 接入</span></a><a class="next" href="rpc-index.html"><span class="label">下一页 →</span><span class="title">全部接口</span></a></div>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="本页大纲">
@@ -4704,7 +4704,7 @@ actually download and install.</p>
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

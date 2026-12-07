@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>log.proto — Observation v2: events, evidence, exports, log policy — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.2 public reference: log.proto — Observation v2: events, evidence, exports, log policy" />
+<meta name="description" content="Tiyi v3.8.3 public reference: log.proto — Observation v2: events, evidence, exports, log policy" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="../rpc-index.html">All RPCs</a></li>
         <li><a href="../permissions.html">Permissions</a></li>
         <li><a href="../cli-options.html">All CLI flags</a></li>
+        <li><a href="../../release-3.8.3.html">v3.8.3 notes</a></li>
         <li><a href="../../release-3.8.2.html">v3.8.2 notes</a></li>
         <li><a href="../../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 notes</a></li>
@@ -97,9 +98,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
-<h1 id="logproto--observation-v2-events-evidence-exports-log-policy">log.proto — Observation v2: events, evidence, exports, log policy</h1>
-<p>Schema: <code>tiyi.v1</code> · <code>log.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
+
+<h1 id="logproto-observation-v2-events-evidence-exports-log-policy">log.proto — Observation v2: events, evidence, exports, log policy</h1>
+<p>Schema: <code>tiyi.v1</code> · <code>log.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../../zh/docs/api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="logservice">LogService</h3>
 <table>
@@ -1163,6 +1165,7 @@
 </tr>
 </tbody>
 </table>
+<span id="querysecurityeventsrequest"></span>
 <h3 id="logserviceexportsecurityevents">LogService.ExportSecurityEvents</h3>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.LogService/ExportSecurityEvents</code></li>
@@ -1225,6 +1228,7 @@
 </tr>
 </tbody>
 </table>
+<span id="queryaccesseventsrequest"></span>
 <h3 id="logserviceexportaccessevents">LogService.ExportAccessEvents</h3>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.LogService/ExportAccessEvents</code></li>
@@ -1280,6 +1284,7 @@
 </tr>
 </tbody>
 </table>
+<span id="queryerroreventsrequest"></span>
 <h3 id="logserviceexporterrorevents">LogService.ExportErrorEvents</h3>
 <ul>
 <li><strong>Procedure</strong> <code>POST /tiyi.v1.LogService/ExportErrorEvents</code></li>
@@ -2839,7 +2844,7 @@
 <td><code>label</code></td>
 <td><code>string</code></td>
 <td>singular</td>
-<td>Human-friendly label for the key, when one is available. For the security-log top-rules aggregation this is the matched CRS rule message (for example &quot;SQL Injection Attack Detected via libinjection&quot; for rule 942100). Empty when the aggregator has no enrichment.</td>
+<td>Human-friendly label for the key, when one is available. For the security-log top-rules aggregation this is the matched CRS rule message (for example "SQL Injection Attack Detected via libinjection" for rule 942100). Empty when the aggregator has no enrichment.</td>
 </tr>
 <tr>
 <td><code>geo</code></td>
@@ -4173,11 +4178,6 @@
 </tr>
 </tbody>
 </table>
-<h2 id="additional-message-anchors">Additional message anchors</h2>
-<p><a id="queryaccesseventsrequest"></a></p>
-<p><a id="queryerroreventsrequest"></a></p>
-<p><a id="querysecurityeventsrequest"></a></p>
-<div class="docs-pager"><a href="../../api.html"><span class="label">← Previous</span><span class="title">API integration</span></a><a class="next" href="../rpc-index.html"><span class="label">Next →</span><span class="title">All RPCs</span></a></div>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="On this page">
@@ -4190,7 +4190,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

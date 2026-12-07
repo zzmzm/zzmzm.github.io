@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>RPC index — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.2 public reference: RPC index" />
+<meta name="description" content="Tiyi v3.8.3 public reference: RPC index" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="rpc-index.html" aria-current="page">All RPCs</a></li>
         <li><a href="permissions.html">Permissions</a></li>
         <li><a href="cli-options.html">All CLI flags</a></li>
+        <li><a href="../release-3.8.3.html">v3.8.3 notes</a></li>
         <li><a href="../release-3.8.2.html">v3.8.2 notes</a></li>
         <li><a href="../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../release-3.8.0.html">v3.8.0 notes</a></li>
@@ -97,9 +98,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
+
 <h1 id="rpc-index">RPC index</h1>
-<p>Every RPC Tiyi serves: <strong>355 RPCs across 26 services</strong>. Generated from the protobuf schema, so this list is complete by construction.</p>
+<p>Every RPC Tiyi serves: <strong>358 RPCs across 26 services</strong>. Generated from the protobuf schema, so this list is complete by construction.</p>
 <p><code>Auth</code> is the permission the server requires. <code>authenticated</code> means any valid session may call it; <code>public</code> means no token at all. A role holding <code>tiyi:superadmin</code> satisfies every check. See <a href="../api.html#authentication">the API guide</a> for how tokens are obtained.</p>
 <h2 id="authservice">AuthService</h2>
 <p><a href="services/auth.html#authservice">Full reference →</a> · <code>proto/tiyi/v1/auth.proto</code></p>
@@ -442,6 +444,18 @@
 <td>(<code>site:write</code>)</td>
 </tr>
 <tr>
+<td><a href="services/site.html#siteservicesubmitsiteupdate"><code>SubmitSiteUpdate</code></a></td>
+<td><code>/tiyi.v1.SiteService/SubmitSiteUpdate</code></td>
+<td>unary</td>
+<td>(<code>site:write</code>)</td>
+</tr>
+<tr>
+<td><a href="services/site.html#siteservicesubmitsitewafmode"><code>SubmitSiteWafMode</code></a></td>
+<td><code>/tiyi.v1.SiteService/SubmitSiteWafMode</code></td>
+<td>unary</td>
+<td>(<code>site:write</code>)</td>
+</tr>
+<tr>
 <td><a href="services/site.html#siteservicedeletesite"><code>DeleteSite</code></a></td>
 <td><code>/tiyi.v1.SiteService/DeleteSite</code></td>
 <td>unary</td>
@@ -480,6 +494,12 @@
 <tr>
 <td><a href="services/site.html#siteserviceimportsite"><code>ImportSite</code></a></td>
 <td><code>/tiyi.v1.SiteService/ImportSite</code></td>
+<td>unary</td>
+<td><code>site:write</code> and <code>upstream:write</code> and <code>cert:write</code></td>
+</tr>
+<tr>
+<td><a href="services/site.html#siteserviceimportsitearchivebatch"><code>ImportSiteArchiveBatch</code></a></td>
+<td><code>/tiyi.v1.SiteService/ImportSiteArchiveBatch</code></td>
 <td>unary</td>
 <td><code>site:write</code> and <code>upstream:write</code> and <code>cert:write</code></td>
 </tr>
@@ -2595,7 +2615,6 @@
 </tr>
 </tbody>
 </table>
-<div class="docs-pager"><a href="../api.html"><span class="label">← Previous</span><span class="title">API integration</span></a><a class="next" href="rpc-index.html"><span class="label">Next →</span><span class="title">All RPCs</span></a></div>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="On this page">
@@ -2608,7 +2627,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>site.proto — Sites, routing, and per-site policy overrides — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.2 public reference: site.proto — Sites, routing, and per-site policy overrides" />
+<meta name="description" content="Tiyi v3.8.3 public reference: site.proto — Sites, routing, and per-site policy overrides" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,6 +81,7 @@
         <li><a href="../rpc-index.html">All RPCs</a></li>
         <li><a href="../permissions.html">Permissions</a></li>
         <li><a href="../cli-options.html">All CLI flags</a></li>
+        <li><a href="../../release-3.8.3.html">v3.8.3 notes</a></li>
         <li><a href="../../release-3.8.2.html">v3.8.2 notes</a></li>
         <li><a href="../../release-3.8.1.html">v3.8.1 notes</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 notes</a></li>
@@ -97,10 +98,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 <h1 id="siteproto-sites-routing-and-per-site-policy-overrides">site.proto — Sites, routing, and per-site policy overrides</h1>
-<p>Schema: <code>tiyi.v1</code> · <code>site.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>site.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../../zh/docs/api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="siteservice">SiteService</h3>
 <table>
@@ -129,6 +130,16 @@
 </tr>
 <tr>
 <td><a href="#siteserviceupdatesite"><code>UpdateSite</code></a></td>
+<td>unary</td>
+<td>(<code>site:write</code>)</td>
+</tr>
+<tr>
+<td><a href="#siteservicesubmitsiteupdate"><code>SubmitSiteUpdate</code></a></td>
+<td>unary</td>
+<td>(<code>site:write</code>)</td>
+</tr>
+<tr>
+<td><a href="#siteservicesubmitsitewafmode"><code>SubmitSiteWafMode</code></a></td>
 <td>unary</td>
 <td>(<code>site:write</code>)</td>
 </tr>
@@ -164,6 +175,11 @@
 </tr>
 <tr>
 <td><a href="#siteserviceimportsite"><code>ImportSite</code></a></td>
+<td>unary</td>
+<td><code>site:write</code> and <code>upstream:write</code> and <code>cert:write</code></td>
+</tr>
+<tr>
+<td><a href="#siteserviceimportsitearchivebatch"><code>ImportSiteArchiveBatch</code></a></td>
 <td>unary</td>
 <td><code>site:write</code> and <code>upstream:write</code> and <code>cert:write</code></td>
 </tr>
@@ -231,6 +247,20 @@
 <td><code>status</code></td>
 <td><code>status</code></td>
 <td><a href="common.html#resourcestatus"><code>ResourceStatus</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>include_waf_mode_receipts</code></td>
+<td><code>includeWafModeReceipts</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>include_update_receipts</code></td>
+<td><code>includeUpdateReceipts</code></td>
+<td><code>bool</code></td>
 <td>singular</td>
 <td>—</td>
 </tr>
@@ -417,6 +447,147 @@
 <td><code>site</code></td>
 <td><code>site</code></td>
 <td><a href="#site"><code>Site</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<span id="updatesiterequest"></span>
+<h3 id="siteservicesubmitsiteupdate">SiteService.SubmitSiteUpdate</h3>
+<p>Saves the desired site edit before publishing it to the data plane. Use GetSite or repeat the same request to track publication.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.SiteService/SubmitSiteUpdate</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> (<code>site:write</code>)</li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.SubmitSiteUpdateRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>update</code></td>
+<td><code>update</code></td>
+<td><a href="#updatesiterequest"><code>UpdateSiteRequest</code></a></td>
+<td>singular</td>
+<td>The nested revision is required. The field mask follows UpdateSite semantics.</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td><code>requestId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Client-generated UUID. Reuse it with the same edit when the send outcome is unknown.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.SubmitSiteUpdateResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site</code></td>
+<td><code>site</code></td>
+<td><a href="#site"><code>Site</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>receipt</code></td>
+<td><code>receipt</code></td>
+<td><a href="#siteupdatereceipt"><code>SiteUpdateReceipt</code></a></td>
+<td>singular</td>
+<td>Identifies the submitted revision even if the site has since changed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="siteservicesubmitsitewafmode">SiteService.SubmitSiteWafMode</h3>
+<p>Saves a mode change for an active WAF-enabled site and returns a durable receipt. Use GetSite or replay the same request to track publication.</p>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.SiteService/SubmitSiteWafMode</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> (<code>site:write</code>)</li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.SubmitSiteWafModeRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site_id</code></td>
+<td><code>siteId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>expected_revision</code></td>
+<td><code>expectedRevision</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>mode</code></td>
+<td><a href="common.html#wafmode"><code>WafMode</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td><code>requestId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Client-generated UUID. Reuse the same UUID when the result of a send is unknown.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.SubmitSiteWafModeResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site</code></td>
+<td><code>site</code></td>
+<td><a href="#site"><code>Site</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>receipt</code></td>
+<td><code>receipt</code></td>
+<td><a href="#sitewafmodereceipt"><code>SiteWafModeReceipt</code></a></td>
 <td>singular</td>
 <td>—</td>
 </tr>
@@ -798,6 +969,103 @@
 <td><code>warnings</code></td>
 <td><code>string</code></td>
 <td>repeated</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="siteserviceimportsitearchivebatch">SiteService.ImportSiteArchiveBatch</h3>
+<ul>
+<li><strong>Procedure</strong> <code>POST /tiyi.v1.SiteService/ImportSiteArchiveBatch</code></li>
+<li><strong>Kind</strong> unary</li>
+<li><strong>Auth</strong> <code>site:write</code> and <code>upstream:write</code> and <code>cert:write</code></li>
+</ul>
+<p><strong>Request</strong> — <code>tiyi.v1.ImportSiteArchiveBatchRequest</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configurations</code></td>
+<td><code>configurations</code></td>
+<td><a href="#siteconfiguration"><code>SiteConfiguration</code></a></td>
+<td>repeated</td>
+<td>Up to 50 entries from the original archive. Exact entries already saved in this tenant can be submitted again after a lost response or restart.</td>
+</tr>
+<tr>
+<td><code>publish</code></td>
+<td><code>publish</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>Request publication after all batches are saved. An empty publish request retries the tenant's current configuration without reimporting.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response</strong> — <code>tiyi.v1.ImportSiteArchiveBatchResponse</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>created</code></td>
+<td><code>created</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>already_saved</code></td>
+<td><code>alreadySaved</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>warnings</code></td>
+<td><code>warnings</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>publication_status</code></td>
+<td><code>publicationStatus</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Tenant configuration status from the publication/receipt model.</td>
+</tr>
+<tr>
+<td><code>publication_error</code></td>
+<td><code>publicationError</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>upstreams_created</code></td>
+<td><code>upstreamsCreated</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>certificates_created</code></td>
+<td><code>certificatesCreated</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
 <td>—</td>
 </tr>
 </tbody>
@@ -1246,6 +1514,27 @@
 <td>singular</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>configured_waf_engine</code></td>
+<td><code>configuredWafEngine</code></td>
+<td><a href="common.html#enginestate"><code>EngineState</code></a></td>
+<td>singular</td>
+<td>Read-only mode after applying the configured site and policy switches. This field does not describe data-plane acknowledgement.</td>
+</tr>
+<tr>
+<td><code>waf_mode_receipt</code></td>
+<td><code>wafModeReceipt</code></td>
+<td><a href="#sitewafmodereceipt"><code>SiteWafModeReceipt</code></a></td>
+<td>singular</td>
+<td>Present for the latest submitted mode change on this site revision.</td>
+</tr>
+<tr>
+<td><code>update_receipt</code></td>
+<td><code>updateReceipt</code></td>
+<td><a href="#siteupdatereceipt"><code>SiteUpdateReceipt</code></a></td>
+<td>singular</td>
+<td>Publication of the latest saved edit on this site revision.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="sitecertificatematerial">SiteCertificateMaterial</h3>
@@ -1603,6 +1892,62 @@
 </tr>
 </tbody>
 </table>
+<h3 id="siteupdatereceipt">SiteUpdateReceipt</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request_id</code></td>
+<td><code>requestId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>site_revision</code></td>
+<td><code>siteRevision</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>publication</code></td>
+<td><code>publication</code></td>
+<td><a href="#siteupdatepublication"><code>SiteUpdatePublication</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>targets_total</code></td>
+<td><code>targetsTotal</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>Counts from the exact publication's frozen serving targets.</td>
+</tr>
+<tr>
+<td><code>targets_applied</code></td>
+<td><code>targetsApplied</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>local_applied</code></td>
+<td><code>localApplied</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 <h3 id="siteupstream">SiteUpstream</h3>
 <table>
 <thead>
@@ -1635,6 +1980,69 @@
 <td>map&lt;<code>string</code>, <code>string</code>&gt;</td>
 <td>map</td>
 <td>Used only with inline. Named pools carry their own request_headers.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sitewafmodereceipt">SiteWafModeReceipt</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request_id</code></td>
+<td><code>requestId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>site_revision</code></td>
+<td><code>siteRevision</code></td>
+<td><code>int64</code></td>
+<td>singular</td>
+<td><em>JSON string (64-bit ints are quoted).</em></td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>mode</code></td>
+<td><a href="common.html#wafmode"><code>WafMode</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>publication</code></td>
+<td><code>publication</code></td>
+<td><a href="#sitewafmodepublication"><code>SiteWafModePublication</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>targets_total</code></td>
+<td><code>targetsTotal</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>Counts from the exact publication's frozen serving targets.</td>
+</tr>
+<tr>
+<td><code>targets_applied</code></td>
+<td><code>targetsApplied</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>local_applied</code></td>
+<td><code>localApplied</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -1699,6 +2107,105 @@
 </tr>
 </tbody>
 </table>
+<h3 id="siteupdatepublication">SiteUpdatePublication</h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Number</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SITE_UPDATE_PUBLICATION_UNSPECIFIED</code></td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_UPDATE_PUBLICATION_QUEUED</code></td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_UPDATE_PUBLICATION_APPLYING</code></td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_UPDATE_PUBLICATION_APPLIED</code></td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_UPDATE_PUBLICATION_FAILED</code></td>
+<td>4</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_UPDATE_PUBLICATION_SUPERSEDED</code></td>
+<td>5</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_UPDATE_PUBLICATION_AWAITING_TARGETS</code></td>
+<td>6</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_UPDATE_PUBLICATION_SAVED</code></td>
+<td>7</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sitewafmodepublication">SiteWafModePublication</h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Number</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SITE_WAF_MODE_PUBLICATION_UNSPECIFIED</code></td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_WAF_MODE_PUBLICATION_QUEUED</code></td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_WAF_MODE_PUBLICATION_APPLYING</code></td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_WAF_MODE_PUBLICATION_APPLIED</code></td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_WAF_MODE_PUBLICATION_FAILED</code></td>
+<td>4</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_WAF_MODE_PUBLICATION_SUPERSEDED</code></td>
+<td>5</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>SITE_WAF_MODE_PUBLICATION_AWAITING_TARGETS</code></td>
+<td>6</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 <h3 id="unmatchedpathaction">UnmatchedPathAction</h3>
 <table>
 <thead>
@@ -1726,35 +2233,6 @@
 </tr>
 </tbody>
 </table>
-<p><a id="botprotectionconfig"></a></p>
-<p><a id="botprotectionmode"></a></p>
-<p><a id="pathrewritemode"></a></p>
-<p><a id="site"></a></p>
-<p><a id="sitecertificatematerial"></a></p>
-<p><a id="siteconfiguration"></a></p>
-<p><a id="siteconfigurationarchive"></a></p>
-<p><a id="sitepolicyoverride"></a></p>
-<p><a id="siteroute"></a></p>
-<p><a id="siterouting"></a></p>
-<p><a id="siteservicecreatesite"></a></p>
-<p><a id="siteservicedeletesite"></a></p>
-<p><a id="siteservicedeletesitepolicyoverride"></a></p>
-<p><a id="siteservicedisablesite"></a></p>
-<p><a id="siteserviceenablesite"></a></p>
-<p><a id="siteserviceexportsite"></a></p>
-<p><a id="siteserviceexportsites"></a></p>
-<p><a id="siteservicegetsite"></a></p>
-<p><a id="siteservicegetsitepolicyoverride"></a></p>
-<p><a id="siteservicegetsiterouting"></a></p>
-<p><a id="siteserviceimportsite"></a></p>
-<p><a id="siteservicelistsites"></a></p>
-<p><a id="siteservicepreviewcompiledconfig"></a></p>
-<p><a id="siteserviceupdatesite"></a></p>
-<p><a id="siteserviceupdatesiterouting"></a></p>
-<p><a id="siteserviceupsertsitepolicyoverride"></a></p>
-<p><a id="siteupstream"></a></p>
-<p><a id="unmatchedpathaction"></a></p>
-<div class="docs-pager"><a href="../../api.html"><span class="label">← Previous</span><span class="title">API integration</span></a><a class="next" href="../rpc-index.html"><span class="label">Next →</span><span class="title">All RPCs</span></a></div>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="On this page">
@@ -1767,7 +2245,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Tiyi &middot; proprietary distribution &middot; Apache-2.0 upstreams retained</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>rule.proto — Rule primitives shared by policy services — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.2 public reference: rule.proto — Rule primitives shared by policy services" />
+<meta name="description" content="Tiyi v3.8.3 public reference: rule.proto — Rule primitives shared by policy services" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +80,7 @@
         <li><a href="../rpc-index.html">全部 RPC</a></li>
         <li><a href="../permissions.html">权限</a></li>
         <li><a href="../cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="../../release-3.8.3.html">v3.8.3 版本说明</a></li>
         <li><a href="../../release-3.8.2.html">v3.8.2 版本说明</a></li>
         <li><a href="../../release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="../../release-3.8.0.html">v3.8.0 版本说明</a></li>
@@ -96,10 +97,10 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 <h1 id="ruleproto-rule-primitives-shared-by-policy-services">rule.proto — Rule primitives shared by policy services</h1>
-<p>Schema: <code>tiyi.v1</code> · <code>rule.proto</code> · <a href="../../api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
+<p>Schema: <code>tiyi.v1</code> · <code>rule.proto</code> · <a href="../../../../docs/api.html">English guide</a> · <a href="../../api.html">中文指南</a> · <a href="../rpc-index.html">Full RPC index</a></p>
 <h2 id="services">Services</h2>
 <h3 id="ruleoverrideservice">RuleOverrideService</h3>
 <table>
@@ -1947,6 +1948,13 @@
 <td>singular</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>deployment_summary</code></td>
+<td><code>deploymentSummary</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>Keep status and counts in the directory and omit individual deploy targets.</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Response</strong> — <code>tiyi.v1.ListIpListsResponse</code></p>
@@ -2002,6 +2010,20 @@
 <td>singular</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>omit_entries</code></td>
+<td><code>omitEntries</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>Read deployment details and metadata without downloading the entries.</td>
+</tr>
+<tr>
+<td><code>edit_request_id</code></td>
+<td><code>editRequestId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>Read the submission receipt for this list and request UUID.</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Response</strong> — <code>tiyi.v1.GetIpListResponse</code></p>
@@ -2020,6 +2042,13 @@
 <td><code>ip_list</code></td>
 <td><code>ipList</code></td>
 <td><a href="#iplist"><code>IpList</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>edit_receipt</code></td>
+<td><code>editReceipt</code></td>
+<td><a href="#iplisteditreceipt"><code>IpListEditReceipt</code></a></td>
 <td>singular</td>
 <td>—</td>
 </tr>
@@ -2340,6 +2369,20 @@
 <td>singular</td>
 <td>For withdrawal of a dedicated quick action: requires empty replacement content and at most one global access-control reference of this kind. Checked in the content transaction so concurrent new references abort.</td>
 </tr>
+<tr>
+<td><code>request_id</code></td>
+<td><code>requestId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>A client-generated UUID opts in to durable asynchronous processing.</td>
+</tr>
+<tr>
+<td><code>patch</code></td>
+<td><code>patch</code></td>
+<td><a href="#iplistentrypatch"><code>IpListEntryPatch</code></a></td>
+<td>singular</td>
+<td>Apply these mutations to the version identified by etag. When omitted, entries is the entire replacement, including an intentionally empty list.</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Response</strong> — <code>tiyi.v1.ReplaceIpListEntriesResponse</code></p>
@@ -2372,6 +2415,13 @@
 <td><code>rollout</code></td>
 <td><code>rollout</code></td>
 <td><a href="#iplistrollout"><code>IpListRollout</code></a></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>edit_receipt</code></td>
+<td><code>editReceipt</code></td>
+<td><a href="#iplisteditreceipt"><code>IpListEditReceipt</code></a></td>
 <td>singular</td>
 <td>—</td>
 </tr>
@@ -6492,6 +6542,20 @@
 <td>repeated</td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>site_count</code></td>
+<td><code>siteCount</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>target_count</code></td>
+<td><code>targetCount</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
 </tbody>
 </table>
 <h3 id="iplistdeploymenttarget">IpListDeploymentTarget</h3>
@@ -6543,6 +6607,69 @@
 </tr>
 </tbody>
 </table>
+<h3 id="iplisteditreceipt">IpListEditReceipt</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request_id</code></td>
+<td><code>requestId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>status</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>error_message</code></td>
+<td><code>errorMessage</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>revision_id</code></td>
+<td><code>revisionId</code></td>
+<td><code>string</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>targets_total</code></td>
+<td><code>targetsTotal</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>targets_applied</code></td>
+<td><code>targetsApplied</code></td>
+<td><code>int32</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>local_applied</code></td>
+<td><code>localApplied</code></td>
+<td><code>bool</code></td>
+<td>singular</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 <h3 id="iplistentry">IpListEntry</h3>
 <table>
 <thead>
@@ -6575,6 +6702,34 @@
 <td><code>google.protobuf.Timestamp</code></td>
 <td>singular</td>
 <td><em>RFC 3339 string, e.g. <code>2026-07-26T09:00:00Z</code>.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="iplistentrypatch">IpListEntryPatch</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>JSON key</th>
+<th>Type</th>
+<th>Cardinality</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>upserts</code></td>
+<td><code>upserts</code></td>
+<td><a href="#iplistentry"><code>IpListEntry</code></a></td>
+<td>repeated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>removals</code></td>
+<td><code>removals</code></td>
+<td><code>string</code></td>
+<td>repeated</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -7988,120 +8143,6 @@
 </tr>
 </tbody>
 </table>
-<p><a id="countryaccessrule"></a></p>
-<p><a id="countryaccessservicedeletecountryaccessrule"></a></p>
-<p><a id="countryaccessservicegetcountryaccessrule"></a></p>
-<p><a id="countryaccessservicegetcountrycatalog"></a></p>
-<p><a id="countryaccessservicelistcountryaccessrules"></a></p>
-<p><a id="countryaccessserviceupsertcountryaccessrule"></a></p>
-<p><a id="countryaccesstarget"></a></p>
-<p><a id="countrycatalog"></a></p>
-<p><a id="countrycatalogentry"></a></p>
-<p><a id="crscategory"></a></p>
-<p><a id="crsexclusionplugin"></a></p>
-<p><a id="crsplugin"></a></p>
-<p><a id="crsrule"></a></p>
-<p><a id="crsruleset"></a></p>
-<p><a id="crsservicedeletepolicyexclusionplugin"></a></p>
-<p><a id="crsservicegetcrsexclusionplugin"></a></p>
-<p><a id="crsservicegetcrspluginconfigschema"></a></p>
-<p><a id="crsservicegetcrsrule"></a></p>
-<p><a id="crsservicegetcrsruleset"></a></p>
-<p><a id="crsserviceimportcrsexclusionplugin"></a></p>
-<p><a id="crsservicelistcrscategories"></a></p>
-<p><a id="crsservicelistcrsexclusionplugins"></a></p>
-<p><a id="crsservicelistcrsplugins"></a></p>
-<p><a id="crsservicelistcrsrules"></a></p>
-<p><a id="crsservicelistcrsrulesets"></a></p>
-<p><a id="crsservicelistcrstags"></a></p>
-<p><a id="crsservicelistpolicyexclusionplugins"></a></p>
-<p><a id="crsservicelistupstreamcrsexclusionpluginreleases"></a></p>
-<p><a id="crsserviceupsertpolicyexclusionplugin"></a></p>
-<p><a id="crstag"></a></p>
-<p><a id="customrule"></a></p>
-<p><a id="customrulediagnostic"></a></p>
-<p><a id="customrulehistorynode"></a></p>
-<p><a id="customrulehistoryvariant"></a></p>
-<p><a id="customruleserviceanalyzecustomruleexpression"></a></p>
-<p><a id="customruleservicecreatecustomrule"></a></p>
-<p><a id="customruleservicecreatefromtemplate"></a></p>
-<p><a id="customruleservicedeletecustomrule"></a></p>
-<p><a id="customruleservicegetcustomrule"></a></p>
-<p><a id="customruleservicegetcustomrulehistory"></a></p>
-<p><a id="customruleservicelistcustomrules"></a></p>
-<p><a id="customruleservicelistcustomruletemplates"></a></p>
-<p><a id="customruleservicepreviewcustomrule"></a></p>
-<p><a id="customruleservicereordercustomrules"></a></p>
-<p><a id="customruleservicetestcustomrulecandidate"></a></p>
-<p><a id="customruleserviceupdatecustomrule"></a></p>
-<p><a id="customruletemplate"></a></p>
-<p><a id="iplist"></a></p>
-<p><a id="iplistapplytarget"></a></p>
-<p><a id="iplistbindingrecord"></a></p>
-<p><a id="iplistdeployment"></a></p>
-<p><a id="iplistdeploymenttarget"></a></p>
-<p><a id="iplistentry"></a></p>
-<p><a id="iplistheldupdate"></a></p>
-<p><a id="iplistreference"></a></p>
-<p><a id="iplistrollout"></a></p>
-<p><a id="iplistscopehit"></a></p>
-<p><a id="iplistserviceacceptheldiplistupdate"></a></p>
-<p><a id="iplistserviceaddentries"></a></p>
-<p><a id="iplistserviceapplyiplist"></a></p>
-<p><a id="iplistservicecloneiplist"></a></p>
-<p><a id="iplistservicecreateiplist"></a></p>
-<p><a id="iplistservicecreateiplistsubscription"></a></p>
-<p><a id="iplistservicedeleteglobaliplistbinding"></a></p>
-<p><a id="iplistservicedeleteiplist"></a></p>
-<p><a id="iplistservicedeleteiplistbinding"></a></p>
-<p><a id="iplistservicediscardheldiplistupdate"></a></p>
-<p><a id="iplistserviceexportcsv"></a></p>
-<p><a id="iplistservicegetiplist"></a></p>
-<p><a id="iplistservicegetiplisteditimpact"></a></p>
-<p><a id="iplistservicelistglobaliplistbindings"></a></p>
-<p><a id="iplistservicelistiplistbindings"></a></p>
-<p><a id="iplistservicelistiplistentries"></a></p>
-<p><a id="iplistservicelistiplistreferences"></a></p>
-<p><a id="iplistservicelistiplists"></a></p>
-<p><a id="iplistservicelistiplistsyncruns"></a></p>
-<p><a id="iplistservicelookupip"></a></p>
-<p><a id="iplistservicelookupipscopes"></a></p>
-<p><a id="iplistservicepauseiplistsync"></a></p>
-<p><a id="iplistserviceremoveentries"></a></p>
-<p><a id="iplistservicereplaceiplistentries"></a></p>
-<p><a id="iplistserviceresumeiplistsync"></a></p>
-<p><a id="iplistservicesynciplistnow"></a></p>
-<p><a id="iplistservicetestiplistsource"></a></p>
-<p><a id="iplistserviceupdateiplist"></a></p>
-<p><a id="iplistserviceupdateiplistsubscription"></a></p>
-<p><a id="iplistserviceupsertglobaliplistbinding"></a></p>
-<p><a id="iplistserviceupsertiplistbinding"></a></p>
-<p><a id="iplistsource"></a></p>
-<p><a id="iplistsourceheader"></a></p>
-<p><a id="iplistsourceheadermutation"></a></p>
-<p><a id="iplistsourceinput"></a></p>
-<p><a id="iplistsyncrun"></a></p>
-<p><a id="iplistsyncstatus"></a></p>
-<p><a id="policycrsexclusionplugin"></a></p>
-<p><a id="ratelimitendpointrecord"></a></p>
-<p><a id="ratelimitservicedeleteratelimitendpoint"></a></p>
-<p><a id="ratelimitservicelistratelimitendpoints"></a></p>
-<p><a id="ratelimitserviceupsertratelimitendpoint"></a></p>
-<p><a id="ruleoverride"></a></p>
-<p><a id="ruleoverrideaction"></a></p>
-<p><a id="ruleoverridebatchplan"></a></p>
-<p><a id="ruleoverridechangekind"></a></p>
-<p><a id="ruleoverridechangeplan"></a></p>
-<p><a id="ruleoverrideservicebulkupsertruleoverrides"></a></p>
-<p><a id="ruleoverrideservicedeleteruleoverride"></a></p>
-<p><a id="ruleoverrideservicegetruleoverride"></a></p>
-<p><a id="ruleoverrideservicelistcrsrulesforpolicy"></a></p>
-<p><a id="ruleoverrideservicelistruleoverrides"></a></p>
-<p><a id="ruleoverrideservicepreviewruleoverride"></a></p>
-<p><a id="ruleoverrideservicepreviewruleoverridebatch"></a></p>
-<p><a id="ruleoverrideserviceupsertruleoverride"></a></p>
-<p><a id="upstreamcrsexclusionpluginrelease"></a></p>
-<div class="docs-pager"><a href="../../api.html"><span class="label">← 上一页</span><span class="title">API 接入</span></a><a class="next" href="../rpc-index.html"><span class="label">下一页 →</span><span class="title">全部接口</span></a></div>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="本页大纲">
@@ -8114,7 +8155,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>

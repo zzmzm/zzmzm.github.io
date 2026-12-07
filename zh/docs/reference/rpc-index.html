@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>RPC index — Tiyi Docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="Tiyi v3.8.2 public reference: RPC index" />
+<meta name="description" content="Tiyi v3.8.3 public reference: RPC index" />
 <meta name="theme-color" content="#0A0E1A" />
 <link rel="icon" href="../../../favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +80,7 @@
         <li><a href="rpc-index.html" aria-current="page">全部 RPC</a></li>
         <li><a href="permissions.html">权限</a></li>
         <li><a href="cli-options.html">全部 CLI 参数</a></li>
+        <li><a href="../release-3.8.3.html">v3.8.3 版本说明</a></li>
         <li><a href="../release-3.8.2.html">v3.8.2 版本说明</a></li>
         <li><a href="../release-3.8.1.html">v3.8.1 版本说明</a></li>
         <li><a href="../release-3.8.0.html">v3.8.0 版本说明</a></li>
@@ -96,10 +97,11 @@
   </aside>
 
   <main class="docs-content" role="main">
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
+
 <h1 id="rpc-index">RPC index</h1>
-<p>Every RPC Tiyi serves: <strong>355 RPCs across 26 services</strong>. Generated from the protobuf schema, so this list is complete by construction.</p>
-<p><code>Auth</code> is the permission the server requires. <code>authenticated</code> means any valid session may call it; <code>public</code> means no token at all. A role holding <code>tiyi:superadmin</code> satisfies every check. See <a href="../api.html#authentication">the API guide</a> for how tokens are obtained.</p>
+<p>Every RPC Tiyi serves: <strong>358 RPCs across 26 services</strong>. Generated from the protobuf schema, so this list is complete by construction.</p>
+<p><code>Auth</code> is the permission the server requires. <code>authenticated</code> means any valid session may call it; <code>public</code> means no token at all. A role holding <code>tiyi:superadmin</code> satisfies every check. See <a href="../../../docs/api.html#authentication">the API guide</a> for how tokens are obtained.</p>
 <h2 id="authservice">AuthService</h2>
 <p><a href="services/auth.html#authservice">Full reference →</a> · <code>proto/tiyi/v1/auth.proto</code></p>
 <table>
@@ -441,6 +443,18 @@
 <td>(<code>site:write</code>)</td>
 </tr>
 <tr>
+<td><a href="services/site.html#siteservicesubmitsiteupdate"><code>SubmitSiteUpdate</code></a></td>
+<td><code>/tiyi.v1.SiteService/SubmitSiteUpdate</code></td>
+<td>unary</td>
+<td>(<code>site:write</code>)</td>
+</tr>
+<tr>
+<td><a href="services/site.html#siteservicesubmitsitewafmode"><code>SubmitSiteWafMode</code></a></td>
+<td><code>/tiyi.v1.SiteService/SubmitSiteWafMode</code></td>
+<td>unary</td>
+<td>(<code>site:write</code>)</td>
+</tr>
+<tr>
 <td><a href="services/site.html#siteservicedeletesite"><code>DeleteSite</code></a></td>
 <td><code>/tiyi.v1.SiteService/DeleteSite</code></td>
 <td>unary</td>
@@ -479,6 +493,12 @@
 <tr>
 <td><a href="services/site.html#siteserviceimportsite"><code>ImportSite</code></a></td>
 <td><code>/tiyi.v1.SiteService/ImportSite</code></td>
+<td>unary</td>
+<td><code>site:write</code> and <code>upstream:write</code> and <code>cert:write</code></td>
+</tr>
+<tr>
+<td><a href="services/site.html#siteserviceimportsitearchivebatch"><code>ImportSiteArchiveBatch</code></a></td>
+<td><code>/tiyi.v1.SiteService/ImportSiteArchiveBatch</code></td>
 <td>unary</td>
 <td><code>site:write</code> and <code>upstream:write</code> and <code>cert:write</code></td>
 </tr>
@@ -2594,7 +2614,6 @@
 </tr>
 </tbody>
 </table>
-<div class="docs-pager"><a href="../api.html"><span class="label">← 上一页</span><span class="title">API 接入</span></a><a class="next" href="rpc-index.html"><span class="label">下一页 →</span><span class="title">全部接口</span></a></div>
 </main>
 
   <aside class="docs-toc" id="docs-toc" aria-label="本页大纲">
@@ -2607,7 +2626,7 @@
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> 太一 &middot; 商业分发 &middot; 上游保留 Apache-2.0</span>
-      <span class="build">build v3.8.2 · 2026-11-29</span>
+      <span class="build">build v3.8.3 · 2026-12-07</span>
     </div>
   </div>
 </footer>
